@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>7 Video Theo Lộ Trình — Gemini Certified Educator · GG Edu Cert Hub</title>
-  <meta name="description" content="7 video bài giảng trực quan theo lộ trình Ngày 1–6b ôn thi Gemini Certified Educator (en-US): hình sạch không bị che, script song ngữ bật/tắt linh hoạt, phát âm chuẩn 26 từ khóa tiếng Anh (en-US)." />
+  <meta name="description" content="7 video bài giảng trực quan theo lộ trình Ngày 1–6b ôn thi Gemini Certified Educator (en-US): hình sạch không có chữ giải thích đè lên, nút ẩn/hiện phiên dịch linh hoạt, phát âm chuẩn 26 từ khóa tiếng Anh (en-US)." />
   <style>
     :root {
       --bg: #f3f6fb;
@@ -204,9 +204,11 @@
       min-height: 66px;
       transition: opacity 0.18s ease;
     }
-    .script-bar.hidden { display: none; }
+    .script-bar.hidden,
+    .video-stage.mode-off .script-bar,
+    .hidden { display: none !important; }
 
-    .video-stage.mode-overlay .script-bar {
+    .video-stage.mode-overlay .script-bar:not(.hidden) {
       position: absolute;
       left: 14px;
       right: 14px;
@@ -222,8 +224,8 @@
       pointer-events: none;
       z-index: 8;
     }
-    .video-stage:fullscreen .script-bar:not(.hidden),
-    .video-stage:-webkit-full-screen .script-bar:not(.hidden) {
+    .video-stage:fullscreen:not(.mode-off) .script-bar:not(.hidden),
+    .video-stage:-webkit-full-screen:not(.mode-off) .script-bar:not(.hidden) {
       position: absolute;
       left: 24px;
       right: 24px;
@@ -610,7 +612,7 @@
       <div>
         <div class="badge">🎬 7 VIDEO THEO LỘ TRÌNH NGÀY 1–6b · HÌNH SẠCH · -14 LUFS · EN-US</div>
         <h1>Video Trực Quan Ôn Thi Gemini Certified Educator</h1>
-        <p>Đã tách thành <strong>7 phần ngắn theo lộ trình 14 ngày</strong> (mỗi phần ~50–85 giây) kèm bản <strong>trọn bộ</strong>. Hình vẽ HD <strong>không bị phụ đề đè lên</strong> — bạn có thể bấm nút <strong>Script</strong> (phím <span class="kbd" style="color:#0f172a;background:#fff;">C</span>) để <strong>Ẩn</strong>, đặt <strong>Dưới video</strong> hoặc <strong>Đè trên video</strong>.</p>
+        <p>Đã tách thành <strong>7 phần ngắn theo lộ trình 14 ngày</strong> (mỗi phần ~50–85 giây) kèm bản <strong>trọn bộ</strong>. Chữ giải thích tiếng Việt <strong>đã tắt sẵn</strong> để màn hình sạch thoáng — bấm nút <strong>Hiện phiên dịch</strong> (phím <span class="kbd" style="color:#0f172a;background:#fff;">C</span>) bất kỳ lúc nào bạn cần.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn" id="btn-download-current" style="background:#fff;color:#1557b0;border-color:#fff;" href="./assets/videos/parts/part-01-intro.mp4" download>⬇ Tải phần đang xem</a>
@@ -621,21 +623,21 @@
     <div class="player-grid">
       <!-- Video Player Card -->
       <div class="card video-shell">
-        <div class="video-stage mode-below" id="video-stage">
+        <div class="video-stage mode-off" id="video-stage">
           <video id="lesson-video" controls preload="metadata" playsinline poster="./assets/videos/parts/part-01-intro.png">
             <source src="./assets/videos/parts/part-01-intro.mp4" type="video/mp4" />
-            <track id="lesson-track" kind="subtitles" srclang="vi" label="Tiếng Việt + Từ khoá EN" src="./assets/videos/parts/part-01-intro.vtt" />
+            <track id="lesson-track" kind="subtitles" srclang="vi" label="Phiên dịch VI + Từ khoá EN" src="./assets/videos/parts/part-01-intro.vtt" />
             Trình duyệt của bạn không hỗ trợ phát video HTML5.
           </video>
 
-          <!-- Toggleable Live Bilingual Karaoke Script -->
-          <div class="script-bar" id="script-bar" aria-live="polite">
+          <!-- Toggleable Live Translation Bar (OFF by default) -->
+          <div class="script-bar hidden" id="script-bar" aria-live="polite">
             <div class="script-badge-col">
               <span class="lang-pill" id="script-lang-pill">VI</span>
-              <span class="lang-sub" id="script-lang-sub">Giải thích</span>
+              <span class="lang-sub" id="script-lang-sub">Phiên dịch</span>
             </div>
-            <div class="script-text" id="script-text">Bấm ▶ để bắt đầu xem video và theo dõi lời thoại song ngữ.</div>
-            <button class="script-close-btn" id="btn-hide-script" type="button" title="Ẩn script (phím C)">✕ Ẩn</button>
+            <div class="script-text" id="script-text">Bấm ▶ để bắt đầu xem video và theo dõi phiên dịch song ngữ.</div>
+            <button class="script-close-btn" id="btn-hide-script" type="button" title="Ẩn phiên dịch (phím C)">✕ Ẩn</button>
           </div>
         </div>
 
@@ -653,11 +655,12 @@
 
           <div class="tb-row">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="tb-label">Script (<span class="kbd">C</span>):</span>
-              <div class="seg-control" id="script-mode-group" role="group" aria-label="Chế độ hiển thị script">
-                <button class="seg-btn" type="button" data-script-mode="off">Ẩn</button>
-                <button class="seg-btn active" type="button" data-script-mode="below">Dưới video</button>
-                <button class="seg-btn" type="button" data-script-mode="overlay">Đè trên video</button>
+              <button class="btn btn-sm" id="btn-toggle-translation" type="button" aria-pressed="false" title="Ẩn/hiện phiên dịch tiếng Việt (phím C)">
+                👁 Hiện phiên dịch (<span class="kbd">C</span>)
+              </button>
+              <div class="seg-control hidden" id="translation-pos-group" role="group" aria-label="Vị trí hiển thị phiên dịch">
+                <button class="seg-btn active" type="button" data-tr-pos="below">Dưới video</button>
+                <button class="seg-btn" type="button" data-tr-pos="overlay">Đè trên video</button>
               </div>
               <button class="btn btn-sm btn-active" id="btn-autonext" type="button" title="Tự phát phần tiếp theo khi xem xong">Tự chuyển phần: Bật</button>
             </div>
@@ -726,16 +729,19 @@
       <div class="kw-grid" id="kw-grid"></div>
     </section>
 
-    <!-- Live Synced Bilingual Transcript -->
+    <!-- Live Synced Bilingual Transcript (collapsed by default) -->
     <section class="section" id="transcript">
       <div class="sec-head">
         <div>
-          <h2 id="transcript-heading">📝 Toàn Bộ Lời Thoại Song Ngữ (Phần đang xem)</h2>
-          <p class="sec-desc">Bấm vào bất kỳ đoạn nào để tua thẳng đến giây đó. Thuật ngữ màu vàng là từ khoá tiếng Anh được đọc chuẩn bản ngữ.</p>
+          <h2 id="transcript-heading">📝 Phiên Dịch &amp; Lời Thoại Đầy Đủ (Phần đang xem)</h2>
+          <p class="sec-desc">Đang ẩn mặc định cho gọn. Bấm <strong>Hiện phiên dịch</strong> để xem toàn bộ lời thoại và bấm từng đoạn để tua thẳng đến giây đó.</p>
         </div>
-        <button class="btn btn-sm btn-active" id="btn-autoscroll" type="button">Cuộn tự động: Bật</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btn-toggle-transcript" type="button" aria-expanded="false">👁 Hiện phiên dịch đầy đủ</button>
+          <button class="btn btn-sm btn-active hidden" id="btn-autoscroll" type="button">Cuộn tự động: Bật</button>
+        </div>
       </div>
-      <div class="card">
+      <div class="card hidden" id="transcript-card">
         <div class="transcript-list" id="transcript-list"></div>
       </div>
     </section>
@@ -761,11 +767,16 @@
 
     // ---------- Persistent State ----------
     const WATCHED_KEY = "gg_cer_videos_watched_v1";
-    const SCRIPT_MODE_KEY = "gg_cer_script_mode_v1";
+    const TRANSLATION_ON_KEY = "gg_cer_translation_on_v2";
+    const TRANSLATION_POS_KEY = "gg_cer_translation_pos_v2";
     const AUTONEXT_KEY = "gg_cer_videos_autonext_v1";
+    // Clear legacy key so previous auto-on/overlay setting resets to clean video
+    localStorage.removeItem("gg_cer_script_mode_v1");
 
     let watched = new Set(JSON.parse(localStorage.getItem(WATCHED_KEY) || "[]"));
-    let scriptMode = localStorage.getItem(SCRIPT_MODE_KEY) || "below"; // off | below | overlay
+    let translationOn = localStorage.getItem(TRANSLATION_ON_KEY) === "1"; // OFF by default
+    let translationPos = localStorage.getItem(TRANSLATION_POS_KEY) === "overlay" ? "overlay" : "below";
+    let transcriptOpen = false;
     let autoNext = (localStorage.getItem(AUTONEXT_KEY) ?? "1") === "1";
     let autoScroll = true;
     let currentDom = "ALL";
@@ -788,6 +799,11 @@
     const roadmapGrid = document.getElementById("roadmap-grid");
     const kwGrid = document.getElementById("kw-grid");
     const trList = document.getElementById("transcript-list");
+    const trCard = document.getElementById("transcript-card");
+    const btnToggleTranslation = document.getElementById("btn-toggle-translation");
+    const posGroup = document.getElementById("translation-pos-group");
+    const btnToggleTranscript = document.getElementById("btn-toggle-transcript");
+    const btnAutoScroll = document.getElementById("btn-autoscroll");
     const nowDayBadge = document.getElementById("now-day-badge");
     const nowTitle = document.getElementById("now-chapter-title");
     const partLinks = document.getElementById("part-links");
@@ -810,31 +826,59 @@
       document.getElementById("watched-bar").style.width = `${Math.round((count / Math.max(1, total)) * 100)}%`;
     }
 
-    function applyScriptMode(mode) {
-      scriptMode = mode;
-      localStorage.setItem(SCRIPT_MODE_KEY, mode);
+    function applyTranslationState() {
+      localStorage.setItem(TRANSLATION_ON_KEY, translationOn ? "1" : "0");
+      localStorage.setItem(TRANSLATION_POS_KEY, translationPos);
       stage.classList.remove("mode-below", "mode-overlay", "mode-off");
-      stage.classList.add(`mode-${mode}`);
-      scriptBar.classList.toggle("hidden", mode === "off");
-      document.querySelectorAll("[data-script-mode]").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.scriptMode === mode);
+      stage.classList.add(translationOn ? `mode-${translationPos}` : "mode-off");
+      scriptBar.classList.toggle("hidden", !translationOn);
+      posGroup.classList.toggle("hidden", !translationOn);
+      btnToggleTranslation.classList.toggle("btn-active", translationOn);
+      btnToggleTranslation.setAttribute("aria-pressed", translationOn ? "true" : "false");
+      btnToggleTranslation.innerHTML = translationOn
+        ? '🙈 Ẩn phiên dịch (<span class="kbd">C</span>)'
+        : '👁 Hiện phiên dịch (<span class="kbd">C</span>)';
+      document.querySelectorAll("[data-tr-pos]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.trPos === translationPos);
       });
+      if (translationOn) syncTime(true);
     }
-    applyScriptMode(scriptMode);
+    applyTranslationState();
 
-    document.getElementById("script-mode-group").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-script-mode]");
-      if (btn) applyScriptMode(btn.dataset.scriptMode);
+    btnToggleTranslation.addEventListener("click", () => {
+      translationOn = !translationOn;
+      applyTranslationState();
     });
-    document.getElementById("btn-hide-script").addEventListener("click", () => applyScriptMode("off"));
+    posGroup.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tr-pos]");
+      if (!btn) return;
+      translationPos = btn.dataset.trPos;
+      applyTranslationState();
+    });
+    document.getElementById("btn-hide-script").addEventListener("click", () => {
+      translationOn = false;
+      applyTranslationState();
+    });
 
-    // Keyboard shortcut 'C' cycles off -> below -> overlay -> off
+    function applyTranscriptOpen() {
+      trCard.classList.toggle("hidden", !transcriptOpen);
+      btnAutoScroll.classList.toggle("hidden", !transcriptOpen);
+      btnToggleTranscript.setAttribute("aria-expanded", transcriptOpen ? "true" : "false");
+      btnToggleTranscript.classList.toggle("btn-active", transcriptOpen);
+      btnToggleTranscript.textContent = transcriptOpen ? "🙈 Ẩn phiên dịch đầy đủ" : "👁 Hiện phiên dịch đầy đủ";
+      if (transcriptOpen) syncTime(true);
+    }
+    btnToggleTranscript.addEventListener("click", () => {
+      transcriptOpen = !transcriptOpen;
+      applyTranscriptOpen();
+    });
+
+    // Keyboard shortcut 'C' toggles Vietnamese translation ON/OFF
     document.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
       if (e.key.toLowerCase() === "c" && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const order = ["off", "below", "overlay"];
-        const nxt = order[(order.indexOf(scriptMode) + 1) % order.length];
-        applyScriptMode(nxt);
+        translationOn = !translationOn;
+        applyTranslationState();
       }
     });
 
@@ -970,7 +1014,7 @@
       btnDownload.textContent = `⬇ Tải P${p.part_num} (${p.size_mb.toFixed(2)} MB)`;
       btnPrev.disabled = currentPartIdx === 0;
       btnNext.disabled = currentPartIdx === META.parts.length - 1;
-      trHeading.textContent = `📝 Lời Thoại Song Ngữ — ${p.day_label}: ${p.title}`;
+      trHeading.textContent = `📝 Phiên Dịch & Lời Thoại — ${p.day_label}: ${p.title}`;
 
       partLinks.innerHTML = `
         <span class="tb-label">Học kèm ${p.day_label}:</span>
@@ -1012,7 +1056,7 @@
       btnDownload.textContent = `⬇ Tải trọn bộ (${META.size_mb.toFixed(2)} MB)`;
       btnPrev.disabled = false;
       btnNext.disabled = false;
-      trHeading.textContent = "📝 Toàn Bộ Lời Thoại Song Ngữ (Trọn bộ 7 phần)";
+      trHeading.textContent = "📝 Phiên Dịch & Lời Thoại (Trọn bộ 7 phần)";
       partLinks.innerHTML = `
         <span class="tb-label">Chế độ xem liên tục:</span>
         <span style="font-size:0.8rem;color:var(--muted);">Bấm vào bất kỳ phần nào ở cột phải để tua nhanh đến chương đó.</span>
@@ -1204,7 +1248,7 @@
       const isEn = active.lang === "en";
       scriptLangPill.textContent = isEn ? "EN-US" : "VI";
       scriptLangPill.classList.toggle("is-en", isEn);
-      scriptLangSub.textContent = isEn ? "Phát âm chuẩn" : "Giải thích";
+      scriptLangSub.textContent = isEn ? "Từ khoá EN" : "Phiên dịch";
 
       // Show a clean rolling window (~180 chars) around active segment
       const totalChars = segs.reduce((acc, s) => acc + s.text.length + 1, 0);
@@ -1243,7 +1287,7 @@
       }
 
       if (force) lastSegKey = null;
-      renderScriptBar(activeBeat, t);
+      if (translationOn) renderScriptBar(activeBeat, t);
       syncSidebarHighlight();
 
       if (activeBeat && (activeBeat.id !== lastBeatId || force)) {
@@ -1251,7 +1295,7 @@
         trList.querySelectorAll(".tr-row").forEach(el => {
           const isAct = el.dataset.beatId === activeBeat.id;
           el.classList.toggle("active", isAct);
-          if (isAct && autoScroll && !video.paused) {
+          if (transcriptOpen && isAct && autoScroll && !video.paused) {
             el.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }
         });
