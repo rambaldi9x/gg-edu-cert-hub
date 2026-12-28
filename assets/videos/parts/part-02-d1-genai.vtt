@@ -1,0 +1,91 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:06.792
+Bước 1, nhóm kiến thức D1 chiếm 6
+câu. Đầu tiên, phân biệt <b>Generative AI</b>
+
+2
+00:00:06.812 --> 00:00:10.042
+với phần mềm quy tắc cố
+định <b>rule-based software</b>
+
+3
+00:00:10.062 --> 00:00:14.724
+như bảng tính công thức. Trí tuệ nhân
+tạo tạo sinh học các mẫu thống kê từ
+
+4
+00:00:14.744 --> 00:00:19.507
+dữ liệu lớn để tạo nội dung mới như
+văn bản, hình ảnh, giáo án hay mã lệnh.
+
+5
+00:00:19.847 --> 00:00:23.260
+Tiếp theo, mô hình ngôn ngữ lớn <b>LLM</b>
+
+6
+00:00:23.280 --> 00:00:28.024
+hoạt động như thế nào? Nó không sao
+chép nguyên văn từ bách khoa toàn thư.
+
+7
+00:00:28.044 --> 00:00:30.470
+Nó thực hiện cơ chế <b>token prediction</b>
+
+8
+00:00:30.490 --> 00:00:34.671
+tức dự đoán từ tiếp theo có xác suất
+cao nhất dựa trên ngữ cảnh bạn nhập vào.
+
+9
+00:00:35.011 --> 00:00:39.630
+Vì vậy, khi bạn tải lên cùng lúc một
+bức ảnh sơ đồ thí nghiệm, một tệp PDF
+
+10
+00:00:39.650 --> 00:00:44.450
+và đặt câu hỏi bằng chữ, khả năng hiểu
+đồng thời nhiều dạng dữ liệu đó gọi là
+
+11
+00:00:44.470 --> 00:00:47.657
+<b>Multimodal AI</b> hoặc <b>multimodality</b>
+
+12
+00:00:47.996 --> 00:00:54.440
+Vì dự đoán theo xác suất, mô hình <b>AI</b> có
+hai giới hạn lớn hay ra thi. Thứ nhất là
+
+13
+00:00:54.460 --> 00:00:57.336
+<b>Hallucination</b> tức ảo giác <b>AI</b>
+
+14
+00:00:57.356 --> 00:01:01.665
+: tự bịa ra số liệu, ngày tháng hoặc
+trích dẫn nghe rất tự tin nhưng không
+
+15
+00:01:01.685 --> 00:01:03.691
+hề có thật. Thứ hai là <b>Bias</b>
+
+16
+00:01:03.711 --> 00:01:08.186
+tức thiên kiến, xuất phát từ dữ liệu huấn
+luyện mất cân bằng hoặc thiếu đa dạng.
+
+17
+00:01:08.527 --> 00:01:13.505
+Và hãy thuộc lòng triết lý cốt lõi của
+Google cho giáo dục: <b>Augment, not replace</b>
+
+18
+00:01:13.525 --> 00:01:17.798
+chỉ hỗ trợ, khuếch đại năng lực để
+tiết kiệm thời gian soạn bài, tuyệt đối
+
+19
+00:01:17.818 --> 00:01:22.539
+không thay thế phán đoán sư phạm, sự đồng
+cảm và kết nối con người của giáo viên.

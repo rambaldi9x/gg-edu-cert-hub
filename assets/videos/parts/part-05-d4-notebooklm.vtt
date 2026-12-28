@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:05.708
+Bước 4, nhóm D4 chiếm 6 câu, gần như
+xoay quanh một ngôi sao duy nhất là
+
+2
+00:00:05.728 --> 00:00:07.051
+<b>NotebookLM</b>
+
+3
+00:00:07.071 --> 00:00:11.400
+Khác với chatbot tìm trên web mở rộng,
+công cụ này hoạt động theo cơ chế
+
+4
+00:00:11.420 --> 00:00:12.331
+<b>source-grounded</b>
+
+5
+00:00:12.351 --> 00:00:16.943
+nghĩa là chỉ trả lời bám sát các tệp
+PDF, tài liệu, trang trình chiếu hay
+
+6
+00:00:16.963 --> 00:00:20.454
+video bạn tải lên, giúp giảm
+tối đa ảo giác thông tin.
+
+7
+00:00:20.795 --> 00:00:23.836
+Mỗi câu trả lời đều kèm <b>inline citations</b>
+
+8
+00:00:23.856 --> 00:00:28.339
+tức các số trích dẫn nội tuyến để bạn
+bấm xem lại đúng đoạn gốc. Mẹo nhỏ:
+
+9
+00:00:28.359 --> 00:00:32.779
+dù độ tin cậy cao hơn nhiều, giáo
+viên vẫn cần đối chiếu để không bỏ sót
+
+10
+00:00:32.799 --> 00:00:34.113
+ngữ cảnh quan trọng.
+
+11
+00:00:34.452 --> 00:00:39.169
+Trong đề thi có ba tính năng nổi bật của
+công cụ này rất hay xuất hiện. Một là
+
+12
+00:00:39.189 --> 00:00:40.265
+<b>Audio Overview</b>
+
+13
+00:00:40.285 --> 00:00:43.895
+biến tài liệu bài giảng khô khan
+thành bản podcast đối thoại giữa hai
+
+14
+00:00:43.915 --> 00:00:47.046
+người dẫn, cực kỳ phù hợp cho
+học sinh học qua thính giác.
+
+15
+00:00:47.386 --> 00:00:48.636
+Hai là <b>Mind Map</b>
+
+16
+00:00:48.656 --> 00:00:53.147
+tạo sơ đồ tư duy tương tác để nhìn
+rõ liên kết giữa các khái niệm. Ba là
+
+17
+00:00:53.167 --> 00:00:57.276
+tự động tạo <b>Study Guide</b>
+câu hỏi thường gặp <b>FAQ</b>
+
+18
+00:00:57.296 --> 00:01:00.721
+và bản tóm tắt sổ tay nhân sự
+chỉ từ bộ nguồn bạn đã nạp.

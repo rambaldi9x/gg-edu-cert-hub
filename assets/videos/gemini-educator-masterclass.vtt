@@ -1,321 +1,555 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:05.446
-Chào mừng bạn đến với bài giảng trực quan ôn thi chứng chỉ <b>Gemini Certified Educator</b>
+00:00:00.450 --> 00:00:03.478
+Chào mừng bạn đến với bài giảng
+trực quan ôn thi chứng chỉ
 
 2
-00:00:05.381 --> 00:00:13.688
-bằng tiếng Anh. Video này giải thích từng bước bằng tiếng Việt rõ ràng và đọc chuẩn từng từ khóa tiếng Anh để bạn nghe quen tai ngay trước khi vào phòng thi.
+00:00:03.498 --> 00:00:05.361
+<b>Gemini Certified Educator</b>
 
 3
-00:00:13.988 --> 00:00:19.649
-Đề thi chính thức gồm 37 câu hỏi, chia đều vào 6 nhóm kiến thức gọi là <b>domains</b>
+00:00:05.381 --> 00:00:09.217
+bằng tiếng Anh. Video này giải thích
+từng bước bằng tiếng Việt rõ ràng và
 
 4
-00:00:19.584 --> 00:00:26.381
-từ D1 đến D6. Trọng tâm là các tính năng miễn phí của <b>Gemini</b> và <b>NotebookLM</b>
+00:00:09.237 --> 00:00:13.020
+đọc chuẩn từng từ khóa tiếng Anh để
+bạn nghe quen tai ngay trước khi vào
 
 5
-00:00:26.316 --> 00:00:29.253
-cùng nguyên tắc sử dụng trí tuệ nhân tạo có trách nhiệm.
+00:00:13.040 --> 00:00:13.648
+phòng thi.
 
 6
-00:00:29.553 --> 00:00:42.969
-Ngưỡng đạt tham khảo là 80 phần trăm, tương đương 30 trên 37 câu. Tuy nhiên, mục tiêu an toàn của chúng ta là từ 33 trên 37 câu trở lên, tức 89 phần trăm, và làm trọn trong một phiên liên tục.
+00:00:13.988 --> 00:00:19.564
+Đề thi chính thức gồm 37 câu hỏi, chia
+đều vào 6 nhóm kiến thức gọi là <b>domains</b>
 
 7
-00:00:42.904 --> 00:00:46.415
-<b>Single sitting</b> Bây giờ, chúng ta đi từng bước một.
+00:00:19.584 --> 00:00:26.296
+từ D1 đến D6. Trọng tâm là các tính
+năng miễn phí của <b>Gemini</b> và <b>NotebookLM</b>
 
 8
-00:00:47.145 --> 00:00:53.572
-Bước 1, nhóm kiến thức D1 chiếm 6 câu. Đầu tiên, phân biệt <b>Generative AI</b>
+00:00:26.316 --> 00:00:29.213
+cùng nguyên tắc sử dụng trí
+tuệ nhân tạo có trách nhiệm.
 
 9
-00:00:53.507 --> 00:00:56.822
-với phần mềm quy tắc cố định <b>rule-based software</b>
+00:00:29.553 --> 00:00:34.362
+Ngưỡng đạt tham khảo là 80 phần
+trăm, tương đương 30 trên 37 câu. Tuy
 
 10
-00:00:56.757 --> 00:01:06.242
-như bảng tính công thức. Trí tuệ nhân tạo tạo sinh học các mẫu thống kê từ dữ liệu lớn để tạo nội dung mới như văn bản, hình ảnh, giáo án hay mã lệnh.
+00:00:34.382 --> 00:00:39.470
+nhiên, mục tiêu an toàn của chúng ta
+là từ 33 trên 37 câu trở lên, tức 89
 
 11
-00:01:06.542 --> 00:01:10.040
-Tiếp theo, mô hình ngôn ngữ lớn <b>LLM</b>
+00:00:39.490 --> 00:00:43.911
+phần trăm, và làm trọn trong một
+phiên liên tục. <b>Single sitting</b>
 
 12
-00:01:09.975 --> 00:01:16.082
-hoạt động như thế nào? Nó không sao chép nguyên văn từ bách khoa toàn thư. Nó thực hiện cơ chế
+00:00:43.931 --> 00:00:46.375
+Bây giờ, chúng ta đi từng bước một.
 
 13
-00:01:16.017 --> 00:01:17.250
-<b>token prediction</b>
+00:00:47.145 --> 00:00:53.487
+Bước 1, nhóm kiến thức D1 chiếm 6
+câu. Đầu tiên, phân biệt <b>Generative AI</b>
 
 14
-00:01:17.185 --> 00:01:21.406
-tức dự đoán từ tiếp theo có xác suất cao nhất dựa trên ngữ cảnh bạn nhập vào.
+00:00:53.507 --> 00:00:56.737
+với phần mềm quy tắc cố
+định <b>rule-based software</b>
 
 15
-00:01:21.706 --> 00:01:31.230
-Vì vậy, khi bạn tải lên cùng lúc một bức ảnh sơ đồ thí nghiệm, một tệp PDF và đặt câu hỏi bằng chữ, khả năng hiểu đồng thời nhiều dạng dữ liệu đó gọi là
+00:00:56.757 --> 00:01:01.419
+như bảng tính công thức. Trí tuệ nhân
+tạo tạo sinh học các mẫu thống kê từ
 
 16
-00:01:31.165 --> 00:01:34.392
-<b>Multimodal AI</b> hoặc <b>multimodality</b>
+00:01:01.439 --> 00:01:06.202
+dữ liệu lớn để tạo nội dung mới như
+văn bản, hình ảnh, giáo án hay mã lệnh.
 
 17
-00:01:34.692 --> 00:01:41.221
-Vì dự đoán theo xác suất, mô hình <b>AI</b> có hai giới hạn lớn hay ra thi. Thứ nhất là
+00:01:06.542 --> 00:01:09.955
+Tiếp theo, mô hình ngôn ngữ lớn <b>LLM</b>
 
 18
-00:01:41.156 --> 00:01:44.117
-<b>Hallucination</b> tức ảo giác <b>AI</b>
+00:01:09.975 --> 00:01:14.719
+hoạt động như thế nào? Nó không sao
+chép nguyên văn từ bách khoa toàn thư.
 
 19
-00:01:44.052 --> 00:01:49.788
-: tự bịa ra số liệu, ngày tháng hoặc trích dẫn nghe rất tự tin nhưng không hề có thật. Thứ hai là
+00:01:14.739 --> 00:01:17.165
+Nó thực hiện cơ chế <b>token prediction</b>
 
 20
-00:01:49.723 --> 00:01:54.922
-<b>Bias</b> tức thiên kiến, xuất phát từ dữ liệu huấn luyện mất cân bằng hoặc thiếu đa dạng.
+00:01:17.185 --> 00:01:21.366
+tức dự đoán từ tiếp theo có xác suất
+cao nhất dựa trên ngữ cảnh bạn nhập vào.
 
 21
-00:01:55.222 --> 00:02:00.285
-Và hãy thuộc lòng triết lý cốt lõi của Google cho giáo dục: <b>Augment, not replace</b>
+00:01:21.706 --> 00:01:26.325
+Vì vậy, khi bạn tải lên cùng lúc một
+bức ảnh sơ đồ thí nghiệm, một tệp PDF
 
 22
-00:02:00.220 --> 00:02:09.274
-chỉ hỗ trợ, khuếch đại năng lực để tiết kiệm thời gian soạn bài, tuyệt đối không thay thế phán đoán sư phạm, sự đồng cảm và kết nối con người của giáo viên.
+00:01:26.345 --> 00:01:31.145
+và đặt câu hỏi bằng chữ, khả năng hiểu
+đồng thời nhiều dạng dữ liệu đó gọi là
 
 23
-00:02:10.004 --> 00:02:22.463
-Bước 2, nhóm D2 chiếm 7 câu về kỹ thuật viết câu lệnh. Nếu bạn chỉ gõ một câu mơ hồ như: hãy viết giáo án hoặc tạo tiêu chí chấm điểm cho bài văn, kết quả sẽ rất chung chung và khó dùng ngay trên lớp.
+00:01:31.165 --> 00:01:34.352
+<b>Multimodal AI</b> hoặc <b>multimodality</b>
 
 24
-00:02:22.763 --> 00:02:29.648
-Hãy áp dụng khung 5 bước <b>PARTS</b> Chữ P là <b>Persona</b> gán vai trò cụ thể. Chữ A là <b>Aim</b>
+00:01:34.692 --> 00:01:41.136
+Vì dự đoán theo xác suất, mô hình <b>AI</b> có
+hai giới hạn lớn hay ra thi. Thứ nhất là
 
 25
-00:02:29.583 --> 00:02:33.387
-nêu rõ hành động mục tiêu. Chữ R là <b>Recipients</b>
+00:01:41.156 --> 00:01:44.032
+<b>Hallucination</b> tức ảo giác <b>AI</b>
 
 26
-00:02:33.322 --> 00:02:37.459
-mô tả đối tượng học sinh như lớp, trình độ đọc hoặc học sinh ngoại ngữ.
+00:01:44.052 --> 00:01:48.361
+: tự bịa ra số liệu, ngày tháng hoặc
+trích dẫn nghe rất tự tin nhưng không
 
 27
-00:02:37.759 --> 00:02:44.635
-Chữ T là <b>Theme</b> quy định giọng văn, độ dài và các ràng buộc. Cuối cùng chữ S là <b>Structure</b>
+00:01:48.381 --> 00:01:50.387
+hề có thật. Thứ hai là <b>Bias</b>
 
 28
-00:02:44.570 --> 00:02:47.573
-tức định dạng đầu ra như bảng ba cột, <b>rubric</b>
+00:01:50.407 --> 00:01:54.882
+tức thiên kiến, xuất phát từ dữ liệu huấn
+luyện mất cân bằng hoặc thiếu đa dạng.
 
 29
-00:02:47.508 --> 00:02:53.853
-hay danh sách câu hỏi. Đề thi rất hay hỏi tách riêng đâu là <b>Recipients</b> và đâu là <b>Structure</b>
+00:01:55.222 --> 00:02:00.200
+Và hãy thuộc lòng triết lý cốt lõi của
+Google cho giáo dục: <b>Augment, not replace</b>
 
 30
-00:02:53.788 --> 00:02:55.800
-nên bạn hãy nhớ kỹ năm từ này.
+00:02:00.220 --> 00:02:04.493
+chỉ hỗ trợ, khuếch đại năng lực để
+tiết kiệm thời gian soạn bài, tuyệt đối
 
 31
-00:02:56.100 --> 00:03:00.875
-Đừng dừng ở câu trả lời đầu tiên. Kỹ thuật chuẩn là <b>Iterative prompting</b>
+00:02:04.513 --> 00:02:09.234
+không thay thế phán đoán sư phạm, sự đồng
+cảm và kết nối con người của giáo viên.
 
 32
-00:03:00.810 --> 00:03:11.908
-tức hỏi lặp nhiều lượt ngay trong cùng một luồng hội thoại để giữ ngữ cảnh. Ví dụ lượt một tạo bản nháp, lượt hai yêu cầu rút gọn từ vựng cho dễ đọc hơn, lượt ba chuyển thành bảng chấm điểm.
+00:02:10.004 --> 00:02:14.533
+Bước 2, nhóm D2 chiếm 7 câu về kỹ
+thuật viết câu lệnh. Nếu bạn chỉ gõ một
 
 33
-00:03:12.208 --> 00:03:15.779
-Một mẹo ăn điểm nữa là biến AI thành <b>Socratic tutor</b>
+00:02:14.553 --> 00:02:19.020
+câu mơ hồ như: hãy viết giáo án hoặc
+tạo tiêu chí chấm điểm cho bài văn,
 
 34
-00:03:15.714 --> 00:03:25.850
-Thay vì đưa ngay đáp án cuối cùng, hãy dặn trợ lý đặt từng câu hỏi gợi mở, chờ học sinh trả lời rồi đưa gợi ý nhỏ. Cách này rèn tư duy phản biện hiệu quả hơn nhiều.
+00:02:19.040 --> 00:02:22.423
+kết quả sẽ rất chung chung
+và khó dùng ngay trên lớp.
 
 35
-00:03:26.580 --> 00:03:39.852
-Bước 3, nhóm D3 chiếm nhiều câu nhất với 8 câu: chọn đúng công cụ miễn phí theo tình huống. Khi cần lên ý tưởng bài mở đầu, viết nháp bảng tiêu chí chấm điểm hoặc dịch thông báo chung cho phụ huynh đã ẩn danh, hãy chọn
+00:02:22.763 --> 00:02:29.563
+Hãy áp dụng khung 5 bước <b>PARTS</b> Chữ P là
+<b>Persona</b> gán vai trò cụ thể. Chữ A là <b>Aim</b>
 
 36
-00:03:39.787 --> 00:03:40.590
-<b>Gemini app</b>
+00:02:29.583 --> 00:02:33.302
+nêu rõ hành động mục
+tiêu. Chữ R là <b>Recipients</b>
 
 37
-00:03:40.890 --> 00:03:51.018
-Nếu bạn muốn một trợ lý thông minh tái sử dụng cả học kỳ với quy tắc cố định, mà không phải dán lại câu lệnh mỗi ngày, ví dụ huấn luyện viên an toàn phòng thí nghiệm, hãy chọn
+00:02:33.322 --> 00:02:37.419
+mô tả đối tượng học sinh như lớp,
+trình độ đọc hoặc học sinh ngoại ngữ.
 
 38
-00:03:50.953 --> 00:03:51.689
-<b>Gems</b>
+00:02:37.759 --> 00:02:43.847
+Chữ T là <b>Theme</b> quy định giọng văn, độ
+dài và các ràng buộc. Cuối cùng chữ S là
 
 39
-00:03:51.989 --> 00:03:59.942
-Khi cần cùng công cụ chỉnh sửa trực tiếp từng đoạn trong một giáo án dài hoặc đoạn mã lệnh trên màn hình chia đôi song song, công cụ phù hợp nhất là
+00:02:43.867 --> 00:02:47.488
+<b>Structure</b> tức định dạng đầu
+ra như bảng ba cột, <b>rubric</b>
 
 40
-00:03:59.877 --> 00:04:01.123
-<b>Gemini Canvas</b>
+00:02:47.508 --> 00:02:53.064
+hay danh sách câu hỏi. Đề thi rất hay hỏi
+tách riêng đâu là <b>Recipients</b> và đâu là
 
 41
-00:04:01.423 --> 00:04:08.969
-Còn khi tổ chuyên môn cần nghiên cứu web nhiều bước để tổng hợp nguồn học liệu mở kèm liên kết kiểm chứng thành báo cáo có cấu trúc, hãy chọn
+00:02:53.084 --> 00:02:55.760
+<b>Structure</b> nên bạn hãy nhớ kỹ năm từ này.
 
 42
-00:04:08.904 --> 00:04:09.939
-<b>Deep Research</b>
+00:02:56.100 --> 00:03:00.790
+Đừng dừng ở câu trả lời đầu tiên. Kỹ
+thuật chuẩn là <b>Iterative prompting</b>
 
 43
-00:04:10.239 --> 00:04:14.629
-Trong lớp học đa trình độ, một ứng dụng cực mạnh là <b>Differentiation</b>
+00:03:00.810 --> 00:03:04.819
+tức hỏi lặp nhiều lượt ngay trong
+cùng một luồng hội thoại để giữ ngữ
 
 44
-00:04:14.564 --> 00:04:20.682
-tức phân hóa học liệu thành ba mức: bản hỗ trợ có bảng từ vựng <b>scaffolded</b> bản chuẩn theo lớp
+00:03:04.839 --> 00:03:09.140
+cảnh. Ví dụ lượt một tạo bản nháp,
+lượt hai yêu cầu rút gọn từ vựng cho dễ
 
 45
-00:04:20.617 --> 00:04:27.301
-<b>on-level</b> và bản mở rộng nâng cao <b>extension</b> giúp cả học sinh đang học tiếng Anh <b>ESL</b>
+00:03:09.160 --> 00:03:11.868
+đọc hơn, lượt ba chuyển
+thành bảng chấm điểm.
 
 46
-00:04:27.236 --> 00:04:28.764
-cũng theo kịp bài giảng.
+00:03:12.208 --> 00:03:15.694
+Một mẹo ăn điểm nữa là biến
+AI thành <b>Socratic tutor</b>
 
 47
-00:04:29.494 --> 00:04:36.180
-Bước 4, nhóm D4 chiếm 6 câu, gần như xoay quanh một ngôi sao duy nhất là <b>NotebookLM</b>
+00:03:15.714 --> 00:03:20.269
+Thay vì đưa ngay đáp án cuối cùng, hãy
+dặn trợ lý đặt từng câu hỏi gợi mở,
 
 48
-00:04:36.115 --> 00:04:41.460
-Khác với chatbot tìm trên web mở rộng, công cụ này hoạt động theo cơ chế <b>source-grounded</b>
+00:03:20.289 --> 00:03:24.844
+chờ học sinh trả lời rồi đưa gợi ý
+nhỏ. Cách này rèn tư duy phản biện hiệu
 
 49
-00:04:41.395 --> 00:04:49.538
-nghĩa là chỉ trả lời bám sát các tệp PDF, tài liệu, trang trình chiếu hay video bạn tải lên, giúp giảm tối đa ảo giác thông tin.
+00:03:24.864 --> 00:03:25.810
+quả hơn nhiều.
 
 50
-00:04:49.838 --> 00:04:52.964
-Mỗi câu trả lời đều kèm <b>inline citations</b>
+00:03:26.580 --> 00:03:31.066
+Bước 3, nhóm D3 chiếm nhiều câu nhất
+với 8 câu: chọn đúng công cụ miễn phí
 
 51
-00:04:52.899 --> 00:05:03.196
-tức các số trích dẫn nội tuyến để bạn bấm xem lại đúng đoạn gốc. Mẹo nhỏ: dù độ tin cậy cao hơn nhiều, giáo viên vẫn cần đối chiếu để không bỏ sót ngữ cảnh quan trọng.
+00:03:31.086 --> 00:03:35.450
+theo tình huống. Khi cần lên ý tưởng
+bài mở đầu, viết nháp bảng tiêu chí
 
 52
-00:05:03.496 --> 00:05:08.298
-Trong đề thi có ba tính năng nổi bật của công cụ này rất hay xuất hiện. Một là
+00:03:35.470 --> 00:03:40.550
+chấm điểm hoặc dịch thông báo chung cho
+phụ huynh đã ẩn danh, hãy chọn <b>Gemini app</b>
 
 53
-00:05:08.233 --> 00:05:09.394
-<b>Audio Overview</b>
+00:03:40.890 --> 00:03:44.977
+Nếu bạn muốn một trợ lý thông minh
+tái sử dụng cả học kỳ với quy tắc cố
 
 54
-00:05:09.329 --> 00:05:16.130
-biến tài liệu bài giảng khô khan thành bản podcast đối thoại giữa hai người dẫn, cực kỳ phù hợp cho học sinh học qua thính giác.
+00:03:44.997 --> 00:03:49.085
+định, mà không phải dán lại câu lệnh
+mỗi ngày, ví dụ huấn luyện viên an
 
 55
-00:05:16.430 --> 00:05:17.765
-Hai là <b>Mind Map</b>
+00:03:49.105 --> 00:03:51.649
+toàn phòng thí nghiệm, hãy chọn <b>Gems</b>
 
 56
-00:05:17.700 --> 00:05:23.020
-tạo sơ đồ tư duy tương tác để nhìn rõ liên kết giữa các khái niệm. Ba là tự động tạo
+00:03:51.989 --> 00:03:55.832
+Khi cần cùng công cụ chỉnh sửa trực
+tiếp từng đoạn trong một giáo án dài
 
 57
-00:05:22.955 --> 00:05:29.805
-<b>Study Guide</b> câu hỏi thường gặp <b>FAQ</b> và bản tóm tắt sổ tay nhân sự chỉ từ bộ nguồn bạn đã nạp.
+00:03:55.852 --> 00:03:59.857
+hoặc đoạn mã lệnh trên màn hình chia
+đôi song song, công cụ phù hợp nhất là
 
 58
-00:05:30.535 --> 00:05:36.821
-Bước 5, nhóm D5 chiếm 5 câu về bảo mật dữ liệu. Hãy phân biệt thật rõ tài khoản trường học
+00:03:59.877 --> 00:04:01.083
+<b>Gemini Canvas</b>
 
 59
-00:05:36.756 --> 00:05:38.873
-<b>Google Workspace for Education</b>
+00:04:01.423 --> 00:04:05.275
+Còn khi tổ chuyên môn cần nghiên cứu
+web nhiều bước để tổng hợp nguồn học
 
 60
-00:05:38.808 --> 00:05:48.144
-Dữ liệu hội thoại ở đây không dùng để huấn luyện mô hình ngôn ngữ, không có nhân viên đọc duyệt thủ công, và được thiết kế hỗ trợ tuân thủ các quy định bảo vệ học sinh như
+00:04:05.295 --> 00:04:09.899
+liệu mở kèm liên kết kiểm chứng thành báo
+cáo có cấu trúc, hãy chọn <b>Deep Research</b>
 
 61
-00:05:48.079 --> 00:05:49.607
-<b>FERPA</b> và <b>COPPA</b>
+00:04:10.239 --> 00:04:14.544
+Trong lớp học đa trình độ, một ứng
+dụng cực mạnh là <b>Differentiation</b>
 
 62
-00:05:49.907 --> 00:05:58.579
-Ngược lại, tài khoản cá nhân có chính sách dữ liệu khác. Quy tắc sống còn là tuyệt đối không bao giờ dán thông tin định danh cá nhân, viết tắt là
+00:04:14.564 --> 00:04:19.392
+tức phân hóa học liệu thành ba mức:
+bản hỗ trợ có bảng từ vựng <b>scaffolded</b>
 
 63
-00:05:58.514 --> 00:06:06.688
-<b>PII</b> như họ tên kèm điểm số, địa chỉ nhà, hồ sơ y tế, nhu cầu đặc biệt <b>IEP</b>
+00:04:19.412 --> 00:04:23.871
+bản chuẩn theo lớp <b>on-level</b> và
+bản mở rộng nâng cao <b>extension</b>
 
 64
-00:06:06.623 --> 00:06:09.207
-hay mật khẩu học sinh vào công cụ cá nhân.
+00:04:23.891 --> 00:04:28.724
+giúp cả học sinh đang học tiếng
+Anh <b>ESL</b> cũng theo kịp bài giảng.
 
 65
-00:06:09.507 --> 00:06:15.063
-Nếu bạn ở nhà dùng tài khoản cá nhân để nhờ góp ý một đoạn bài làm, hãy luôn thực hiện bước
+00:04:29.494 --> 00:04:34.752
+Bước 4, nhóm D4 chiếm 6 câu, gần như
+xoay quanh một ngôi sao duy nhất là
 
 66
-00:06:14.998 --> 00:06:15.925
-<b>Anonymize</b>
+00:04:34.772 --> 00:04:36.095
+<b>NotebookLM</b>
 
 67
-00:06:15.860 --> 00:06:24.689
-tức ẩn danh hóa toàn bộ dữ liệu trước khi gửi: xóa tên thật, xóa số điện thoại và thông tin nhạy cảm, chỉ giữ lại đoạn văn gắn nhãn chung như học sinh A.
+00:04:36.115 --> 00:04:40.444
+Khác với chatbot tìm trên web mở rộng,
+công cụ này hoạt động theo cơ chế
 
 68
-00:06:24.989 --> 00:06:34.824
-Và nhớ một câu bẫy đúng sai quen thuộc: không bao giờ mặc định mọi tiện ích mở rộng trình duyệt miễn phí đều đạt chuẩn bảo mật của trường. Chỉ dùng công cụ đã được nhà trường phê duyệt.
+00:04:40.464 --> 00:04:41.375
+<b>source-grounded</b>
 
 69
-00:06:35.554 --> 00:06:42.093
-Bước cuối cùng, nhóm D6 chiếm 5 câu về trí tuệ nhân tạo có trách nhiệm. Từ khóa vàng số một là
+00:04:41.395 --> 00:04:45.987
+nghĩa là chỉ trả lời bám sát các tệp
+PDF, tài liệu, trang trình chiếu hay
 
 70
-00:06:42.028 --> 00:06:42.901
-<b>Human-in-the-loop</b>
+00:04:46.007 --> 00:04:49.498
+video bạn tải lên, giúp giảm
+tối đa ảo giác thông tin.
 
 71
-00:06:42.836 --> 00:06:51.025
-Công cụ chỉ tạo bản nháp; chính giáo viên luôn là người rà soát độ chính xác, tính công bằng, phù hợp sư phạm và chịu trách nhiệm cuối cùng.
+00:04:49.838 --> 00:04:52.879
+Mỗi câu trả lời đều kèm <b>inline citations</b>
 
 72
-00:06:51.325 --> 00:06:57.607
-Khi gặp số liệu hay trích dẫn, đừng chỉ hỏi lại chatbot là bạn có chắc không. Hãy kiểm chứng chéo
+00:04:52.899 --> 00:04:57.382
+tức các số trích dẫn nội tuyến để bạn
+bấm xem lại đúng đoạn gốc. Mẹo nhỏ:
 
 73
-00:06:57.542 --> 00:07:02.887
-<b>cross-check</b> với nguồn uy tín bên ngoài. Đồng thời thực hành minh bạch <b>Transparency</b>
+00:04:57.402 --> 00:05:01.822
+dù độ tin cậy cao hơn nhiều, giáo
+viên vẫn cần đối chiếu để không bỏ sót
 
 74
-00:07:02.822 --> 00:07:05.973
-và giữ vững liêm chính học thuật <b>Academic integrity</b>
+00:05:01.842 --> 00:05:03.156
+ngữ cảnh quan trọng.
 
 75
-00:07:05.908 --> 00:07:09.661
-bằng cách quy định rõ khi nào học sinh được dùng công cụ này để học hỏi.
+00:05:03.496 --> 00:05:08.213
+Trong đề thi có ba tính năng nổi bật của
+công cụ này rất hay xuất hiện. Một là
 
 76
-00:07:09.961 --> 00:07:28.008
-Trước khi vào phòng thi, ghi nhớ bốn đáp án bẫy cứ gặp là loại ngay: một, dán dữ liệu cá nhân học sinh vào tài khoản cá nhân; hai, tin kết quả tuyệt đối và bỏ qua bước kiểm chứng; ba, giao công cụ chấm điểm cuối kỳ thay hẳn giáo viên; bốn, để nó làm hộ toàn bộ bài tập cho học sinh.
+00:05:08.233 --> 00:05:09.309
+<b>Audio Overview</b>
 
 77
-00:07:28.308 --> 00:07:36.419
-Chiến lược về đích của bạn rất rõ ràng: luyện đề thi thử tiếng Anh đạt từ 33 trên 37 câu, rà kỹ các từ khóa in hoa như
+00:05:09.329 --> 00:05:12.939
+biến tài liệu bài giảng khô khan
+thành bản podcast đối thoại giữa hai
 
 78
-00:07:36.354 --> 00:07:41.277
-<b>BEST, MOST, FIRST, NOT</b> và yêu cầu chọn hai đáp án <b>Select TWO</b>
+00:05:12.959 --> 00:05:16.090
+người dẫn, cực kỳ phù hợp cho
+học sinh học qua thính giác.
 
 79
-00:07:41.212 --> 00:07:46.389
-Chúc bạn ôn tập hiệu quả và tự tin vượt qua kỳ thi <b>Gemini Certified Educator</b>
+00:05:16.430 --> 00:05:17.680
+Hai là <b>Mind Map</b>
 
 80
-00:07:46.324 --> 00:07:47.608
+00:05:17.700 --> 00:05:22.191
+tạo sơ đồ tư duy tương tác để nhìn
+rõ liên kết giữa các khái niệm. Ba là
+
+81
+00:05:22.211 --> 00:05:26.320
+tự động tạo <b>Study Guide</b>
+câu hỏi thường gặp <b>FAQ</b>
+
+82
+00:05:26.340 --> 00:05:29.765
+và bản tóm tắt sổ tay nhân sự
+chỉ từ bộ nguồn bạn đã nạp.
+
+83
+00:05:30.535 --> 00:05:35.573
+Bước 5, nhóm D5 chiếm 5 câu về bảo
+mật dữ liệu. Hãy phân biệt thật rõ tài
+
+84
+00:05:35.593 --> 00:05:38.788
+khoản trường học
+<b>Google Workspace for Education</b>
+
+85
+00:05:38.808 --> 00:05:42.714
+Dữ liệu hội thoại ở đây không dùng
+để huấn luyện mô hình ngôn ngữ, không
+
+86
+00:05:42.734 --> 00:05:46.695
+có nhân viên đọc duyệt thủ công, và
+được thiết kế hỗ trợ tuân thủ các quy
+
+87
+00:05:46.715 --> 00:05:49.567
+định bảo vệ học sinh như <b>FERPA</b> và <b>COPPA</b>
+
+88
+00:05:49.907 --> 00:05:54.222
+Ngược lại, tài khoản cá nhân có chính
+sách dữ liệu khác. Quy tắc sống còn
+
+89
+00:05:54.242 --> 00:05:59.829
+là tuyệt đối không bao giờ dán thông
+tin định danh cá nhân, viết tắt là <b>PII</b>
+
+90
+00:05:59.849 --> 00:06:06.603
+như họ tên kèm điểm số, địa chỉ nhà,
+hồ sơ y tế, nhu cầu đặc biệt <b>IEP</b>
+
+91
+00:06:06.623 --> 00:06:09.167
+hay mật khẩu học sinh vào công cụ cá nhân.
+
+92
+00:06:09.507 --> 00:06:13.775
+Nếu bạn ở nhà dùng tài khoản cá nhân
+để nhờ góp ý một đoạn bài làm, hãy
+
+93
+00:06:13.795 --> 00:06:15.840
+luôn thực hiện bước <b>Anonymize</b>
+
+94
+00:06:15.860 --> 00:06:19.993
+tức ẩn danh hóa toàn bộ dữ liệu trước
+khi gửi: xóa tên thật, xóa số điện
+
+95
+00:06:20.013 --> 00:06:24.649
+thoại và thông tin nhạy cảm, chỉ giữ lại
+đoạn văn gắn nhãn chung như học sinh A.
+
+96
+00:06:24.989 --> 00:06:28.738
+Và nhớ một câu bẫy đúng sai quen
+thuộc: không bao giờ mặc định mọi tiện
+
+97
+00:06:28.758 --> 00:06:32.454
+ích mở rộng trình duyệt miễn phí đều
+đạt chuẩn bảo mật của trường. Chỉ
+
+98
+00:06:32.474 --> 00:06:34.784
+dùng công cụ đã được nhà trường phê duyệt.
+
+99
+00:06:35.554 --> 00:06:40.642
+Bước cuối cùng, nhóm D6 chiếm 5 câu
+về trí tuệ nhân tạo có trách nhiệm. Từ
+
+100
+00:06:40.662 --> 00:06:42.816
+khóa vàng số một là <b>Human-in-the-loop</b>
+
+101
+00:06:42.836 --> 00:06:46.996
+Công cụ chỉ tạo bản nháp; chính giáo
+viên luôn là người rà soát độ chính
+
+102
+00:06:47.016 --> 00:06:50.985
+xác, tính công bằng, phù hợp sư
+phạm và chịu trách nhiệm cuối cùng.
+
+103
+00:06:51.325 --> 00:06:55.798
+Khi gặp số liệu hay trích dẫn, đừng
+chỉ hỏi lại chatbot là bạn có chắc
+
+104
+00:06:55.818 --> 00:06:58.285
+không. Hãy kiểm chứng chéo <b>cross-check</b>
+
+105
+00:06:58.305 --> 00:07:02.802
+với nguồn uy tín bên ngoài. Đồng
+thời thực hành minh bạch <b>Transparency</b>
+
+106
+00:07:02.822 --> 00:07:05.888
+và giữ vững liêm chính học
+thuật <b>Academic integrity</b>
+
+107
+00:07:05.908 --> 00:07:09.621
+bằng cách quy định rõ khi nào học
+sinh được dùng công cụ này để học hỏi.
+
+108
+00:07:09.961 --> 00:07:14.632
+Trước khi vào phòng thi, ghi nhớ bốn
+đáp án bẫy cứ gặp là loại ngay: một,
+
+109
+00:07:14.652 --> 00:07:19.386
+dán dữ liệu cá nhân học sinh vào tài
+khoản cá nhân; hai, tin kết quả tuyệt
+
+110
+00:07:19.406 --> 00:07:24.141
+đối và bỏ qua bước kiểm chứng; ba,
+giao công cụ chấm điểm cuối kỳ thay hẳn
+
+111
+00:07:24.161 --> 00:07:27.968
+giáo viên; bốn, để nó làm hộ
+toàn bộ bài tập cho học sinh.
+
+112
+00:07:28.308 --> 00:07:33.274
+Chiến lược về đích của bạn rất rõ
+ràng: luyện đề thi thử tiếng Anh đạt từ
+
+113
+00:07:33.294 --> 00:07:38.292
+33 trên 37 câu, rà kỹ các từ khóa
+in hoa như <b>BEST, MOST, FIRST, NOT</b>
+
+114
+00:07:38.312 --> 00:07:41.192
+và yêu cầu chọn hai đáp án <b>Select TWO</b>
+
+115
+00:07:41.212 --> 00:07:46.304
+Chúc bạn ôn tập hiệu quả và tự tin vượt
+qua kỳ thi <b>Gemini Certified Educator</b>
+
+116
+00:07:46.324 --> 00:07:47.568
 ngay lần đầu tiên!

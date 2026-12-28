@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Video Trực Quan Ôn Thi Gemini Certified Educator — GG Edu Cert Hub</title>
-  <meta name="description" content="Video bài giảng trực quan ôn thi chứng chỉ Gemini Certified Educator (en-US): giải thích từng bước bằng tiếng Việt, phát âm chuẩn 26 từ khóa tiếng Anh (en-US), phụ đề đồng bộ." />
+  <title>7 Video Theo Lộ Trình — Gemini Certified Educator · GG Edu Cert Hub</title>
+  <meta name="description" content="7 video bài giảng trực quan theo lộ trình Ngày 1–6b ôn thi Gemini Certified Educator (en-US): hình sạch không bị che, script song ngữ bật/tắt linh hoạt, phát âm chuẩn 26 từ khóa tiếng Anh (en-US)." />
   <style>
     :root {
       --bg: #f3f6fb;
@@ -66,7 +66,7 @@
       border-bottom: 1px solid var(--border);
     }
     .topnav-inner {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
@@ -91,12 +91,7 @@
       background: linear-gradient(135deg, #1a73e8, #34a853);
       display: inline-block;
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .nav-pill {
       padding: 6px 11px;
       border-radius: 999px;
@@ -110,30 +105,27 @@
       color: var(--primary);
     }
 
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 20px 16px 72px;
-    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 18px 16px 72px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       transition: transform 0.12s, background 0.15s, border-color 0.15s;
     }
     .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-sm { padding: 5px 10px; font-size: 0.79rem; }
     .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
     .btn-active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
@@ -142,35 +134,36 @@
       background: linear-gradient(135deg, #1a73e8 0%, #0f4c81 60%, #137333 100%);
       color: #fff;
       border-radius: 20px;
-      padding: 22px 26px;
+      padding: 20px 24px;
       box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
     .hero-mini .badge {
       display: inline-block;
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.3);
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
-    .hero-mini h1 { margin: 0 0 6px; font-size: 1.55rem; line-height: 1.25; }
-    .hero-mini p { margin: 0; font-size: 0.94rem; opacity: 0.92; max-width: 720px; }
+    .hero-mini h1 { margin: 0 0 5px; font-size: 1.48rem; line-height: 1.25; }
+    .hero-mini p { margin: 0; font-size: 0.92rem; opacity: 0.93; max-width: 740px; }
 
+    /* Player Layout */
     .player-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
       gap: 18px;
       align-items: start;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .player-grid { grid-template-columns: 1fr; }
     }
 
@@ -178,14 +171,19 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px;
       box-shadow: var(--shadow);
     }
 
     .video-shell {
       padding: 0;
       overflow: hidden;
+      background: var(--surface);
+    }
+    .video-stage {
+      position: relative;
       background: #0b1120;
+      width: 100%;
     }
     video#lesson-video {
       width: 100%;
@@ -193,37 +191,210 @@
       aspect-ratio: 16 / 9;
       background: #0b1120;
     }
+
+    /* Live Bilingual Karaoke Script Bar (Toggleable: off | below | overlay) */
+    .script-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      border-top: 1px solid #26344d;
+      padding: 11px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 66px;
+      transition: opacity 0.18s ease;
+    }
+    .script-bar.hidden { display: none; }
+
+    .video-stage.mode-overlay .script-bar {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 52px; /* stay clear of native HTML5 controls */
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      min-height: 0;
+      padding: 9px 14px;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .video-stage:fullscreen .script-bar:not(.hidden),
+    .video-stage:-webkit-full-screen .script-bar:not(.hidden) {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 62px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .script-badge-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      min-width: 68px;
+      padding-top: 2px;
+    }
+    .lang-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: #0ea5e9;
+      color: #0b1120;
+    }
+    .lang-pill.is-en { background: #fbbf24; color: #0f172a; }
+    .lang-sub { font-size: 0.67rem; color: #94a3b8; font-weight: 600; white-space: nowrap; }
+
+    .script-text {
+      flex: 1;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      min-width: 0;
+    }
+    .script-seg.is-active { color: #ffffff; font-weight: 600; }
+    .script-en {
+      display: inline-block;
+      padding: 0 7px;
+      margin: 0 2px;
+      border-radius: 7px;
+      background: #1e3a8a;
+      color: #dbeafe;
+      border: 1px solid #3b82f6;
+      font-weight: 700;
+      font-size: 0.91rem;
+      transition: background 0.12s, color 0.12s, transform 0.12s;
+    }
+    .script-en.is-active {
+      background: #fbbf24;
+      color: #0f172a;
+      border-color: #fef08a;
+      transform: scale(1.03);
+    }
+
+    /* Quick compact hide button inside below-bar */
+    .script-close-btn {
+      background: rgba(148, 163, 184, 0.15);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      align-self: center;
+    }
+    .script-close-btn:hover { background: rgba(255,255,255,0.2); color: #fff; }
+    .video-stage.mode-overlay .script-close-btn { display: none; }
+
+    /* Toolbar */
     .video-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 15px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .tb-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 12px 16px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
     }
-    .speed-group {
+    .now-playing { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+    .now-playing strong { color: var(--text); }
+    .day-chip {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .seg-control {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg-btn.active { background: var(--primary); color: #fff; }
+    .seg-btn:hover:not(.active) { color: var(--text); }
+    .tb-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .speed-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .part-links {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 8px;
       flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
     }
-    .speed-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
-    .now-playing {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .now-playing strong { color: var(--text); }
 
-    /* Chapters sidebar */
+    /* Roadmap parts sidebar */
+    .sidebar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .progress-bar-wrap {
+      height: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1a73e8, #34a853);
+      transition: width 0.25s ease;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
     .chapter-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
-      max-height: 520px;
+      gap: 7px;
+      max-height: 510px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -233,10 +404,10 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       cursor: pointer;
       display: flex;
-      gap: 10px;
+      gap: 9px;
       align-items: flex-start;
       color: var(--text);
       transition: border-color 0.15s, background 0.15s, transform 0.12s;
@@ -247,25 +418,55 @@
       border-color: var(--primary);
       box-shadow: inset 3px 0 0 var(--primary);
     }
-    .ch-time {
-      font-family: Consolas, monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
+    .ch-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: transparent;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+    .ch-check.done {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .ch-meta { flex: 1; min-width: 0; }
+    .ch-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .ch-day {
+      font-size: 0.69rem;
+      font-weight: 800;
       color: var(--primary);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px 7px;
-      flex-shrink: 0;
-      margin-top: 2px;
+      border-radius: 999px;
+      padding: 1px 7px;
     }
-    .ch-meta { flex: 1; min-width: 0; }
-    .ch-code { font-size: 0.7rem; font-weight: 800; color: var(--muted); letter-spacing: 0.04em; }
-    .ch-title { font-size: 0.9rem; font-weight: 700; line-height: 1.3; }
-    .ch-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .ch-time {
+      font-family: Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .ch-title { font-size: 0.87rem; font-weight: 700; line-height: 1.3; }
+    .ch-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 
-    /* Tabs */
-    .section { margin-top: 24px; }
+    /* Roadmap Cards Grid */
+    .section { margin-top: 26px; }
     .sec-head {
       display: flex;
       justify-content: space-between;
@@ -274,9 +475,42 @@
       flex-wrap: wrap;
       margin-bottom: 12px;
     }
-    .sec-head h2 { margin: 0; font-size: 1.25rem; }
-    .sec-desc { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .sec-head h2 { margin: 0; font-size: 1.2rem; }
+    .sec-desc { margin: 4px 0 0; font-size: 0.86rem; color: var(--muted); }
 
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .rm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s, border-color 0.15s;
+    }
+    .rm-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .rm-card.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft), var(--shadow); }
+    .rm-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      background: #0b1120;
+    }
+    .rm-body { padding: 11px 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .rm-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .rm-title { font-size: 0.92rem; font-weight: 800; line-height: 1.3; }
+    .rm-sub { font-size: 0.78rem; color: var(--muted); flex: 1; }
+    .rm-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+
+    /* Keywords */
     .chips { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip {
       padding: 6px 12px;
@@ -284,62 +518,35 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Keywords Grid */
-    .kw-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 12px;
-    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .kw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
     .kw-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       box-shadow: var(--shadow);
     }
-    .kw-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .kw-term { font-size: 1.04rem; font-weight: 800; color: var(--primary-dark); }
-    .kw-dom {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .kw-ipa {
-      font-family: "Segoe UI", Arial, sans-serif;
-      font-size: 0.82rem;
-      color: var(--purple);
-      font-weight: 600;
-    }
-    .kw-vi { font-size: 0.86rem; color: var(--muted); flex: 1; }
+    .kw-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kw-term { font-size: 1.02rem; font-weight: 800; color: var(--primary-dark); }
+    .kw-dom { font-size: 0.71rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .kw-ipa { font-size: 0.8rem; color: var(--purple); font-weight: 600; }
+    .kw-vi { font-size: 0.84rem; color: var(--muted); flex: 1; }
     .kw-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     /* Transcript */
     .transcript-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 440px;
+      gap: 7px;
+      max-height: 430px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -352,19 +559,11 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
     }
     .tr-row:hover { border-color: var(--primary); }
     .tr-row.active { background: var(--primary-soft); border-color: var(--primary); }
-    .tr-time {
-      font-family: Consolas, monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-      padding-top: 2px;
-      flex-shrink: 0;
-    }
-    .tr-text { font-size: 0.9rem; line-height: 1.55; }
+    .tr-time { font-family: Consolas, monospace; font-size: 0.77rem; font-weight: 700; color: var(--primary); padding-top: 2px; flex-shrink: 0; }
+    .tr-text { font-size: 0.89rem; line-height: 1.55; }
     .en-pill {
       display: inline-block;
       padding: 0 7px;
@@ -374,15 +573,21 @@
       color: var(--warn);
       border: 1px solid rgba(245, 158, 11, 0.35);
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
-    footer {
-      margin-top: 40px;
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--muted);
+    .kbd {
+      display: inline-block;
+      padding: 0 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.72rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--text);
     }
+
+    footer { margin-top: 40px; text-align: center; font-size: 0.83rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -391,7 +596,7 @@
       <a class="brand" href="./index.html"><span class="brand-dot"></span> GG Edu Cert Hub</a>
       <div class="nav-links">
         <a class="nav-pill" href="./index.html">🏠 Trang chủ</a>
-        <a class="nav-pill active" href="./videos.html">🎬 Video bài giảng</a>
+        <a class="nav-pill active" href="./videos.html">🎬 7 Video lộ trình</a>
         <a class="nav-pill" href="./00_14_DAY_EXAM_CLUSTER/03_MOCK_EXAM_STANDARD_EN.html">📝 Mock EN (37 câu)</a>
         <a class="nav-pill" href="./00_14_DAY_EXAM_CLUSTER/07_HARD_TRAP_DRILL_EN.html">🔥 20 câu bẫy</a>
         <a class="nav-pill" href="./FLASHCARDS_TONG_HOP.html">🃏 Flashcards</a>
@@ -403,55 +608,110 @@
   <main class="container">
     <header class="hero-mini">
       <div>
-        <div class="badge">🎬 HD 720p · GIẢI THÍCH TỪNG BƯỚC · EN-US PRONUNCIATION</div>
-        <h1>Video Trực Quan: Ôn Thi Gemini Certified Educator (en-US)</h1>
-        <p>Giải thích chi tiết từng bước bằng <strong>tiếng Việt (Ava Multilingual Neural)</strong> kết hợp phát âm chuẩn bản ngữ cho toàn bộ từ khoá <strong>tiếng Anh (en-US-AvaNeural)</strong>. Bấm vào từng chương hoặc từng từ khoá để nhảy đúng vị trí và luyện nghe.</p>
+        <div class="badge">🎬 7 VIDEO THEO LỘ TRÌNH NGÀY 1–6b · HÌNH SẠCH · -14 LUFS · EN-US</div>
+        <h1>Video Trực Quan Ôn Thi Gemini Certified Educator</h1>
+        <p>Đã tách thành <strong>7 phần ngắn theo lộ trình 14 ngày</strong> (mỗi phần ~50–85 giây) kèm bản <strong>trọn bộ</strong>. Hình vẽ HD <strong>không bị phụ đề đè lên</strong> — bạn có thể bấm nút <strong>Script</strong> (phím <span class="kbd" style="color:#0f172a;background:#fff;">C</span>) để <strong>Ẩn</strong>, đặt <strong>Dưới video</strong> hoặc <strong>Đè trên video</strong>.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" style="background:#fff;color:#1557b0;border-color:#fff;" href="./assets/videos/gemini-educator-masterclass.mp4" download>⬇ Tải MP4</a>
-        <a class="btn" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35);" href="./00_14_DAY_EXAM_CLUSTER/03_MOCK_EXAM_STANDARD_EN.html">▶ Làm Mock Exam</a>
+        <a class="btn" id="btn-download-current" style="background:#fff;color:#1557b0;border-color:#fff;" href="./assets/videos/parts/part-01-intro.mp4" download>⬇ Tải phần đang xem</a>
+        <a class="btn" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35);" href="./assets/videos/gemini-educator-masterclass.mp4" download>⬇ Tải trọn bộ</a>
       </div>
     </header>
 
     <div class="player-grid">
       <!-- Video Player Card -->
       <div class="card video-shell">
-        <video id="lesson-video" controls preload="metadata" playsinline poster="./assets/videos/poster.png">
-          <source src="./assets/videos/gemini-educator-masterclass.mp4" type="video/mp4" />
-          <track kind="subtitles" srclang="vi" label="Tiếng Việt + Từ khoá EN" src="./assets/videos/gemini-educator-masterclass.vtt" default />
-          Trình duyệt của bạn không hỗ trợ phát video HTML5.
-        </video>
-        <div class="video-toolbar">
-          <div class="now-playing">Đang xem: <strong id="now-chapter-title">Mở đầu — Tổng quan kỳ thi</strong></div>
-          <div class="speed-group">
-            <span class="speed-label">Tốc độ:</span>
-            <button class="btn btn-sm" data-speed="0.75">0.75×</button>
-            <button class="btn btn-sm btn-active" data-speed="1">1×</button>
-            <button class="btn btn-sm" data-speed="1.25">1.25×</button>
-            <button class="btn btn-sm" data-speed="1.5">1.5×</button>
-            <button class="btn btn-sm" data-speed="2">2×</button>
+        <div class="video-stage mode-below" id="video-stage">
+          <video id="lesson-video" controls preload="metadata" playsinline poster="./assets/videos/parts/part-01-intro.png">
+            <source src="./assets/videos/parts/part-01-intro.mp4" type="video/mp4" />
+            <track id="lesson-track" kind="subtitles" srclang="vi" label="Tiếng Việt + Từ khoá EN" src="./assets/videos/parts/part-01-intro.vtt" />
+            Trình duyệt của bạn không hỗ trợ phát video HTML5.
+          </video>
+
+          <!-- Toggleable Live Bilingual Karaoke Script -->
+          <div class="script-bar" id="script-bar" aria-live="polite">
+            <div class="script-badge-col">
+              <span class="lang-pill" id="script-lang-pill">VI</span>
+              <span class="lang-sub" id="script-lang-sub">Giải thích</span>
+            </div>
+            <div class="script-text" id="script-text">Bấm ▶ để bắt đầu xem video và theo dõi lời thoại song ngữ.</div>
+            <button class="script-close-btn" id="btn-hide-script" type="button" title="Ẩn script (phím C)">✕ Ẩn</button>
           </div>
+        </div>
+
+        <div class="video-toolbar">
+          <div class="tb-row">
+            <div class="now-playing">
+              <span class="day-chip" id="now-day-badge">Ngày 1</span>
+              <strong id="now-chapter-title">Đang tải...</strong>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm" id="btn-prev-part" type="button">⏮ Phần trước</button>
+              <button class="btn btn-sm btn-primary" id="btn-next-part" type="button">Phần sau ⏭</button>
+            </div>
+          </div>
+
+          <div class="tb-row">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="tb-label">Script (<span class="kbd">C</span>):</span>
+              <div class="seg-control" id="script-mode-group" role="group" aria-label="Chế độ hiển thị script">
+                <button class="seg-btn" type="button" data-script-mode="off">Ẩn</button>
+                <button class="seg-btn active" type="button" data-script-mode="below">Dưới video</button>
+                <button class="seg-btn" type="button" data-script-mode="overlay">Đè trên video</button>
+              </div>
+              <button class="btn btn-sm btn-active" id="btn-autonext" type="button" title="Tự phát phần tiếp theo khi xem xong">Tự chuyển phần: Bật</button>
+            </div>
+
+            <div class="speed-group">
+              <span class="tb-label">Tốc độ:</span>
+              <button class="btn btn-sm" type="button" data-speed="0.75">0.75×</button>
+              <button class="btn btn-sm btn-active" type="button" data-speed="1">1×</button>
+              <button class="btn btn-sm" type="button" data-speed="1.25">1.25×</button>
+              <button class="btn btn-sm" type="button" data-speed="1.5">1.5×</button>
+              <button class="btn btn-sm" type="button" data-speed="2">2×</button>
+            </div>
+          </div>
+
+          <div class="part-links" id="part-links"></div>
         </div>
       </div>
 
-      <!-- Chapters Sidebar -->
+      <!-- Roadmap Sidebar -->
       <aside class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <h2 style="margin:0;font-size:1.05rem;">📑 Mục lục từng bước</h2>
-          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;" id="total-dur-label">--:--</span>
+        <div class="sidebar-head">
+          <h2 style="margin:0;font-size:1.04rem;">🗺 Lộ trình 7 phần</h2>
+          <span style="font-size:0.78rem;color:var(--ok);font-weight:800;" id="watched-label">0 / 7 đã xem</span>
         </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="watched-bar"></div></div>
+
+        <div class="mode-switch">
+          <button class="btn btn-sm btn-active" id="mode-parts" type="button">📦 Theo từng phần</button>
+          <button class="btn btn-sm" id="mode-full" type="button">🎞 Trọn bộ (<span id="full-dur-short">--:--</span>)</button>
+        </div>
+
         <div class="chapter-list" id="chapter-list">
-          <div style="font-size:0.85rem;color:var(--muted);">Đang tải danh sách chương...</div>
+          <div style="font-size:0.85rem;color:var(--muted);">Đang tải lộ trình video...</div>
         </div>
       </aside>
     </div>
+
+    <!-- All 7 Roadmap Part Cards with Preview Thumbnails -->
+    <section class="section" id="roadmap-parts">
+      <div class="sec-head">
+        <div>
+          <h2>📚 Xem Nhanh Từng Video Theo Lộ Trình Ngày 1 → Ngày 6b</h2>
+          <p class="sec-desc">Mỗi phần đi thẳng vào đúng 1 ngày học trong <a href="./viewer.html?doc=00_14_DAY_EXAM_CLUSTER/01_KE_HOACH_14_NGAY.md">Kế hoạch 14 ngày</a>, có nút tải MP4 riêng và liên kết tài liệu thực hành đi kèm.</p>
+        </div>
+      </div>
+      <div class="roadmap-grid" id="roadmap-grid"></div>
+    </section>
 
     <!-- Interactive Keyword Pronunciation Glossary -->
     <section class="section" id="glossary">
       <div class="sec-head">
         <div>
           <h2>🔊 Từ Điển Phát Âm Từ Khoá Tiếng Anh Chuẩn (en-US)</h2>
-          <p class="sec-desc">Mỗi từ khoá có file âm thanh bản ngữ <code>en-US-AvaNeural</code> riêng, phiên âm IPA, nghĩa tiếng Việt và nút nhảy đúng đoạn giải thích trong video.</p>
+          <p class="sec-desc">26 file âm thanh bản ngữ <code>en-US-AvaNeural</code> riêng, phiên âm IPA, nghĩa tiếng Việt và nút nhảy thẳng tới đúng video phần chứa từ khoá đó.</p>
         </div>
         <div class="chips" id="kw-filters">
           <button class="chip active" data-dom="ALL">Tất cả</button>
@@ -470,8 +730,8 @@
     <section class="section" id="transcript">
       <div class="sec-head">
         <div>
-          <h2>📝 Lời Thoại Song Ngữ Đồng Bộ Theo Thời Gian Thực</h2>
-          <p class="sec-desc">Bấm vào bất kỳ đoạn nào để tua thẳng đến giây đó trong video. Từ khoá màu vàng là các thuật ngữ tiếng Anh được đọc chuẩn bản ngữ.</p>
+          <h2 id="transcript-heading">📝 Toàn Bộ Lời Thoại Song Ngữ (Phần đang xem)</h2>
+          <p class="sec-desc">Bấm vào bất kỳ đoạn nào để tua thẳng đến giây đó. Thuật ngữ màu vàng là từ khoá tiếng Anh được đọc chuẩn bản ngữ.</p>
         </div>
         <button class="btn btn-sm btn-active" id="btn-autoscroll" type="button">Cuộn tự động: Bật</button>
       </div>
@@ -481,14 +741,14 @@
     </section>
 
     <footer>
-      GG Edu Cert Hub · Video ôn tập trực quan Gemini Certified Educator (<code>en-US</code>) · Giọng đọc đồng nhất: <code>Ava Multilingual Neural</code> (VI) &amp; <code>en-US-AvaNeural</code> (từ khoá EN).
+      GG Edu Cert Hub · 7 Video trực quan ôn thi Gemini Certified Educator (<code>en-US</code>) · Âm lượng chuẩn <code>-14 LUFS</code> · Phụ đề VTT không chồng giờ · Giọng đọc: <code>Ava Multilingual Neural</code> (VI) &amp; <code>en-US-AvaNeural</code> (từ khoá EN).
     </footer>
   </main>
 
   <audio id="kw-audio" preload="none"></audio>
 
   <script>
-    // Theme sync with index.html
+    // ---------- Theme ----------
     const THEME_KEY = "gg_cer_portal_theme_v1";
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
@@ -499,17 +759,42 @@
       applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
     };
 
+    // ---------- Persistent State ----------
+    const WATCHED_KEY = "gg_cer_videos_watched_v1";
+    const SCRIPT_MODE_KEY = "gg_cer_script_mode_v1";
+    const AUTONEXT_KEY = "gg_cer_videos_autonext_v1";
+
+    let watched = new Set(JSON.parse(localStorage.getItem(WATCHED_KEY) || "[]"));
+    let scriptMode = localStorage.getItem(SCRIPT_MODE_KEY) || "below"; // off | below | overlay
+    let autoNext = (localStorage.getItem(AUTONEXT_KEY) ?? "1") === "1";
+    let autoScroll = true;
+    let currentDom = "ALL";
+    let playMode = "parts"; // parts | full
+    let currentPartIdx = 0;
+    let META = null;
+    let lastBeatId = null;
+    let lastSegKey = null;
+
+    // ---------- DOM Refs ----------
     const video = document.getElementById("lesson-video");
+    const track = document.getElementById("lesson-track");
+    const stage = document.getElementById("video-stage");
+    const scriptBar = document.getElementById("script-bar");
+    const scriptLangPill = document.getElementById("script-lang-pill");
+    const scriptLangSub = document.getElementById("script-lang-sub");
+    const scriptText = document.getElementById("script-text");
     const kwAudio = document.getElementById("kw-audio");
     const chapterList = document.getElementById("chapter-list");
+    const roadmapGrid = document.getElementById("roadmap-grid");
     const kwGrid = document.getElementById("kw-grid");
     const trList = document.getElementById("transcript-list");
+    const nowDayBadge = document.getElementById("now-day-badge");
     const nowTitle = document.getElementById("now-chapter-title");
-
-    let META = null;
-    let currentDom = "ALL";
-    let autoScroll = true;
-    let lastActiveBeatId = null;
+    const partLinks = document.getElementById("part-links");
+    const btnDownload = document.getElementById("btn-download-current");
+    const btnPrev = document.getElementById("btn-prev-part");
+    const btnNext = document.getElementById("btn-next-part");
+    const trHeading = document.getElementById("transcript-heading");
 
     function fmtTime(sec) {
       const s = Math.max(0, Math.floor(sec || 0));
@@ -517,22 +802,53 @@
       return `${String(m).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
-    function seekTo(sec, autoplay = true) {
-      if (!video) return;
-      video.currentTime = Math.max(0, sec);
-      if (autoplay) {
-        video.play().catch(() => {});
-      }
-      video.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    function saveWatched() {
+      localStorage.setItem(WATCHED_KEY, JSON.stringify([...watched]));
+      const count = META ? META.parts.filter(p => watched.has(p.slug)).length : 0;
+      const total = META ? META.parts.length : 7;
+      document.getElementById("watched-label").textContent = `${count} / ${total} đã xem`;
+      document.getElementById("watched-bar").style.width = `${Math.round((count / Math.max(1, total)) * 100)}%`;
     }
 
-    // Speed buttons
-    document.querySelectorAll("[data-speed]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const sp = Number(btn.dataset.speed);
-        video.playbackRate = sp;
-        document.querySelectorAll("[data-speed]").forEach(b => b.classList.toggle("btn-active", b === btn));
+    function applyScriptMode(mode) {
+      scriptMode = mode;
+      localStorage.setItem(SCRIPT_MODE_KEY, mode);
+      stage.classList.remove("mode-below", "mode-overlay", "mode-off");
+      stage.classList.add(`mode-${mode}`);
+      scriptBar.classList.toggle("hidden", mode === "off");
+      document.querySelectorAll("[data-script-mode]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.scriptMode === mode);
       });
+    }
+    applyScriptMode(scriptMode);
+
+    document.getElementById("script-mode-group").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-script-mode]");
+      if (btn) applyScriptMode(btn.dataset.scriptMode);
+    });
+    document.getElementById("btn-hide-script").addEventListener("click", () => applyScriptMode("off"));
+
+    // Keyboard shortcut 'C' cycles off -> below -> overlay -> off
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key.toLowerCase() === "c" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const order = ["off", "below", "overlay"];
+        const nxt = order[(order.indexOf(scriptMode) + 1) % order.length];
+        applyScriptMode(nxt);
+      }
+    });
+
+    // Auto-next toggle
+    function syncAutoNextBtn() {
+      const b = document.getElementById("btn-autonext");
+      b.textContent = `Tự chuyển phần: ${autoNext ? "Bật" : "Tắt"}`;
+      b.classList.toggle("btn-active", autoNext);
+    }
+    syncAutoNextBtn();
+    document.getElementById("btn-autonext").addEventListener("click", () => {
+      autoNext = !autoNext;
+      localStorage.setItem(AUTONEXT_KEY, autoNext ? "1" : "0");
+      syncAutoNextBtn();
     });
 
     // Autoscroll toggle
@@ -542,42 +858,253 @@
       e.currentTarget.classList.toggle("btn-active", autoScroll);
     });
 
-    // Domain filter chips
-    document.getElementById("kw-filters").addEventListener("click", (e) => {
-      const chip = e.target.closest(".chip");
-      if (!chip) return;
-      currentDom = chip.dataset.dom;
-      document.querySelectorAll("#kw-filters .chip").forEach(c => c.classList.toggle("active", c === chip));
-      renderKeywords();
+    // Speed buttons (persisted across part switches)
+    let curSpeed = 1;
+    document.querySelectorAll("[data-speed]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        curSpeed = Number(btn.dataset.speed);
+        video.playbackRate = curSpeed;
+        document.querySelectorAll("[data-speed]").forEach(b => b.classList.toggle("btn-active", b === btn));
+      });
     });
 
-    function playKeyword(url, fallbackText) {
-      if (!video.paused) video.pause();
-      kwAudio.src = url;
-      kwAudio.play().catch(() => {
-        if ("speechSynthesis" in window) {
-          const u = new SpeechSynthesisUtterance(fallbackText);
-          u.lang = "en-US";
-          u.rate = 0.9;
-          speechSynthesis.speak(u);
+    // Mode switch (Parts vs Full)
+    document.getElementById("mode-parts").addEventListener("click", () => {
+      if (playMode === "parts") return;
+      playMode = "parts";
+      loadPart(currentPartIdx, 0, false);
+    });
+    document.getElementById("mode-full").addEventListener("click", () => {
+      if (playMode === "full") return;
+      playMode = "full";
+      loadFull(0, false);
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (playMode === "parts" && currentPartIdx > 0) {
+        loadPart(currentPartIdx - 1, 0, true);
+      } else if (playMode === "full" && META) {
+        const idx = getActiveFullChapterIdx();
+        const prev = Math.max(0, idx - 1);
+        seekTo(META.chapters[prev].start, true);
+      }
+    });
+    btnNext.addEventListener("click", () => {
+      if (playMode === "parts" && META && currentPartIdx < META.parts.length - 1) {
+        loadPart(currentPartIdx + 1, 0, true);
+      } else if (playMode === "full" && META) {
+        const idx = getActiveFullChapterIdx();
+        const nxt = Math.min(META.chapters.length - 1, idx + 1);
+        seekTo(META.chapters[nxt].start, true);
+      }
+    });
+
+    // Auto advance when a standalone part ends
+    video.addEventListener("ended", () => {
+      if (!META) return;
+      if (playMode === "parts") {
+        watched.add(META.parts[currentPartIdx].slug);
+        saveWatched();
+        renderSidebar();
+        renderRoadmapCards();
+        if (autoNext && currentPartIdx < META.parts.length - 1) {
+          loadPart(currentPartIdx + 1, 0, true);
         }
-      });
+      }
+    });
+
+    function getActiveBeats() {
+      if (!META) return [];
+      return playMode === "parts" ? META.parts[currentPartIdx].beats : META.beats;
     }
 
-    function renderChapters() {
-      chapterList.innerHTML = META.chapters.map((ch, idx) => `
-        <button class="ch-item" type="button" data-ch-idx="${idx}" data-start="${ch.start}">
-          <span class="ch-time">${fmtTime(ch.start)}</span>
-          <div class="ch-meta">
-            <div class="ch-code">${ch.code}</div>
-            <div class="ch-title">${ch.title}</div>
-            <div class="ch-sub">${ch.subtitle}</div>
-          </div>
+    function getActiveFullChapterIdx() {
+      if (!META) return 0;
+      const t = video.currentTime || 0;
+      let idx = 0;
+      for (const ch of META.chapters) {
+        if (t >= ch.start - 0.1) idx = ch.idx;
+      }
+      return idx;
+    }
+
+    function seekTo(sec, autoplay = true) {
+      video.currentTime = Math.max(0, sec);
+      if (autoplay) video.play().catch(() => {});
+      stage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function setMediaSource(src, vtt, poster, startTime, autoplay) {
+      // Disable any native track showing double subtitles
+      for (let i = 0; i < video.textTracks.length; i++) {
+        video.textTracks[i].mode = "disabled";
+      }
+      video.pause();
+      video.poster = poster;
+      video.src = src;
+      track.src = vtt;
+      video.playbackRate = curSpeed;
+      const onReady = () => {
+        video.removeEventListener("loadedmetadata", onReady);
+        video.playbackRate = curSpeed;
+        if (startTime > 0) video.currentTime = startTime;
+        syncTime(true);
+        if (autoplay) video.play().catch(() => {});
+      };
+      video.addEventListener("loadedmetadata", onReady);
+      video.load();
+    }
+
+    function loadPart(idx, startTime = 0, autoplay = true) {
+      if (!META) return;
+      playMode = "parts";
+      currentPartIdx = Math.max(0, Math.min(META.parts.length - 1, idx));
+      const p = META.parts[currentPartIdx];
+
+      document.getElementById("mode-parts").classList.add("btn-active");
+      document.getElementById("mode-full").classList.remove("btn-active");
+
+      nowDayBadge.textContent = `${p.day_label} · Phần ${p.part_num}/7`;
+      nowTitle.textContent = p.title;
+      btnDownload.href = p.video;
+      btnDownload.textContent = `⬇ Tải P${p.part_num} (${p.size_mb.toFixed(2)} MB)`;
+      btnPrev.disabled = currentPartIdx === 0;
+      btnNext.disabled = currentPartIdx === META.parts.length - 1;
+      trHeading.textContent = `📝 Lời Thoại Song Ngữ — ${p.day_label}: ${p.title}`;
+
+      partLinks.innerHTML = `
+        <span class="tb-label">Học kèm ${p.day_label}:</span>
+        <a class="btn btn-sm" href="${p.study_link}">📘 ${p.study_label}</a>
+        <a class="btn btn-sm" href="${p.practice_link}">⚡ ${p.practice_label}</a>
+        <button class="btn btn-sm ${watched.has(p.slug) ? "btn-active" : ""}" type="button" id="btn-mark-cur">
+          ${watched.has(p.slug) ? "✓ Đã xem xong" : "○ Đánh dấu đã xem"}
         </button>
+      `;
+      const markBtn = document.getElementById("btn-mark-cur");
+      markBtn.onclick = () => {
+        if (watched.has(p.slug)) watched.delete(p.slug);
+        else watched.add(p.slug);
+        saveWatched();
+        const isDone = watched.has(p.slug);
+        markBtn.textContent = isDone ? "✓ Đã xem xong" : "○ Đánh dấu đã xem";
+        markBtn.classList.toggle("btn-active", isDone);
+        renderSidebar();
+        renderRoadmapCards();
+      };
+
+      lastBeatId = null;
+      lastSegKey = null;
+      setMediaSource(p.video, p.vtt, p.poster, startTime, autoplay);
+      renderSidebar();
+      renderRoadmapCards();
+      renderTranscript();
+    }
+
+    function loadFull(startTime = 0, autoplay = true) {
+      if (!META) return;
+      playMode = "full";
+      document.getElementById("mode-full").classList.add("btn-active");
+      document.getElementById("mode-parts").classList.remove("btn-active");
+
+      nowDayBadge.textContent = "Trọn bộ 7 phần";
+      nowTitle.textContent = "Toàn bộ 6 Domain + Mở đầu";
+      btnDownload.href = META.video;
+      btnDownload.textContent = `⬇ Tải trọn bộ (${META.size_mb.toFixed(2)} MB)`;
+      btnPrev.disabled = false;
+      btnNext.disabled = false;
+      trHeading.textContent = "📝 Toàn Bộ Lời Thoại Song Ngữ (Trọn bộ 7 phần)";
+      partLinks.innerHTML = `
+        <span class="tb-label">Chế độ xem liên tục:</span>
+        <span style="font-size:0.8rem;color:var(--muted);">Bấm vào bất kỳ phần nào ở cột phải để tua nhanh đến chương đó.</span>
+      `;
+      lastBeatId = null;
+      lastSegKey = null;
+      setMediaSource(META.video, META.vtt, META.poster, startTime, autoplay);
+      renderSidebar();
+      renderRoadmapCards();
+      renderTranscript();
+    }
+
+    function renderSidebar() {
+      if (!META) return;
+      const items = playMode === "parts" ? META.parts : META.chapters;
+      chapterList.innerHTML = items.map((it, idx) => {
+        const isWatched = watched.has(it.slug || it.part_slug);
+        const timeStr = playMode === "parts" ? fmtTime(it.duration) : fmtTime(it.start);
+        return `
+          <div class="ch-item" data-idx="${idx}" role="button" tabindex="0">
+            <span class="ch-check ${isWatched ? "done" : ""}" data-toggle="${it.slug || it.part_slug}" title="Đánh dấu đã xem">✓</span>
+            <div class="ch-meta">
+              <div class="ch-top-row">
+                <span class="ch-day">${it.day_label} · P${it.part_num}</span>
+                <span class="ch-time">${timeStr}</span>
+              </div>
+              <div class="ch-title">${it.title}</div>
+              <div class="ch-sub">${it.subtitle}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      chapterList.querySelectorAll(".ch-item").forEach(el => {
+        el.addEventListener("click", (e) => {
+          const tog = e.target.closest("[data-toggle]");
+          if (tog) {
+            e.stopPropagation();
+            const slug = tog.dataset.toggle;
+            if (watched.has(slug)) watched.delete(slug);
+            else watched.add(slug);
+            saveWatched();
+            renderSidebar();
+            renderRoadmapCards();
+            return;
+          }
+          const idx = Number(el.dataset.idx);
+          if (playMode === "parts") loadPart(idx, 0, true);
+          else seekTo(META.chapters[idx].start, true);
+        });
+      });
+      syncSidebarHighlight();
+    }
+
+    function syncSidebarHighlight() {
+      const actIdx = playMode === "parts" ? currentPartIdx : getActiveFullChapterIdx();
+      chapterList.querySelectorAll(".ch-item").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.idx) === actIdx);
+      });
+      if (playMode === "full" && META) {
+        const ch = META.chapters[actIdx];
+        nowDayBadge.textContent = `${ch.day_label} · Phần ${ch.part_num}/7`;
+        nowTitle.textContent = ch.title;
+      }
+    }
+
+    function renderRoadmapCards() {
+      if (!META) return;
+      roadmapGrid.innerHTML = META.parts.map((p, idx) => `
+        <article class="rm-card ${playMode === "parts" && currentPartIdx === idx ? "active" : ""}">
+          <img class="rm-thumb" src="${p.poster}" alt="${p.title}" loading="lazy" data-play-part="${idx}" />
+          <div class="rm-body">
+            <div class="rm-meta">
+              <span class="day-chip" style="margin:0;">${p.day_label} · Phần ${p.part_num}/7</span>
+              <span>${fmtTime(p.duration)} · ${p.size_mb.toFixed(2)} MB ${watched.has(p.slug) ? "· ✅" : ""}</span>
+            </div>
+            <div class="rm-title">${p.title}</div>
+            <div class="rm-sub">${p.subtitle}</div>
+            <div class="rm-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-play-part="${idx}">▶ Xem phần ${p.part_num}</button>
+              <a class="btn btn-sm" href="${p.video}" download>⬇ MP4</a>
+              <a class="btn btn-sm" href="${p.practice_link}">⚡ Ôn ngay</a>
+            </div>
+          </div>
+        </article>
       `).join("");
 
-      chapterList.querySelectorAll(".ch-item").forEach(btn => {
-        btn.addEventListener("click", () => seekTo(Number(btn.dataset.start), true));
+      roadmapGrid.querySelectorAll("[data-play-part]").forEach(el => {
+        el.addEventListener("click", () => {
+          loadPart(Number(el.dataset.playPart), 0, true);
+          stage.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
       });
     }
 
@@ -593,21 +1120,52 @@
           <div class="kw-vi">${k.vi}</div>
           <div class="kw-actions">
             <button class="btn btn-sm btn-primary" type="button" data-play="${k.audio}" data-term="${k.term}">🔊 Nghe EN-US</button>
-            <button class="btn btn-sm" type="button" data-jump="${k.time}">▶ ${fmtTime(k.time)}</button>
+            <button class="btn btn-sm" type="button" data-kw-part="${k.part_idx}" data-kw-ptime="${k.part_time}" data-kw-ftime="${k.time}">
+              ▶ P${k.part_idx + 1} · ${fmtTime(k.part_time)}
+            </button>
           </div>
         </div>
       `).join("");
 
       kwGrid.querySelectorAll("[data-play]").forEach(btn => {
-        btn.addEventListener("click", () => playKeyword(btn.dataset.play, btn.dataset.term));
+        btn.addEventListener("click", () => {
+          if (!video.paused) video.pause();
+          kwAudio.src = btn.dataset.play;
+          kwAudio.play().catch(() => {
+            if ("speechSynthesis" in window) {
+              const u = new SpeechSynthesisUtterance(btn.dataset.term);
+              u.lang = "en-US";
+              u.rate = 0.9;
+              speechSynthesis.speak(u);
+            }
+          });
+        });
       });
-      kwGrid.querySelectorAll("[data-jump]").forEach(btn => {
-        btn.addEventListener("click", () => seekTo(Number(btn.dataset.jump), true));
+      kwGrid.querySelectorAll("[data-kw-part]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pIdx = Number(btn.dataset.kwPart);
+          if (playMode === "parts") {
+            if (pIdx === currentPartIdx) seekTo(Number(btn.dataset.kwPtime), true);
+            else loadPart(pIdx, Number(btn.dataset.kwPtime), true);
+          } else {
+            seekTo(Number(btn.dataset.kwFtime), true);
+          }
+          stage.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
       });
     }
 
+    document.getElementById("kw-filters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      currentDom = chip.dataset.dom;
+      document.querySelectorAll("#kw-filters .chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderKeywords();
+    });
+
     function renderTranscript() {
-      trList.innerHTML = META.beats.map(b => {
+      const beats = getActiveBeats();
+      trList.innerHTML = beats.map(b => {
         const html = b.segs.map(s => s.lang === "en"
           ? `<span class="en-pill">${s.text}</span>`
           : s.text
@@ -625,27 +1183,71 @@
       });
     }
 
-    function syncTime() {
+    // Smooth word-level karaoke script rendering synced to exact seg start/end
+    function renderScriptBar(beat, t) {
+      if (!beat || !beat.segs || !beat.segs.length) return;
+      const segs = beat.segs;
+      let aIdx = segs.findIndex(s => t >= s.start - 0.08 && t <= s.end + 0.14);
+      if (aIdx === -1) {
+        let lastPast = 0;
+        for (let i = 0; i < segs.length; i++) {
+          if (segs[i].start <= t) lastPast = i;
+        }
+        aIdx = lastPast;
+      }
+
+      const segKey = `${beat.id}:${aIdx}`;
+      if (segKey === lastSegKey) return;
+      lastSegKey = segKey;
+
+      const active = segs[aIdx];
+      const isEn = active.lang === "en";
+      scriptLangPill.textContent = isEn ? "EN-US" : "VI";
+      scriptLangPill.classList.toggle("is-en", isEn);
+      scriptLangSub.textContent = isEn ? "Phát âm chuẩn" : "Giải thích";
+
+      // Show a clean rolling window (~180 chars) around active segment
+      const totalChars = segs.reduce((acc, s) => acc + s.text.length + 1, 0);
+      let s0 = 0, s1 = segs.length;
+      if (totalChars > 190) {
+        s0 = Math.max(0, aIdx - 2);
+        s1 = Math.min(segs.length, aIdx + 3);
+        while (s1 - s0 > 1 && segs.slice(s0, s1).reduce((a, s) => a + s.text.length + 1, 0) > 210) {
+          if (s1 - 1 > aIdx) s1--;
+          else if (s0 < aIdx) s0++;
+          else break;
+        }
+      }
+      const prefix = s0 > 0 ? "… " : "";
+      const suffix = s1 < segs.length ? " …" : "";
+      const inner = segs.slice(s0, s1).map((s, offset) => {
+        const idx = s0 + offset;
+        const isAct = idx === aIdx;
+        if (s.lang === "en") {
+          return `<span class="script-en ${isAct ? "is-active" : ""}">${s.text}</span>`;
+        }
+        return `<span class="script-seg ${isAct ? "is-active" : ""}">${s.text}</span>`;
+      }).join(" ");
+      scriptText.innerHTML = prefix + inner + suffix;
+    }
+
+    function syncTime(force = false) {
       if (!META) return;
       const t = video.currentTime || 0;
+      const beats = getActiveBeats();
+      if (!beats.length) return;
 
-      // Active chapter
-      let activeCh = META.chapters[0];
-      for (const ch of META.chapters) {
-        if (t >= ch.start - 0.1) activeCh = ch;
-      }
-      nowTitle.textContent = `${activeCh.code} — ${activeCh.title}`;
-      chapterList.querySelectorAll(".ch-item").forEach(el => {
-        el.classList.toggle("active", Number(el.dataset.chIdx) === activeCh.idx);
-      });
-
-      // Active beat in transcript
-      let activeBeat = META.beats[0];
-      for (const b of META.beats) {
+      let activeBeat = beats[0];
+      for (const b of beats) {
         if (t >= b.start - 0.1) activeBeat = b;
       }
-      if (activeBeat && activeBeat.id !== lastActiveBeatId) {
-        lastActiveBeatId = activeBeat.id;
+
+      if (force) lastSegKey = null;
+      renderScriptBar(activeBeat, t);
+      syncSidebarHighlight();
+
+      if (activeBeat && (activeBeat.id !== lastBeatId || force)) {
+        lastBeatId = activeBeat.id;
         trList.querySelectorAll(".tr-row").forEach(el => {
           const isAct = el.dataset.beatId === activeBeat.id;
           el.classList.toggle("active", isAct);
@@ -656,21 +1258,27 @@
       }
     }
 
-    video.addEventListener("timeupdate", syncTime);
-    video.addEventListener("seeked", syncTime);
+    video.addEventListener("timeupdate", () => syncTime(false));
+    video.addEventListener("seeked", () => syncTime(true));
 
     fetch("./assets/videos/chapters.json")
       .then(r => r.json())
       .then(data => {
         META = data;
-        document.getElementById("total-dur-label").textContent = `Tổng: ${fmtTime(META.total_duration)}`;
-        renderChapters();
+        document.getElementById("full-dur-short").textContent = fmtTime(META.total_duration);
+        saveWatched();
         renderKeywords();
-        renderTranscript();
-        syncTime();
+        // Support deep link ?part=4 or ?mode=full
+        const qs = new URLSearchParams(location.search);
+        if (qs.get("mode") === "full") {
+          loadFull(Number(qs.get("t") || 0), false);
+        } else {
+          const pArg = Number(qs.get("part") || 1) - 1;
+          loadPart(isNaN(pArg) ? 0 : pArg, Number(qs.get("t") || 0), false);
+        }
       })
       .catch(err => {
-        chapterList.innerHTML = `<div style="color:var(--bad);font-size:0.86rem;">Không tải được dữ liệu chương: ${err}</div>`;
+        chapterList.innerHTML = `<div style="color:var(--bad);font-size:0.86rem;">Không tải được dữ liệu video: ${err}</div>`;
       });
   </script>
 </body>
