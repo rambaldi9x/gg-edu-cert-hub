@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Trực Quan Ôn Thi Gemini Certified Educator — GG Edu Cert Hub</title>
+  <meta name="description" content="Video bài giảng trực quan ôn thi chứng chỉ Gemini Certified Educator (en-US): giải thích từng bước bằng tiếng Việt, phát âm chuẩn 26 từ khóa tiếng Anh (en-US), phụ đề đồng bộ." />
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafd;
+      --text: #16202e;
+      --muted: #5a6678;
+      --border: #dfe5ef;
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --primary-soft: #e8f0fe;
+      --ok: #137333;
+      --ok-bg: #e6f4ea;
+      --warn: #b06000;
+      --warn-bg: #fef7e0;
+      --bad: #c5221f;
+      --bad-bg: #fce8e6;
+      --purple: #6d28d9;
+      --purple-soft: #f3e8ff;
+      --radius: 16px;
+      --shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #151e32;
+      --surface-2: #1b263f;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #2a3954;
+      --primary: #60a5fa;
+      --primary-dark: #93c5fd;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.15);
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--primary); }
+
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a73e8, #34a853);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn-active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    .hero-mini {
+      background: linear-gradient(135deg, #1a73e8 0%, #0f4c81 60%, #137333 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .hero-mini .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-mini h1 { margin: 0 0 6px; font-size: 1.55rem; line-height: 1.25; }
+    .hero-mini p { margin: 0; font-size: 0.94rem; opacity: 0.92; max-width: 720px; }
+
+    .player-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .player-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .video-shell {
+      padding: 0;
+      overflow: hidden;
+      background: #0b1120;
+    }
+    video#lesson-video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #0b1120;
+    }
+    .video-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .speed-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .speed-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+    .now-playing {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .now-playing strong { color: var(--text); }
+
+    /* Chapters sidebar */
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .ch-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .ch-item:hover { border-color: var(--primary); transform: translateX(2px); }
+    .ch-item.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .ch-time {
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 7px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .ch-meta { flex: 1; min-width: 0; }
+    .ch-code { font-size: 0.7rem; font-weight: 800; color: var(--muted); letter-spacing: 0.04em; }
+    .ch-title { font-size: 0.9rem; font-weight: 700; line-height: 1.3; }
+    .ch-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    /* Tabs */
+    .section { margin-top: 24px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .sec-head h2 { margin: 0; font-size: 1.25rem; }
+    .sec-desc { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Keywords Grid */
+    .kw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .kw-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    .kw-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .kw-term { font-size: 1.04rem; font-weight: 800; color: var(--primary-dark); }
+    .kw-dom {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .kw-ipa {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 0.82rem;
+      color: var(--purple);
+      font-weight: 600;
+    }
+    .kw-vi { font-size: 0.86rem; color: var(--muted); flex: 1; }
+    .kw-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Transcript */
+    .transcript-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .tr-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .tr-row:hover { border-color: var(--primary); }
+    .tr-row.active { background: var(--primary-soft); border-color: var(--primary); }
+    .tr-time {
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .tr-text { font-size: 0.9rem; line-height: 1.55; }
+    .en-pill {
+      display: inline-block;
+      padding: 0 7px;
+      margin: 0 1px;
+      border-radius: 6px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="./index.html"><span class="brand-dot"></span> GG Edu Cert Hub</a>
+      <div class="nav-links">
+        <a class="nav-pill" href="./index.html">🏠 Trang chủ</a>
+        <a class="nav-pill active" href="./videos.html">🎬 Video bài giảng</a>
+        <a class="nav-pill" href="./00_14_DAY_EXAM_CLUSTER/03_MOCK_EXAM_STANDARD_EN.html">📝 Mock EN (37 câu)</a>
+        <a class="nav-pill" href="./00_14_DAY_EXAM_CLUSTER/07_HARD_TRAP_DRILL_EN.html">🔥 20 câu bẫy</a>
+        <a class="nav-pill" href="./FLASHCARDS_TONG_HOP.html">🃏 Flashcards</a>
+        <button class="btn btn-sm" id="btn-theme" type="button" title="Chuyển sáng/tối">🌓</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero-mini">
+      <div>
+        <div class="badge">🎬 HD 720p · GIẢI THÍCH TỪNG BƯỚC · EN-US PRONUNCIATION</div>
+        <h1>Video Trực Quan: Ôn Thi Gemini Certified Educator (en-US)</h1>
+        <p>Giải thích chi tiết từng bước bằng <strong>tiếng Việt (Ava Multilingual Neural)</strong> kết hợp phát âm chuẩn bản ngữ cho toàn bộ từ khoá <strong>tiếng Anh (en-US-AvaNeural)</strong>. Bấm vào từng chương hoặc từng từ khoá để nhảy đúng vị trí và luyện nghe.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" style="background:#fff;color:#1557b0;border-color:#fff;" href="./assets/videos/gemini-educator-masterclass.mp4" download>⬇ Tải MP4</a>
+        <a class="btn" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35);" href="./00_14_DAY_EXAM_CLUSTER/03_MOCK_EXAM_STANDARD_EN.html">▶ Làm Mock Exam</a>
+      </div>
+    </header>
+
+    <div class="player-grid">
+      <!-- Video Player Card -->
+      <div class="card video-shell">
+        <video id="lesson-video" controls preload="metadata" playsinline poster="./assets/videos/poster.png">
+          <source src="./assets/videos/gemini-educator-masterclass.mp4" type="video/mp4" />
+          <track kind="subtitles" srclang="vi" label="Tiếng Việt + Từ khoá EN" src="./assets/videos/gemini-educator-masterclass.vtt" default />
+          Trình duyệt của bạn không hỗ trợ phát video HTML5.
+        </video>
+        <div class="video-toolbar">
+          <div class="now-playing">Đang xem: <strong id="now-chapter-title">Mở đầu — Tổng quan kỳ thi</strong></div>
+          <div class="speed-group">
+            <span class="speed-label">Tốc độ:</span>
+            <button class="btn btn-sm" data-speed="0.75">0.75×</button>
+            <button class="btn btn-sm btn-active" data-speed="1">1×</button>
+            <button class="btn btn-sm" data-speed="1.25">1.25×</button>
+            <button class="btn btn-sm" data-speed="1.5">1.5×</button>
+            <button class="btn btn-sm" data-speed="2">2×</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapters Sidebar -->
+      <aside class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <h2 style="margin:0;font-size:1.05rem;">📑 Mục lục từng bước</h2>
+          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;" id="total-dur-label">--:--</span>
+        </div>
+        <div class="chapter-list" id="chapter-list">
+          <div style="font-size:0.85rem;color:var(--muted);">Đang tải danh sách chương...</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Interactive Keyword Pronunciation Glossary -->
+    <section class="section" id="glossary">
+      <div class="sec-head">
+        <div>
+          <h2>🔊 Từ Điển Phát Âm Từ Khoá Tiếng Anh Chuẩn (en-US)</h2>
+          <p class="sec-desc">Mỗi từ khoá có file âm thanh bản ngữ <code>en-US-AvaNeural</code> riêng, phiên âm IPA, nghĩa tiếng Việt và nút nhảy đúng đoạn giải thích trong video.</p>
+        </div>
+        <div class="chips" id="kw-filters">
+          <button class="chip active" data-dom="ALL">Tất cả</button>
+          <button class="chip" data-dom="D1">D1</button>
+          <button class="chip" data-dom="D2">D2</button>
+          <button class="chip" data-dom="D3">D3</button>
+          <button class="chip" data-dom="D4">D4</button>
+          <button class="chip" data-dom="D5">D5</button>
+          <button class="chip" data-dom="D6">D6</button>
+        </div>
+      </div>
+      <div class="kw-grid" id="kw-grid"></div>
+    </section>
+
+    <!-- Live Synced Bilingual Transcript -->
+    <section class="section" id="transcript">
+      <div class="sec-head">
+        <div>
+          <h2>📝 Lời Thoại Song Ngữ Đồng Bộ Theo Thời Gian Thực</h2>
+          <p class="sec-desc">Bấm vào bất kỳ đoạn nào để tua thẳng đến giây đó trong video. Từ khoá màu vàng là các thuật ngữ tiếng Anh được đọc chuẩn bản ngữ.</p>
+        </div>
+        <button class="btn btn-sm btn-active" id="btn-autoscroll" type="button">Cuộn tự động: Bật</button>
+      </div>
+      <div class="card">
+        <div class="transcript-list" id="transcript-list"></div>
+      </div>
+    </section>
+
+    <footer>
+      GG Edu Cert Hub · Video ôn tập trực quan Gemini Certified Educator (<code>en-US</code>) · Giọng đọc đồng nhất: <code>Ava Multilingual Neural</code> (VI) &amp; <code>en-US-AvaNeural</code> (từ khoá EN).
+    </footer>
+  </main>
+
+  <audio id="kw-audio" preload="none"></audio>
+
+  <script>
+    // Theme sync with index.html
+    const THEME_KEY = "gg_cer_portal_theme_v1";
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    document.getElementById("btn-theme").onclick = () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    };
+
+    const video = document.getElementById("lesson-video");
+    const kwAudio = document.getElementById("kw-audio");
+    const chapterList = document.getElementById("chapter-list");
+    const kwGrid = document.getElementById("kw-grid");
+    const trList = document.getElementById("transcript-list");
+    const nowTitle = document.getElementById("now-chapter-title");
+
+    let META = null;
+    let currentDom = "ALL";
+    let autoScroll = true;
+    let lastActiveBeatId = null;
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      return `${String(m).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function seekTo(sec, autoplay = true) {
+      if (!video) return;
+      video.currentTime = Math.max(0, sec);
+      if (autoplay) {
+        video.play().catch(() => {});
+      }
+      video.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // Speed buttons
+    document.querySelectorAll("[data-speed]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sp = Number(btn.dataset.speed);
+        video.playbackRate = sp;
+        document.querySelectorAll("[data-speed]").forEach(b => b.classList.toggle("btn-active", b === btn));
+      });
+    });
+
+    // Autoscroll toggle
+    document.getElementById("btn-autoscroll").addEventListener("click", (e) => {
+      autoScroll = !autoScroll;
+      e.currentTarget.textContent = `Cuộn tự động: ${autoScroll ? "Bật" : "Tắt"}`;
+      e.currentTarget.classList.toggle("btn-active", autoScroll);
+    });
+
+    // Domain filter chips
+    document.getElementById("kw-filters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      currentDom = chip.dataset.dom;
+      document.querySelectorAll("#kw-filters .chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderKeywords();
+    });
+
+    function playKeyword(url, fallbackText) {
+      if (!video.paused) video.pause();
+      kwAudio.src = url;
+      kwAudio.play().catch(() => {
+        if ("speechSynthesis" in window) {
+          const u = new SpeechSynthesisUtterance(fallbackText);
+          u.lang = "en-US";
+          u.rate = 0.9;
+          speechSynthesis.speak(u);
+        }
+      });
+    }
+
+    function renderChapters() {
+      chapterList.innerHTML = META.chapters.map((ch, idx) => `
+        <button class="ch-item" type="button" data-ch-idx="${idx}" data-start="${ch.start}">
+          <span class="ch-time">${fmtTime(ch.start)}</span>
+          <div class="ch-meta">
+            <div class="ch-code">${ch.code}</div>
+            <div class="ch-title">${ch.title}</div>
+            <div class="ch-sub">${ch.subtitle}</div>
+          </div>
+        </button>
+      `).join("");
+
+      chapterList.querySelectorAll(".ch-item").forEach(btn => {
+        btn.addEventListener("click", () => seekTo(Number(btn.dataset.start), true));
+      });
+    }
+
+    function renderKeywords() {
+      const items = META.keywords.filter(k => currentDom === "ALL" || k.domain === currentDom);
+      kwGrid.innerHTML = items.map(k => `
+        <div class="kw-card">
+          <div class="kw-top">
+            <span class="kw-term">${k.term}</span>
+            <span class="kw-dom">${k.domain}</span>
+          </div>
+          <div class="kw-ipa">${k.ipa}</div>
+          <div class="kw-vi">${k.vi}</div>
+          <div class="kw-actions">
+            <button class="btn btn-sm btn-primary" type="button" data-play="${k.audio}" data-term="${k.term}">🔊 Nghe EN-US</button>
+            <button class="btn btn-sm" type="button" data-jump="${k.time}">▶ ${fmtTime(k.time)}</button>
+          </div>
+        </div>
+      `).join("");
+
+      kwGrid.querySelectorAll("[data-play]").forEach(btn => {
+        btn.addEventListener("click", () => playKeyword(btn.dataset.play, btn.dataset.term));
+      });
+      kwGrid.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => seekTo(Number(btn.dataset.jump), true));
+      });
+    }
+
+    function renderTranscript() {
+      trList.innerHTML = META.beats.map(b => {
+        const html = b.segs.map(s => s.lang === "en"
+          ? `<span class="en-pill">${s.text}</span>`
+          : s.text
+        ).join(" ");
+        return `
+          <div class="tr-row" data-beat-id="${b.id}" data-start="${b.start}">
+            <span class="tr-time">${fmtTime(b.start)}</span>
+            <div class="tr-text">${html}</div>
+          </div>
+        `;
+      }).join("");
+
+      trList.querySelectorAll(".tr-row").forEach(row => {
+        row.addEventListener("click", () => seekTo(Number(row.dataset.start), true));
+      });
+    }
+
+    function syncTime() {
+      if (!META) return;
+      const t = video.currentTime || 0;
+
+      // Active chapter
+      let activeCh = META.chapters[0];
+      for (const ch of META.chapters) {
+        if (t >= ch.start - 0.1) activeCh = ch;
+      }
+      nowTitle.textContent = `${activeCh.code} — ${activeCh.title}`;
+      chapterList.querySelectorAll(".ch-item").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.chIdx) === activeCh.idx);
+      });
+
+      // Active beat in transcript
+      let activeBeat = META.beats[0];
+      for (const b of META.beats) {
+        if (t >= b.start - 0.1) activeBeat = b;
+      }
+      if (activeBeat && activeBeat.id !== lastActiveBeatId) {
+        lastActiveBeatId = activeBeat.id;
+        trList.querySelectorAll(".tr-row").forEach(el => {
+          const isAct = el.dataset.beatId === activeBeat.id;
+          el.classList.toggle("active", isAct);
+          if (isAct && autoScroll && !video.paused) {
+            el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+      }
+    }
+
+    video.addEventListener("timeupdate", syncTime);
+    video.addEventListener("seeked", syncTime);
+
+    fetch("./assets/videos/chapters.json")
+      .then(r => r.json())
+      .then(data => {
+        META = data;
+        document.getElementById("total-dur-label").textContent = `Tổng: ${fmtTime(META.total_duration)}`;
+        renderChapters();
+        renderKeywords();
+        renderTranscript();
+        syncTime();
+      })
+      .catch(err => {
+        chapterList.innerHTML = `<div style="color:var(--bad);font-size:0.86rem;">Không tải được dữ liệu chương: ${err}</div>`;
+      });
+  </script>
+</body>
+</html>

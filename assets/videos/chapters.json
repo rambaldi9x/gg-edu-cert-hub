@@ -1,0 +1,1216 @@
+{
+  "title": "Video Trực Quan: Ôn Thi Gemini Certified Educator (en-US)",
+  "subtitle": "Giải thích chi tiết từng bước bằng tiếng Việt · Phát âm chuẩn từ khóa tiếng Anh (en-US)",
+  "video": "./assets/videos/gemini-educator-masterclass.mp4",
+  "vtt": "./assets/videos/gemini-educator-masterclass.vtt",
+  "poster": "./assets/videos/poster.png",
+  "total_duration": 468.59,
+  "voices": {
+    "vi": "en-US-AvaMultilingualNeural",
+    "en": "en-US-AvaNeural"
+  },
+  "chapters": [
+    {
+      "id": "intro",
+      "code": "MỞ ĐẦU",
+      "title": "Tổng quan kỳ thi & 6 Domain (37 câu)",
+      "accent": "#1a73e8",
+      "accent_soft": "#e8f0fe",
+      "subtitle": "Cấu trúc đề en-US · Mục tiêu ≥ 33/37 (89%)",
+      "idx": 0,
+      "start": 0.0,
+      "end": 46.65,
+      "duration": 46.65,
+      "beat_ids": [
+        "intro_1",
+        "intro_2",
+        "intro_3"
+      ]
+    },
+    {
+      "id": "d1",
+      "code": "BƯỚC 1/6",
+      "title": "Domain 1: Nền tảng GenAI & Giới hạn",
+      "accent": "#1a73e8",
+      "accent_soft": "#e8f0fe",
+      "subtitle": "6 câu · Token prediction, Multimodal, Hallucination & Bias",
+      "idx": 1,
+      "start": 46.8,
+      "end": 129.5,
+      "duration": 82.71,
+      "beat_ids": [
+        "d1_1",
+        "d1_2",
+        "d1_3",
+        "d1_4",
+        "d1_5"
+      ]
+    },
+    {
+      "id": "d2",
+      "code": "BƯỚC 2/6",
+      "title": "Domain 2: Prompting & Khung PARTS",
+      "accent": "#7c3aed",
+      "accent_soft": "#f3e8ff",
+      "subtitle": "7 câu · PARTS, Iterative prompting & Socratic tutoring",
+      "idx": 2,
+      "start": 129.65,
+      "end": 206.08,
+      "duration": 76.43,
+      "beat_ids": [
+        "d2_1",
+        "d2_2",
+        "d2_3",
+        "d2_4",
+        "d2_5"
+      ]
+    },
+    {
+      "id": "d3",
+      "code": "BƯỚC 3/6",
+      "title": "Domain 3: Chọn đúng công cụ Google AI",
+      "accent": "#0891b2",
+      "accent_soft": "#ecfeff",
+      "subtitle": "8 câu · Gemini App, Gems, Canvas & Deep Research",
+      "idx": 3,
+      "start": 206.23,
+      "end": 268.99,
+      "duration": 62.76,
+      "beat_ids": [
+        "d3_1",
+        "d3_2",
+        "d3_3",
+        "d3_4",
+        "d3_5"
+      ]
+    },
+    {
+      "id": "d4",
+      "code": "BƯỚC 4/6",
+      "title": "Domain 4: NotebookLM (Bám sát nguồn)",
+      "accent": "#137333",
+      "accent_soft": "#e6f4ea",
+      "subtitle": "6 câu · Source-grounded, Citations, Audio Overview & Mind Map",
+      "idx": 4,
+      "start": 269.14,
+      "end": 330.04,
+      "duration": 60.89,
+      "beat_ids": [
+        "d4_1",
+        "d4_2",
+        "d4_3",
+        "d4_4"
+      ]
+    },
+    {
+      "id": "d5",
+      "code": "BƯỚC 5/6",
+      "title": "Domain 5: Bảo mật dữ liệu & Workspace",
+      "accent": "#b06000",
+      "accent_soft": "#fef7e0",
+      "subtitle": "5 câu · Workspace for Education, FERPA/COPPA & PII",
+      "idx": 5,
+      "start": 330.19,
+      "end": 395.05,
+      "duration": 64.87,
+      "beat_ids": [
+        "d5_1",
+        "d5_2",
+        "d5_3",
+        "d5_4"
+      ]
+    },
+    {
+      "id": "d6",
+      "code": "BƯỚC 6/6",
+      "title": "Domain 6: Đạo đức AI & 4 Bẫy cần loại ngay",
+      "accent": "#c5221f",
+      "accent_soft": "#fce8e6",
+      "subtitle": "5 câu · Human-in-the-loop, Academic Integrity & Chiến lược thi",
+      "idx": 6,
+      "start": 395.2,
+      "end": 468.59,
+      "duration": 73.38,
+      "beat_ids": [
+        "d6_1",
+        "d6_2",
+        "d6_3",
+        "d6_4"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "intro_1",
+      "chapter_idx": 0,
+      "start": 0.45,
+      "end": 13.568,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Chào mừng bạn đến với bài giảng trực quan ôn thi chứng chỉ"
+        },
+        {
+          "lang": "en",
+          "text": "Gemini Certified Educator"
+        },
+        {
+          "lang": "vi",
+          "text": "bằng tiếng Anh. Video này giải thích từng bước bằng tiếng Việt rõ ràng và đọc chuẩn từng từ khóa tiếng Anh để bạn nghe quen tai ngay trước khi vào phòng thi."
+        }
+      ]
+    },
+    {
+      "id": "intro_2",
+      "chapter_idx": 0,
+      "start": 13.988,
+      "end": 29.133,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Đề thi chính thức gồm 37 câu hỏi, chia đều vào 6 nhóm kiến thức gọi là"
+        },
+        {
+          "lang": "en",
+          "text": "domains"
+        },
+        {
+          "lang": "vi",
+          "text": "từ D1 đến D6. Trọng tâm là các tính năng miễn phí của"
+        },
+        {
+          "lang": "en",
+          "text": "Gemini"
+        },
+        {
+          "lang": "vi",
+          "text": "và"
+        },
+        {
+          "lang": "en",
+          "text": "NotebookLM"
+        },
+        {
+          "lang": "vi",
+          "text": "cùng nguyên tắc sử dụng trí tuệ nhân tạo có trách nhiệm."
+        }
+      ]
+    },
+    {
+      "id": "intro_3",
+      "chapter_idx": 0,
+      "start": 29.553,
+      "end": 46.295,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Ngưỡng đạt tham khảo là 80 phần trăm, tương đương 30 trên 37 câu. Tuy nhiên, mục tiêu an toàn của chúng ta là từ 33 trên 37 câu trở lên, tức 89 phần trăm, và làm trọn trong một phiên liên tục."
+        },
+        {
+          "lang": "en",
+          "text": "Single sitting"
+        },
+        {
+          "lang": "vi",
+          "text": "Bây giờ, chúng ta đi từng bước một."
+        }
+      ]
+    },
+    {
+      "id": "d1_1",
+      "chapter_idx": 1,
+      "start": 47.145,
+      "end": 66.122,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Bước 1, nhóm kiến thức D1 chiếm 6 câu. Đầu tiên, phân biệt"
+        },
+        {
+          "lang": "en",
+          "text": "Generative AI"
+        },
+        {
+          "lang": "vi",
+          "text": "với phần mềm quy tắc cố định"
+        },
+        {
+          "lang": "en",
+          "text": "rule-based software"
+        },
+        {
+          "lang": "vi",
+          "text": "như bảng tính công thức. Trí tuệ nhân tạo tạo sinh học các mẫu thống kê từ dữ liệu lớn để tạo nội dung mới như văn bản, hình ảnh, giáo án hay mã lệnh."
+        }
+      ]
+    },
+    {
+      "id": "d1_2",
+      "chapter_idx": 1,
+      "start": 66.542,
+      "end": 81.286,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Tiếp theo, mô hình ngôn ngữ lớn"
+        },
+        {
+          "lang": "en",
+          "text": "LLM"
+        },
+        {
+          "lang": "vi",
+          "text": "hoạt động như thế nào? Nó không sao chép nguyên văn từ bách khoa toàn thư. Nó thực hiện cơ chế"
+        },
+        {
+          "lang": "en",
+          "text": "token prediction"
+        },
+        {
+          "lang": "vi",
+          "text": "tức dự đoán từ tiếp theo có xác suất cao nhất dựa trên ngữ cảnh bạn nhập vào."
+        }
+      ]
+    },
+    {
+      "id": "d1_3",
+      "chapter_idx": 1,
+      "start": 81.706,
+      "end": 94.272,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Vì vậy, khi bạn tải lên cùng lúc một bức ảnh sơ đồ thí nghiệm, một tệp PDF và đặt câu hỏi bằng chữ, khả năng hiểu đồng thời nhiều dạng dữ liệu đó gọi là"
+        },
+        {
+          "lang": "en",
+          "text": "Multimodal AI"
+        },
+        {
+          "lang": "vi",
+          "text": "hoặc"
+        },
+        {
+          "lang": "en",
+          "text": "multimodality"
+        }
+      ]
+    },
+    {
+      "id": "d1_4",
+      "chapter_idx": 1,
+      "start": 94.692,
+      "end": 114.802,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Vì dự đoán theo xác suất, mô hình"
+        },
+        {
+          "lang": "en",
+          "text": "AI"
+        },
+        {
+          "lang": "vi",
+          "text": "có hai giới hạn lớn hay ra thi. Thứ nhất là"
+        },
+        {
+          "lang": "en",
+          "text": "Hallucination"
+        },
+        {
+          "lang": "vi",
+          "text": "tức ảo giác"
+        },
+        {
+          "lang": "en",
+          "text": "AI"
+        },
+        {
+          "lang": "vi",
+          "text": ": tự bịa ra số liệu, ngày tháng hoặc trích dẫn nghe rất tự tin nhưng không hề có thật. Thứ hai là"
+        },
+        {
+          "lang": "en",
+          "text": "Bias"
+        },
+        {
+          "lang": "vi",
+          "text": "tức thiên kiến, xuất phát từ dữ liệu huấn luyện mất cân bằng hoặc thiếu đa dạng."
+        }
+      ]
+    },
+    {
+      "id": "d1_5",
+      "chapter_idx": 1,
+      "start": 115.222,
+      "end": 129.154,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Và hãy thuộc lòng triết lý cốt lõi của Google cho giáo dục:"
+        },
+        {
+          "lang": "en",
+          "text": "Augment, not replace"
+        },
+        {
+          "lang": "vi",
+          "text": "chỉ hỗ trợ, khuếch đại năng lực để tiết kiệm thời gian soạn bài, tuyệt đối không thay thế phán đoán sư phạm, sự đồng cảm và kết nối con người của giáo viên."
+        }
+      ]
+    },
+    {
+      "id": "d2_1",
+      "chapter_idx": 2,
+      "start": 130.004,
+      "end": 142.343,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Bước 2, nhóm D2 chiếm 7 câu về kỹ thuật viết câu lệnh. Nếu bạn chỉ gõ một câu mơ hồ như: hãy viết giáo án hoặc tạo tiêu chí chấm điểm cho bài văn, kết quả sẽ rất chung chung và khó dùng ngay trên lớp."
+        }
+      ]
+    },
+    {
+      "id": "d2_2",
+      "chapter_idx": 2,
+      "start": 142.763,
+      "end": 157.339,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Hãy áp dụng khung 5 bước"
+        },
+        {
+          "lang": "en",
+          "text": "PARTS"
+        },
+        {
+          "lang": "vi",
+          "text": "Chữ P là"
+        },
+        {
+          "lang": "en",
+          "text": "Persona"
+        },
+        {
+          "lang": "vi",
+          "text": "gán vai trò cụ thể. Chữ A là"
+        },
+        {
+          "lang": "en",
+          "text": "Aim"
+        },
+        {
+          "lang": "vi",
+          "text": "nêu rõ hành động mục tiêu. Chữ R là"
+        },
+        {
+          "lang": "en",
+          "text": "Recipients"
+        },
+        {
+          "lang": "vi",
+          "text": "mô tả đối tượng học sinh như lớp, trình độ đọc hoặc học sinh ngoại ngữ."
+        }
+      ]
+    },
+    {
+      "id": "d2_3",
+      "chapter_idx": 2,
+      "start": 157.759,
+      "end": 175.68,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Chữ T là"
+        },
+        {
+          "lang": "en",
+          "text": "Theme"
+        },
+        {
+          "lang": "vi",
+          "text": "quy định giọng văn, độ dài và các ràng buộc. Cuối cùng chữ S là"
+        },
+        {
+          "lang": "en",
+          "text": "Structure"
+        },
+        {
+          "lang": "vi",
+          "text": "tức định dạng đầu ra như bảng ba cột,"
+        },
+        {
+          "lang": "en",
+          "text": "rubric"
+        },
+        {
+          "lang": "vi",
+          "text": "hay danh sách câu hỏi. Đề thi rất hay hỏi tách riêng đâu là"
+        },
+        {
+          "lang": "en",
+          "text": "Recipients"
+        },
+        {
+          "lang": "vi",
+          "text": "và đâu là"
+        },
+        {
+          "lang": "en",
+          "text": "Structure"
+        },
+        {
+          "lang": "vi",
+          "text": "nên bạn hãy nhớ kỹ năm từ này."
+        }
+      ]
+    },
+    {
+      "id": "d2_4",
+      "chapter_idx": 2,
+      "start": 176.1,
+      "end": 191.788,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Đừng dừng ở câu trả lời đầu tiên. Kỹ thuật chuẩn là"
+        },
+        {
+          "lang": "en",
+          "text": "Iterative prompting"
+        },
+        {
+          "lang": "vi",
+          "text": "tức hỏi lặp nhiều lượt ngay trong cùng một luồng hội thoại để giữ ngữ cảnh. Ví dụ lượt một tạo bản nháp, lượt hai yêu cầu rút gọn từ vựng cho dễ đọc hơn, lượt ba chuyển thành bảng chấm điểm."
+        }
+      ]
+    },
+    {
+      "id": "d2_5",
+      "chapter_idx": 2,
+      "start": 192.208,
+      "end": 205.73,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Một mẹo ăn điểm nữa là biến AI thành"
+        },
+        {
+          "lang": "en",
+          "text": "Socratic tutor"
+        },
+        {
+          "lang": "vi",
+          "text": "Thay vì đưa ngay đáp án cuối cùng, hãy dặn trợ lý đặt từng câu hỏi gợi mở, chờ học sinh trả lời rồi đưa gợi ý nhỏ. Cách này rèn tư duy phản biện hiệu quả hơn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "d3_1",
+      "chapter_idx": 3,
+      "start": 206.58,
+      "end": 220.47,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Bước 3, nhóm D3 chiếm nhiều câu nhất với 8 câu: chọn đúng công cụ miễn phí theo tình huống. Khi cần lên ý tưởng bài mở đầu, viết nháp bảng tiêu chí chấm điểm hoặc dịch thông báo chung cho phụ huynh đã ẩn danh, hãy chọn"
+        },
+        {
+          "lang": "en",
+          "text": "Gemini app"
+        }
+      ]
+    },
+    {
+      "id": "d3_2",
+      "chapter_idx": 3,
+      "start": 220.89,
+      "end": 231.569,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Nếu bạn muốn một trợ lý thông minh tái sử dụng cả học kỳ với quy tắc cố định, mà không phải dán lại câu lệnh mỗi ngày, ví dụ huấn luyện viên an toàn phòng thí nghiệm, hãy chọn"
+        },
+        {
+          "lang": "en",
+          "text": "Gems"
+        }
+      ]
+    },
+    {
+      "id": "d3_3",
+      "chapter_idx": 3,
+      "start": 231.989,
+      "end": 241.003,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Khi cần cùng công cụ chỉnh sửa trực tiếp từng đoạn trong một giáo án dài hoặc đoạn mã lệnh trên màn hình chia đôi song song, công cụ phù hợp nhất là"
+        },
+        {
+          "lang": "en",
+          "text": "Gemini Canvas"
+        }
+      ]
+    },
+    {
+      "id": "d3_4",
+      "chapter_idx": 3,
+      "start": 241.423,
+      "end": 249.819,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Còn khi tổ chuyên môn cần nghiên cứu web nhiều bước để tổng hợp nguồn học liệu mở kèm liên kết kiểm chứng thành báo cáo có cấu trúc, hãy chọn"
+        },
+        {
+          "lang": "en",
+          "text": "Deep Research"
+        }
+      ]
+    },
+    {
+      "id": "d3_5",
+      "chapter_idx": 3,
+      "start": 250.239,
+      "end": 268.644,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Trong lớp học đa trình độ, một ứng dụng cực mạnh là"
+        },
+        {
+          "lang": "en",
+          "text": "Differentiation"
+        },
+        {
+          "lang": "vi",
+          "text": "tức phân hóa học liệu thành ba mức: bản hỗ trợ có bảng từ vựng"
+        },
+        {
+          "lang": "en",
+          "text": "scaffolded"
+        },
+        {
+          "lang": "vi",
+          "text": "bản chuẩn theo lớp"
+        },
+        {
+          "lang": "en",
+          "text": "on-level"
+        },
+        {
+          "lang": "vi",
+          "text": "và bản mở rộng nâng cao"
+        },
+        {
+          "lang": "en",
+          "text": "extension"
+        },
+        {
+          "lang": "vi",
+          "text": "giúp cả học sinh đang học tiếng Anh"
+        },
+        {
+          "lang": "en",
+          "text": "ESL"
+        },
+        {
+          "lang": "vi",
+          "text": "cũng theo kịp bài giảng."
+        }
+      ]
+    },
+    {
+      "id": "d4_1",
+      "chapter_idx": 4,
+      "start": 269.494,
+      "end": 289.418,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Bước 4, nhóm D4 chiếm 6 câu, gần như xoay quanh một ngôi sao duy nhất là"
+        },
+        {
+          "lang": "en",
+          "text": "NotebookLM"
+        },
+        {
+          "lang": "vi",
+          "text": "Khác với chatbot tìm trên web mở rộng, công cụ này hoạt động theo cơ chế"
+        },
+        {
+          "lang": "en",
+          "text": "source-grounded"
+        },
+        {
+          "lang": "vi",
+          "text": "nghĩa là chỉ trả lời bám sát các tệp PDF, tài liệu, trang trình chiếu hay video bạn tải lên, giúp giảm tối đa ảo giác thông tin."
+        }
+      ]
+    },
+    {
+      "id": "d4_2",
+      "chapter_idx": 4,
+      "start": 289.838,
+      "end": 303.076,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Mỗi câu trả lời đều kèm"
+        },
+        {
+          "lang": "en",
+          "text": "inline citations"
+        },
+        {
+          "lang": "vi",
+          "text": "tức các số trích dẫn nội tuyến để bạn bấm xem lại đúng đoạn gốc. Mẹo nhỏ: dù độ tin cậy cao hơn nhiều, giáo viên vẫn cần đối chiếu để không bỏ sót ngữ cảnh quan trọng."
+        }
+      ]
+    },
+    {
+      "id": "d4_3",
+      "chapter_idx": 4,
+      "start": 303.496,
+      "end": 316.01,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Trong đề thi có ba tính năng nổi bật của công cụ này rất hay xuất hiện. Một là"
+        },
+        {
+          "lang": "en",
+          "text": "Audio Overview"
+        },
+        {
+          "lang": "vi",
+          "text": "biến tài liệu bài giảng khô khan thành bản podcast đối thoại giữa hai người dẫn, cực kỳ phù hợp cho học sinh học qua thính giác."
+        }
+      ]
+    },
+    {
+      "id": "d4_4",
+      "chapter_idx": 4,
+      "start": 316.43,
+      "end": 329.685,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Hai là"
+        },
+        {
+          "lang": "en",
+          "text": "Mind Map"
+        },
+        {
+          "lang": "vi",
+          "text": "tạo sơ đồ tư duy tương tác để nhìn rõ liên kết giữa các khái niệm. Ba là tự động tạo"
+        },
+        {
+          "lang": "en",
+          "text": "Study Guide"
+        },
+        {
+          "lang": "vi",
+          "text": "câu hỏi thường gặp"
+        },
+        {
+          "lang": "en",
+          "text": "FAQ"
+        },
+        {
+          "lang": "vi",
+          "text": "và bản tóm tắt sổ tay nhân sự chỉ từ bộ nguồn bạn đã nạp."
+        }
+      ]
+    },
+    {
+      "id": "d5_1",
+      "chapter_idx": 5,
+      "start": 330.535,
+      "end": 349.487,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Bước 5, nhóm D5 chiếm 5 câu về bảo mật dữ liệu. Hãy phân biệt thật rõ tài khoản trường học"
+        },
+        {
+          "lang": "en",
+          "text": "Google Workspace for Education"
+        },
+        {
+          "lang": "vi",
+          "text": "Dữ liệu hội thoại ở đây không dùng để huấn luyện mô hình ngôn ngữ, không có nhân viên đọc duyệt thủ công, và được thiết kế hỗ trợ tuân thủ các quy định bảo vệ học sinh như"
+        },
+        {
+          "lang": "en",
+          "text": "FERPA"
+        },
+        {
+          "lang": "vi",
+          "text": "và"
+        },
+        {
+          "lang": "en",
+          "text": "COPPA"
+        }
+      ]
+    },
+    {
+      "id": "d5_2",
+      "chapter_idx": 5,
+      "start": 349.907,
+      "end": 369.087,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Ngược lại, tài khoản cá nhân có chính sách dữ liệu khác. Quy tắc sống còn là tuyệt đối không bao giờ dán thông tin định danh cá nhân, viết tắt là"
+        },
+        {
+          "lang": "en",
+          "text": "PII"
+        },
+        {
+          "lang": "vi",
+          "text": "như họ tên kèm điểm số, địa chỉ nhà, hồ sơ y tế, nhu cầu đặc biệt"
+        },
+        {
+          "lang": "en",
+          "text": "IEP"
+        },
+        {
+          "lang": "vi",
+          "text": "hay mật khẩu học sinh vào công cụ cá nhân."
+        }
+      ]
+    },
+    {
+      "id": "d5_3",
+      "chapter_idx": 5,
+      "start": 369.507,
+      "end": 384.569,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Nếu bạn ở nhà dùng tài khoản cá nhân để nhờ góp ý một đoạn bài làm, hãy luôn thực hiện bước"
+        },
+        {
+          "lang": "en",
+          "text": "Anonymize"
+        },
+        {
+          "lang": "vi",
+          "text": "tức ẩn danh hóa toàn bộ dữ liệu trước khi gửi: xóa tên thật, xóa số điện thoại và thông tin nhạy cảm, chỉ giữ lại đoạn văn gắn nhãn chung như học sinh A."
+        }
+      ]
+    },
+    {
+      "id": "d5_4",
+      "chapter_idx": 5,
+      "start": 384.989,
+      "end": 394.704,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Và nhớ một câu bẫy đúng sai quen thuộc: không bao giờ mặc định mọi tiện ích mở rộng trình duyệt miễn phí đều đạt chuẩn bảo mật của trường. Chỉ dùng công cụ đã được nhà trường phê duyệt."
+        }
+      ]
+    },
+    {
+      "id": "d6_1",
+      "chapter_idx": 6,
+      "start": 395.554,
+      "end": 410.905,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Bước cuối cùng, nhóm D6 chiếm 5 câu về trí tuệ nhân tạo có trách nhiệm. Từ khóa vàng số một là"
+        },
+        {
+          "lang": "en",
+          "text": "Human-in-the-loop"
+        },
+        {
+          "lang": "vi",
+          "text": "Công cụ chỉ tạo bản nháp; chính giáo viên luôn là người rà soát độ chính xác, tính công bằng, phù hợp sư phạm và chịu trách nhiệm cuối cùng."
+        }
+      ]
+    },
+    {
+      "id": "d6_2",
+      "chapter_idx": 6,
+      "start": 411.325,
+      "end": 429.541,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Khi gặp số liệu hay trích dẫn, đừng chỉ hỏi lại chatbot là bạn có chắc không. Hãy kiểm chứng chéo"
+        },
+        {
+          "lang": "en",
+          "text": "cross-check"
+        },
+        {
+          "lang": "vi",
+          "text": "với nguồn uy tín bên ngoài. Đồng thời thực hành minh bạch"
+        },
+        {
+          "lang": "en",
+          "text": "Transparency"
+        },
+        {
+          "lang": "vi",
+          "text": "và giữ vững liêm chính học thuật"
+        },
+        {
+          "lang": "en",
+          "text": "Academic integrity"
+        },
+        {
+          "lang": "vi",
+          "text": "bằng cách quy định rõ khi nào học sinh được dùng công cụ này để học hỏi."
+        }
+      ]
+    },
+    {
+      "id": "d6_3",
+      "chapter_idx": 6,
+      "start": 429.961,
+      "end": 447.888,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Trước khi vào phòng thi, ghi nhớ bốn đáp án bẫy cứ gặp là loại ngay: một, dán dữ liệu cá nhân học sinh vào tài khoản cá nhân; hai, tin kết quả tuyệt đối và bỏ qua bước kiểm chứng; ba, giao công cụ chấm điểm cuối kỳ thay hẳn giáo viên; bốn, để nó làm hộ toàn bộ bài tập cho học sinh."
+        }
+      ]
+    },
+    {
+      "id": "d6_4",
+      "chapter_idx": 6,
+      "start": 448.308,
+      "end": 467.488,
+      "segs": [
+        {
+          "lang": "vi",
+          "text": "Chiến lược về đích của bạn rất rõ ràng: luyện đề thi thử tiếng Anh đạt từ 33 trên 37 câu, rà kỹ các từ khóa in hoa như"
+        },
+        {
+          "lang": "en",
+          "text": "BEST, MOST, FIRST, NOT"
+        },
+        {
+          "lang": "vi",
+          "text": "và yêu cầu chọn hai đáp án"
+        },
+        {
+          "lang": "en",
+          "text": "Select TWO"
+        },
+        {
+          "lang": "vi",
+          "text": "Chúc bạn ôn tập hiệu quả và tự tin vượt qua kỳ thi"
+        },
+        {
+          "lang": "en",
+          "text": "Gemini Certified Educator"
+        },
+        {
+          "lang": "vi",
+          "text": "ngay lần đầu tiên!"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    {
+      "slug": "generative-ai",
+      "term": "Generative AI",
+      "speak": "Generative A. I.",
+      "ipa": "/ˈdʒen.ə.rə.tɪv eɪˈaɪ/",
+      "vi": "Trí tuệ nhân tạo tạo sinh — tạo nội dung mới từ mẫu dữ liệu lớn",
+      "domain": "D1",
+      "beat_id": "d1_1",
+      "audio": "./assets/videos/keywords/generative-ai.mp3",
+      "time": 47.15
+    },
+    {
+      "slug": "token-prediction",
+      "term": "Token prediction",
+      "speak": "Token prediction",
+      "ipa": "/ˈtoʊ.kən prɪˈdɪk.ʃən/",
+      "vi": "Dự đoán từ/token tiếp theo dựa trên ngữ cảnh",
+      "domain": "D1",
+      "beat_id": "d1_2",
+      "audio": "./assets/videos/keywords/token-prediction.mp3",
+      "time": 66.54
+    },
+    {
+      "slug": "multimodal",
+      "term": "Multimodal AI",
+      "speak": "Multimodal A. I.",
+      "ipa": "/ˌmʌl.tiˈmoʊ.dəl eɪˈaɪ/",
+      "vi": "Xử lý đồng thời chữ, ảnh, PDF, âm thanh, video, code",
+      "domain": "D1",
+      "beat_id": "d1_3",
+      "audio": "./assets/videos/keywords/multimodal.mp3",
+      "time": 81.71
+    },
+    {
+      "slug": "hallucination",
+      "term": "Hallucination",
+      "speak": "Hallucination",
+      "ipa": "/həˌluː.sɪˈneɪ.ʃən/",
+      "vi": "Ảo giác AI — bịa thông tin/trích dẫn nghe hợp lý nhưng sai",
+      "domain": "D1",
+      "beat_id": "d1_4",
+      "audio": "./assets/videos/keywords/hallucination.mp3",
+      "time": 94.69
+    },
+    {
+      "slug": "bias",
+      "term": "Bias",
+      "speak": "Bias",
+      "ipa": "/ˈbaɪ.əs/",
+      "vi": "Thiên kiến từ dữ liệu huấn luyện mất cân bằng",
+      "domain": "D1",
+      "beat_id": "d1_4",
+      "audio": "./assets/videos/keywords/bias.mp3",
+      "time": 94.69
+    },
+    {
+      "slug": "augment-not-replace",
+      "term": "Augment, not replace",
+      "speak": "Augment, not replace",
+      "ipa": "/ɔːɡˈment nɑːt rɪˈpleɪs/",
+      "vi": "Hỗ trợ/khuếch đại năng lực, không thay thế giáo viên",
+      "domain": "D1",
+      "beat_id": "d1_5",
+      "audio": "./assets/videos/keywords/augment-not-replace.mp3",
+      "time": 115.22
+    },
+    {
+      "slug": "parts",
+      "term": "PARTS",
+      "speak": "PARTS",
+      "ipa": "/pɑːrts/",
+      "vi": "Khung prompt: Persona – Aim – Recipients – Theme – Structure",
+      "domain": "D2",
+      "beat_id": "d2_2",
+      "audio": "./assets/videos/keywords/parts.mp3",
+      "time": 142.76
+    },
+    {
+      "slug": "persona",
+      "term": "Persona",
+      "speak": "Persona",
+      "ipa": "/pərˈsoʊ.nə/",
+      "vi": "Vai trò của bạn hoặc vai trò bạn gán cho AI",
+      "domain": "D2",
+      "beat_id": "d2_2",
+      "audio": "./assets/videos/keywords/persona.mp3",
+      "time": 142.76
+    },
+    {
+      "slug": "recipients",
+      "term": "Recipients",
+      "speak": "Recipients",
+      "ipa": "/rɪˈsɪp.i.ənts/",
+      "vi": "Đối tượng người học (lớp, trình độ đọc, ESL...)",
+      "domain": "D2",
+      "beat_id": "d2_2",
+      "audio": "./assets/videos/keywords/recipients.mp3",
+      "time": 142.76
+    },
+    {
+      "slug": "iterative-prompting",
+      "term": "Iterative prompting",
+      "speak": "Iterative prompting",
+      "ipa": "/ˈɪt.ər.ə.tɪv ˈprɑːmp.tɪŋ/",
+      "vi": "Hỏi lặp nhiều lượt trong cùng hội thoại để tinh chỉnh",
+      "domain": "D2",
+      "beat_id": "d2_4",
+      "audio": "./assets/videos/keywords/iterative-prompting.mp3",
+      "time": 176.1
+    },
+    {
+      "slug": "socratic-tutor",
+      "term": "Socratic tutor",
+      "speak": "Socratic tutor",
+      "ipa": "/soʊˈkræt.ɪk ˈtuː.tər/",
+      "vi": "Gia sư hỏi gợi mở từng bước thay vì đưa đáp án ngay",
+      "domain": "D2",
+      "beat_id": "d2_5",
+      "audio": "./assets/videos/keywords/socratic-tutor.mp3",
+      "time": 192.21
+    },
+    {
+      "slug": "gems",
+      "term": "Gems",
+      "speak": "Gems",
+      "ipa": "/dʒemz/",
+      "vi": "Trợ lý Gemini tùy chỉnh lưu sẵn hướng dẫn dùng lặp lại",
+      "domain": "D3",
+      "beat_id": "d3_2",
+      "audio": "./assets/videos/keywords/gems.mp3",
+      "time": 220.89
+    },
+    {
+      "slug": "gemini-canvas",
+      "term": "Gemini Canvas",
+      "speak": "Gemini Canvas",
+      "ipa": "/ˈdʒem.ɪ.naɪ ˈkæn.vəs/",
+      "vi": "Không gian chia đôi màn hình sửa văn bản/code song song",
+      "domain": "D3",
+      "beat_id": "d3_3",
+      "audio": "./assets/videos/keywords/gemini-canvas.mp3",
+      "time": 231.99
+    },
+    {
+      "slug": "deep-research",
+      "term": "Deep Research",
+      "speak": "Deep Research",
+      "ipa": "/diːp rɪˈsɜːrtʃ/",
+      "vi": "Nghiên cứu web nhiều bước, tổng hợp báo cáo có nguồn",
+      "domain": "D3",
+      "beat_id": "d3_4",
+      "audio": "./assets/videos/keywords/deep-research.mp3",
+      "time": 241.42
+    },
+    {
+      "slug": "differentiation",
+      "term": "Differentiation",
+      "speak": "Differentiation",
+      "ipa": "/ˌdɪf.ə.ren.ʃiˈeɪ.ʃən/",
+      "vi": "Phân hóa học liệu (3 mức: hỗ trợ / chuẩn / nâng cao)",
+      "domain": "D3",
+      "beat_id": "d3_5",
+      "audio": "./assets/videos/keywords/differentiation.mp3",
+      "time": 250.24
+    },
+    {
+      "slug": "notebooklm",
+      "term": "NotebookLM",
+      "speak": "Notebook L M",
+      "ipa": "/ˈnoʊt.bʊk ˌelˈem/",
+      "vi": "Trợ lý nghiên cứu & ôn tập bám sát tài liệu tải lên",
+      "domain": "D4",
+      "beat_id": "d4_1",
+      "audio": "./assets/videos/keywords/notebooklm.mp3",
+      "time": 269.49
+    },
+    {
+      "slug": "source-grounded",
+      "term": "Source-grounded",
+      "speak": "Source-grounded",
+      "ipa": "/sɔːrs ˈɡraʊn.dɪd/",
+      "vi": "Trả lời bám sát đúng nguồn tài liệu người dùng cung cấp",
+      "domain": "D4",
+      "beat_id": "d4_1",
+      "audio": "./assets/videos/keywords/source-grounded.mp3",
+      "time": 269.49
+    },
+    {
+      "slug": "inline-citations",
+      "term": "Inline citations",
+      "speak": "Inline citations",
+      "ipa": "/ˈɪn.laɪn saɪˈteɪ.ʃənz/",
+      "vi": "Trích dẫn nội tuyến bấm để đối chiếu đoạn gốc",
+      "domain": "D4",
+      "beat_id": "d4_2",
+      "audio": "./assets/videos/keywords/inline-citations.mp3",
+      "time": 289.84
+    },
+    {
+      "slug": "audio-overview",
+      "term": "Audio Overview",
+      "speak": "Audio Overview",
+      "ipa": "/ˈɔː.di.oʊ ˈoʊ.vər.vjuː/",
+      "vi": "Podcast đối thoại 2 người dẫn tạo từ tài liệu tải lên",
+      "domain": "D4",
+      "beat_id": "d4_3",
+      "audio": "./assets/videos/keywords/audio-overview.mp3",
+      "time": 303.5
+    },
+    {
+      "slug": "mind-map",
+      "term": "Mind Map",
+      "speak": "Mind Map",
+      "ipa": "/maɪnd mæp/",
+      "vi": "Sơ đồ tư duy tương tác trực quan hóa cấu trúc tài liệu",
+      "domain": "D4",
+      "beat_id": "d4_4",
+      "audio": "./assets/videos/keywords/mind-map.mp3",
+      "time": 316.43
+    },
+    {
+      "slug": "ferpa-coppa",
+      "term": "FERPA & COPPA",
+      "speak": "FERPA and COPPA",
+      "ipa": "/ˈfɜːr.pə ænd ˈkɑː.pə/",
+      "vi": "Quy chuẩn bảo vệ dữ liệu & quyền riêng tư học sinh tại Mỹ",
+      "domain": "D5",
+      "beat_id": "d5_1",
+      "audio": "./assets/videos/keywords/ferpa-coppa.mp3",
+      "time": 330.54
+    },
+    {
+      "slug": "pii",
+      "term": "PII",
+      "speak": "P. I. I.",
+      "ipa": "/ˌpiː aɪ ˈaɪ/",
+      "vi": "Thông tin định danh cá nhân (họ tên, điểm, y tế, địa chỉ...)",
+      "domain": "D5",
+      "beat_id": "d5_2",
+      "audio": "./assets/videos/keywords/pii.mp3",
+      "time": 349.91
+    },
+    {
+      "slug": "anonymize",
+      "term": "Anonymize",
+      "speak": "Anonymize",
+      "ipa": "/əˈnɑː.nə.maɪz/",
+      "vi": "Ẩn danh hóa dữ liệu trước khi đưa vào công cụ AI cá nhân",
+      "domain": "D5",
+      "beat_id": "d5_3",
+      "audio": "./assets/videos/keywords/anonymize.mp3",
+      "time": 369.51
+    },
+    {
+      "slug": "human-in-the-loop",
+      "term": "Human-in-the-loop",
+      "speak": "Human in the loop",
+      "ipa": "/ˈhjuː.mən ɪn ðə luːp/",
+      "vi": "Con người kiểm duyệt cuối cùng và chịu trách nhiệm",
+      "domain": "D6",
+      "beat_id": "d6_1",
+      "audio": "./assets/videos/keywords/human-in-the-loop.mp3",
+      "time": 395.55
+    },
+    {
+      "slug": "academic-integrity",
+      "term": "Academic integrity",
+      "speak": "Academic integrity",
+      "ipa": "/ˌæk.əˈdem.ɪk ɪnˈteɡ.rə.ti/",
+      "vi": "Liêm chính học thuật — dùng AI minh bạch, không đạo văn",
+      "domain": "D6",
+      "beat_id": "d6_2",
+      "audio": "./assets/videos/keywords/academic-integrity.mp3",
+      "time": 411.32
+    },
+    {
+      "slug": "transparency",
+      "term": "Transparency",
+      "speak": "Transparency",
+      "ipa": "/trænsˈpær.ən.si/",
+      "vi": "Minh bạch thông báo khi có AI hỗ trợ tạo học liệu",
+      "domain": "D6",
+      "beat_id": "d6_2",
+      "audio": "./assets/videos/keywords/transparency.mp3",
+      "time": 411.32
+    }
+  ]
+}
