@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lộ Trình & Ôn Luyện Chứng Chỉ Google for Education — Điền Văn Công</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafd;
+      --text: #16202e;
+      --muted: #5a6678;
+      --border: #dfe5ef;
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --primary-soft: #e8f0fe;
+      --ok: #137333;
+      --ok-bg: #e6f4ea;
+      --warn: #b06000;
+      --warn-bg: #fef7e0;
+      --bad: #c5221f;
+      --bad-bg: #fce8e6;
+      --purple: #4f46e5;
+      --purple-soft: #eef2ff;
+      --radius: 16px;
+      --shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #151e32;
+      --surface-2: #1b263f;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #2a3954;
+      --primary: #60a5fa;
+      --primary-dark: #93c5fd;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.15);
+      --purple: #818cf8;
+      --purple-soft: rgba(129, 140, 248, 0.16);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--primary); }
+
+    /* Sticky Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a73e8, #34a853);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .nav-pill:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #144394 0%, #1a73e8 56%, #138a4b 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 26px 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.95rem;
+      max-width: 680px;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .cd-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+      backdrop-filter: blur(4px);
+    }
+    .cd-label { font-size: 0.78rem; opacity: 0.88; font-weight: 600; }
+    .cd-val { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+    .cd-sub { font-size: 0.78rem; opacity: 0.88; margin-top: 2px; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--primary); color: var(--primary); }
+    .btn-hero-main {
+      background: #ffffff;
+      color: #1557b0;
+      border-color: #ffffff;
+    }
+    .btn-hero-main:hover { background: #f0f6ff; color: #144394; }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn-hero-ghost:hover { background: rgba(255, 255, 255, 0.25); color: #ffffff; border-color: #ffffff; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn-sm { padding: 5px 11px; font-size: 0.8rem; }
+
+    /* Sections */
+    .section { margin-top: 28px; scroll-margin-top: 70px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-desc {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+
+    /* Progress bar */
+    .prog-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1a73e8, #1e8e3e);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Filter Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Roadmap Days */
+    .roadmap-list { display: flex; flex-direction: column; gap: 12px; }
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+    .day-card.is-today {
+      border: 2px solid var(--primary);
+      background: linear-gradient(0deg, var(--surface) 0%, var(--primary-soft) 100%);
+    }
+    .day-card.is-done {
+      border-left: 5px solid var(--ok);
+    }
+    .day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .day-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .day-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag-today { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+    .tag-bad { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+
+    .day-tasks { list-style: none; padding: 0; margin: 10px 0 12px; }
+    .day-tasks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 5px 0;
+      font-size: 0.92rem;
+    }
+    .day-tasks input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .day-tasks label { cursor: pointer; flex: 1; }
+    .day-tasks label.checked { text-decoration: line-through; color: var(--muted); }
+    .day-links { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    /* Domain cards */
+    .domain-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .domain-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .domain-code {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+    .kw-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .kw {
+      font-size: 0.76rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    .score-input {
+      width: 54px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Checklist accordion/groups */
+    .chk-group { margin-bottom: 14px; }
+    .chk-group h3 { margin: 0 0 8px; font-size: 1rem; color: var(--primary-dark); }
+
+    footer {
+      margin-top: 42px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 20px 16px; }
+      .hero h1 { font-size: 1.35rem; }
+      .card, .day-card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span> GG Edu Cert Hub</a>
+      <div class="nav-links">
+        <a class="nav-pill" href="#roadmap">Lộ trình 14 ngày</a>
+        <a class="nav-pill" href="#topics">Mục cần ôn</a>
+        <a class="nav-pill" href="#practice">Luyện thi & Mock</a>
+        <a class="nav-pill" href="#checklist">Checklist & Điểm</a>
+        <a class="nav-pill" href="#certs">6 Chứng chỉ</a>
+        <a class="nav-pill" href="#pdfs">PDF Mobile</a>
+        <button class="btn btn-sm" id="btn-theme" type="button">🌓</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" id="top">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-badge">🎯 Gemini Certified Educator (en-US · 37 câu · Miễn phí)</div>
+          <h1>Lộ Trình & Trung Tâm Ôn Luyện Google for Education</h1>
+          <p>Học viên: <strong>Điền Văn Công</strong> · Cửa sổ 14 ngày: <strong>27/12/2026 23:20 → 10/01/2027 23:20 (GMT+7)</strong> · Mục tiêu vào thi thật: <strong>Thứ Năm, 07/01/2027</strong>.</p>
+        </div>
+      </div>
+
+      <div class="countdown-grid">
+        <div class="cd-box">
+          <div class="cd-label">Hôm nay trong lộ trình</div>
+          <div class="cd-val" id="cd-day">Ngày -- / 14</div>
+          <div class="cd-sub" id="cd-today-focus">Đang tính theo giờ VN...</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-label">Hạn chót 14 ngày (10/01/2027)</div>
+          <div class="cd-val" id="cd-deadline">-- ngày --:--</div>
+          <div class="cd-sub">Trước 23:20:11 GMT+7</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-label">Đếm ngược ngày thi mục tiêu</div>
+          <div class="cd-val" id="cd-target">-- ngày</div>
+          <div class="cd-sub">Thứ Năm 07/01/2027 (đệm 3 ngày)</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-label">Tiến độ lộ trình đã tick</div>
+          <div class="cd-val" id="cd-progress">0 / 0 (0%)</div>
+          <div class="cd-sub" id="cd-mock-best">Mock EN cao nhất: Chưa làm</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-hero-main" href="#today-anchor" id="btn-jump-today">▶ Vào bài hôm nay</a>
+        <a class="btn btn-hero-ghost" href="./00_14_DAY_EXAM_CLUSTER/03_MOCK_EXAM_STANDARD_EN.html">📝 Thi Thử Chuẩn EN (37 câu)</a>
+        <a class="btn btn-hero-ghost" href="./00_14_DAY_EXAM_CLUSTER/07_HARD_TRAP_DRILL_EN.html">🔥 20 Câu Bẫy Khó (EN)</a>
+        <a class="btn btn-hero-ghost" href="./FLASHCARDS_TONG_HOP.html">🃏 Flashcards (48 thẻ)</a>
+        <a class="btn btn-hero-ghost" href="./00_14_DAY_EXAM_CLUSTER/05_LICH_NHAC_14_NGAY.ics">📅 Tải lịch .ics</a>
+      </div>
+    </header>
+
+    <!-- PROGRESS BAR -->
+    <div class="card" style="padding:14px 18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+        <strong style="font-size:0.93rem;">Tiến độ hoàn thành lộ trình 14 ngày (tự lưu trên trình duyệt của bạn)</strong>
+        <span style="font-size:0.84rem;color:var(--muted);" id="prog-caption">0% hoàn thành</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+
+    <!-- SECTION 1: 14-DAY ROADMAP -->
+    <section class="section" id="roadmap">
+      <div class="sec-head">
+        <div>
+          <h2>📅 Lộ Trình Ôn & Thi Chuẩn 14 Ngày (View Web)</h2>
+          <p class="sec-desc">15–35 phút/ngày · Bấm mở thẳng giáo trình, flashcards hoặc đề thi thử ngay trên từng ngày.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm" href="./viewer.html?doc=00_14_DAY_EXAM_CLUSTER/01_KE_HOACH_14_NGAY.md">📄 Bản Markdown gốc</a>
+          <button class="btn btn-sm" id="btn-reset-roadmap" type="button">↺ Đặt lại tick</button>
+        </div>
+      </div>
+
+      <div class="chips" id="roadmap-filters">
+        <button class="chip active" data-filter="all">Tất cả (14 ngày)</button>
+        <button class="chip" data-filter="today">Hôm nay</button>
+        <button class="chip" data-filter="p1">Giai đoạn 1 (N1–5)</button>
+        <button class="chip" data-filter="p2">Giai đoạn 2 (N6–8)</button>
+        <button class="chip" data-filter="p3">Giai đoạn 3 (N9–14)</button>
+        <button class="chip" data-filter="pending">Chưa hoàn thành</button>
+      </div>
+
+      <div class="roadmap-list" id="roadmap-list"></div>
+    </section>
+
+    <!-- SECTION 2: REVIEW TOPICS (CÁC MỤC CẦN ÔN LUYỆN) -->
+    <section class="section" id="topics">
+      <div class="sec-head">
+        <div>
+          <h2>🎯 Các Mục Cần Ôn Luyện Trọng Tâm (6 Domain — 37 Câu)</h2>
+          <p class="sec-desc">Bám sát phạm vi đề thi chính thức <code>en-US</code> (tính năng miễn phí của Gemini, NotebookLM & đạo đức AI).</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-sm btn-primary" href="./viewer.html?doc=01_Gemini_Certified_Educator/CHEAT_SHEET.md">⚡ Cheat Sheet 1 Trang</a>
+          <a class="btn btn-sm" href="./viewer.html?doc=01_Gemini_Certified_Educator/STUDY_GUIDE.md">📘 Study Guide Đầy Đủ</a>
+        </div>
+      </div>
+
+      <div class="grid-3" id="domains-grid"></div>
+
+      <!-- PARTS + TOOL MATRIX + 4 TRAPS -->
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">🧩 Khung Prompt PARTS (Thuộc Lòng)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Chữ</th><th>Thành phần</th><th>Câu hỏi tự kiểm tra</th></tr></thead>
+              <tbody>
+                <tr><td><strong>P</strong></td><td><strong>Persona</strong></td><td>Đã gán vai trò cho mình/AI chưa?</td></tr>
+                <tr><td><strong>A</strong></td><td><strong>Aim</strong></td><td>Đã nêu rõ mục tiêu bằng động từ mạnh chưa?</td></tr>
+                <tr><td><strong>R</strong></td><td><strong>Recipients</strong></td><td>Đối tượng học sinh (lớp, trình độ, ESL, nhu cầu)?</td></tr>
+                <tr><td><strong>T</strong></td><td><strong>Theme</strong></td><td>Giọng văn, độ dài, độ khó, ràng buộc?</td></tr>
+                <tr><td><strong>S</strong></td><td><strong>Structure</strong></td><td>Định dạng đầu ra (bảng, rubric, bullet, quiz)?</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:10px 0 0;font-size:0.86rem;color:var(--muted);">💡 Luôn kết hợp <strong>iterative prompting</strong> (hỏi lặp 2–3 lượt) và <strong>Socratic tutoring</strong> (gợi mở tư duy thay vì giải hộ).</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">🛠️ Bảng Chọn Nhanh Công Cụ & 4 Bẫy Kinh Điển</h3>
+          <ul style="margin:0 0 12px;padding-left:18px;font-size:0.9rem;">
+            <li><strong>Bám sát tài liệu tải lên + trích dẫn nội tuyến</strong> → <code>NotebookLM</code> (Audio Overview, Mind Map, Study Guide).</li>
+            <li><strong>Trợ lý tái sử dụng theo hướng dẫn cố định</strong> → <code>Gems</code>.</li>
+            <li><strong>Soạn thảo & chỉnh sửa song song giáo án/code</strong> → <code>Gemini Canvas</code>.</li>
+            <li><strong>Nghiên cứu web nhiều bước, tổng hợp có nguồn</strong> → <code>Deep Research</code>.</li>
+            <li><strong>Brainstorm, phân hóa 3 mức, quiz, email nhanh</strong> → <code>Gemini App</code>.</li>
+          </ul>
+          <div style="background:var(--bad-bg);color:var(--bad);padding:10px 12px;border-radius:10px;font-size:0.86rem;">
+            <strong>🚨 4 đáp án gặp là LOẠI NGAY:</strong>
+            <ol style="margin:5px 0 0;padding-left:18px;">
+              <li>Dán <strong>PII học sinh</strong> (tên, điểm, y tế, mật khẩu) vào tài khoản cá nhân.</li>
+              <li>Tin AI 100% / bỏ qua kiểm chứng (<code>hallucination</code> & <code>bias</code>).</li>
+              <li>Giao AI <strong>thay thế hoàn toàn</strong> giáo viên chấm điểm/quyết định sư phạm.</li>
+              <li>Dùng AI làm hộ toàn bộ bài tập cho học sinh.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE PRACTICE SUITE -->
+    <section class="section" id="practice">
+      <div class="sec-head">
+        <div>
+          <h2>🧪 Trung Tâm Luyện Thi & Mô Phỏng Online</h2>
+          <p class="sec-desc">Tất cả bài luyện chạy trực tiếp trên web, tự lưu tiến độ vào trình duyệt (cùng origin với trang chủ).</p>
+        </div>
+      </div>
+      <div class="grid-2" id="practice-grid"></div>
+    </section>
+
+    <!-- SECTION 4: CHECKLIST & TRACKER -->
+    <section class="section" id="checklist">
+      <div class="sec-head">
+        <div>
+          <h2>✅ Checklist Quy Chuẩn Thi & Bảng Theo Dõi Điểm</h2>
+          <p class="sec-desc">Đạt <strong>≥ 33/37 (89%)</strong> ở Mock `en-US` → <strong>GO</strong> bấm <code>Take Exam</code> tại <a href="https://educertifications.google/my-exams" target="_blank" rel="noopener">educertifications.google/my-exams</a>.</p>
+        </div>
+        <a class="btn btn-sm" href="./viewer.html?doc=00_14_DAY_EXAM_CLUSTER/02_QUY_CHUAN_EXAM_CHECKLIST.md">📄 Xem checklist đầy đủ</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="margin:0;">Checklist Trước & Trong Khi Thi</h3>
+            <span class="tag" id="chk-count">0 / 0</span>
+          </div>
+          <div id="compliance-checklist"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;">Theo Dõi Điểm 6 Domain (37 câu)</h3>
+            <span class="tag" id="go-badge">Chưa đủ dữ liệu</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Domain</th><th>Số câu</th><th>Lần 1 (02/01)</th><th>Lần 2 (05/01)</th></tr>
+              </thead>
+              <tbody id="domain-tracker-body"></tbody>
+              <tfoot>
+                <tr>
+                  <td><strong>Tổng điểm</strong></td>
+                  <td><strong>37</strong></td>
+                  <td id="sum-r1"><strong>0 / 37 (0%)</strong></td>
+                  <td id="sum-r2"><strong>0 / 37 (0%)</strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p style="margin:10px 0 0;font-size:0.83rem;color:var(--muted);">Nhập điểm từng domain sau khi nộp Mock Exam để lưu tự động trên máy/điện thoại này. Ngưỡng đạt chuẩn: ≥ 80% (30/37), an toàn: ≥ 89% (33/37).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ALL 6 CERTIFICATIONS -->
+    <section class="section" id="certs">
+      <div class="sec-head">
+        <div>
+          <h2>🎓 Lộ Trình 6 Chứng Chỉ Google for Education (Đều Miễn Phí)</h2>
+          <p class="sec-desc">Thứ tự khuyến nghị: 4 chứng chỉ Gemini nền tảng → Google Certified Educator Level 1 → Level 2.</p>
+        </div>
+        <a class="btn btn-sm" href="./viewer.html?doc=README.md">📄 Xem README tổng</a>
+      </div>
+      <div class="grid-3" id="certs-grid"></div>
+    </section>
+
+    <!-- SECTION 6: MOBILE PDF PACK -->
+    <section class="section" id="pdfs">
+      <div class="sec-head">
+        <div>
+          <h2>📱 Bộ 9 PDF Chuẩn Màn Hình Điện Thoại</h2>
+          <p class="sec-desc">Mở trực tiếp hoặc tải về máy để đọc offline khi không có mạng.</p>
+        </div>
+      </div>
+      <div class="grid-3" id="pdfs-grid"></div>
+    </section>
+
+    <footer>
+      GG Edu Cert Hub · Dành cho Điền Văn Công · Cập nhật từ phiên làm việc 27/12/2026 · Mọi dữ liệu tick & điểm được lưu cục bộ trong <code>localStorage</code>.
+    </footer>
+  </div>
+
+  <script>
+    // Theme
+    const THEME_KEY = "gg_cer_portal_theme_v1";
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    document.getElementById("btn-theme").onclick = () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    };
+
+    // Dates in GMT+7 (+07:00)
+    const START_MS = new Date("2026-12-27T00:00:00+07:00").getTime();
+    const DEADLINE_MS = new Date("2027-01-10T23:20:11+07:00").getTime();
+    const TARGET_MS = new Date("2027-01-07T09:00:00+07:00").getTime();
+
+    const ROADMAP_KEY = "gg_cer_portal_roadmap_v1";
+    const COMPLIANCE_KEY = "gg_cer_portal_compliance_v1";
+    const TRACKER_KEY = "gg_cer_portal_domain_scores_v1";
+
+    const ROADMAP_DAYS = [
+      {
+        day: 1, date: "2026-12-27", label: "CN 27/12/2026", phase: "p1", duration: "15 phút",
+        title: "Khởi động & Khóa lịch",
+        tasks: [
+          { id: "d1t1", text: "Hoàn tất đăng ký Gemini Educator (en-US, miễn phí).", defaultDone: true },
+          { id: "d1t2", text: "Tải/nhập file lịch nhắc 05_LICH_NHAC_14_NGAY.ics vào Google Calendar." },
+          { id: "d1t3", text: "Rà mục A & B của Checklist quy chuẩn (kiểm tra tên hiển thị Google Account)." },
+          { id: "d1t4", text: "Đọc lướt Cheat Sheet 1 trang để nắm bức tranh 5 phần." }
+        ],
+        links: [
+          { label: "📅 Tải lịch .ics", href: "./00_14_DAY_EXAM_CLUSTER/05_LICH_NHAC_14_NGAY.ics" },
+          { label: "⚡ Cheat Sheet", href: "./viewer.html?doc=01_Gemini_Certified_Educator/CHEAT_SHEET.md" },
+          { label: "✅ Checklist", href: "./viewer.html?doc=00_14_DAY_EXAM_CLUSTER/02_QUY_CHUAN_EXAM_CHECKLIST.md" }
+        ]
+      },
+      {
+        day: 2, date: "2026-12-28", label: "T2 28/12/2026", phase: "p1", duration: "25 phút",
+        title: "Domain 1: GenAI Foundations & Limitations",
+        tasks: [
+          { id: "d2t1", text: "Đọc phần GenAI, LLM, Token Prediction, Multimodal, Hallucination, Bias và Augment not replace trong Study Guide." },
+          { id: "d2t2", text: "Ôn nhóm thẻ gemini-core trên Flashcards tổng hợp." },
+          { id: "d2t3", text: "Ghi nhớ 6 thuật ngữ EN: hallucination, bias, multimodal, grounding, token prediction, human-in-the-loop." }
+        ],
+        links: [
+          { label: "📘 Study Guide (Web)", href: "./viewer.html?doc=01_Gemini_Certified_Educator/STUDY_GUIDE.md" },
+          { label: "🃏 Flashcards (48 thẻ)", href: "./FLASHCARDS_TONG_HOP.html" }
+        ]
+      },
+      {
+        day: 3, date: "2026-12-29", label: "T3 29/12/2026", phase: "p1", duration: "25 phút",
+        title: "Domain 2: Prompting & Khung PARTS",
+        tasks: [
+          { id: "d3t1", text: "Học thuộc PARTS (Persona, Aim, Recipients, Theme, Structure) + iterative prompting + Socratic tutoring." },
+          { id: "d3t2", text: "Tự viết thử 1 prompt PARTS trên Gemini cho bài giảng của bạn rồi hỏi lặp 2 lượt thành rubric." },
+          { id: "d3t3", text: "Luyện câu 7–13 trong Practice Test (Gemini Educator)." }
+        ],
+        links: [
+          { label: "📝 Practice Test (Web)", href: "./viewer.html?doc=01_Gemini_Certified_Educator/PRACTICE_TEST.md" },
+          { label: "⚡ Cheat Sheet (PARTS)", href: "./viewer.html?doc=01_Gemini_Certified_Educator/CHEAT_SHEET.md" }
+        ]
+      },
+      {
+        day: 4, date: "2026-12-30", label: "T4 30/12/2026", phase: "p1", duration: "30 phút",
+        title: "Domain 3: Gemini App, Gems, Canvas & Deep Research",
+        tasks: [
+          { id: "d4t1", text: "Phân biệt rõ công dụng miễn phí: Gemini App, Gems, Canvas, Deep Research." },
+          { id: "d4t2", text: "Nắm chắc tình huống: hỗ trợ học sinh ESL, phân hóa 3 mức (scaffolded/on-level/extension), giao tiếp phụ huynh." }
+        ],
+        links: [
+          { label: "📘 Study Guide", href: "./viewer.html?doc=01_Gemini_Certified_Educator/STUDY_GUIDE.md" },
+          { label: "🎯 Quiz Educator (VI)", href: "./01_Gemini_Certified_Educator/QUIZ_INTERACTIVE.html" }
+        ]
+      },
+      {
+        day: 5, date: "2026-12-31", label: "T5 31/12/2026", phase: "p1", duration: "25 phút",
+        title: "Domain 4: NotebookLM (Source-Grounded AI)",
+        tasks: [
+          { id: "d5t1", text: "Mở notebooklm.google.com, tạo 1 notebook và nạp 1–2 file PDF giáo trình để xem giao diện thật." },
+          { id: "d5t2", text: "Kiểm tra inline citations (trích dẫn nội tuyến), Audio Overview, Study Guide/FAQ, Mind Map." },
+          { id: "d5t3", text: "Ghi nhớ bẫy: bám sát tài liệu tải lên kèm trích dẫn → luôn chọn NotebookLM." }
+        ],
+        links: [
+          { label: "🔗 Mở NotebookLM", href: "https://notebooklm.google.com/", external: true },
+          { label: "📘 Study Guide", href: "./viewer.html?doc=01_Gemini_Certified_Educator/STUDY_GUIDE.md" }
+        ]
+      },
+      {
+        day: 6, date: "2027-01-01", label: "T6 01/01/2027", phase: "p2", duration: "25 phút",
+        title: "Domain 5 & 6: Privacy, Workspace for Edu & AI Ethics",
+        tasks: [
+          { id: "d6t1", text: "Phân biệt Workspace for Education (không train model, không human reviewer, FERPA/COPPA) vs Gmail cá nhân (cấm PII)." },
+          { id: "d6t2", text: "Nắm chắc 4 nguyên tắc: Verify/Double-check, Transparency, Academic Integrity, Human-in-the-loop." },
+          { id: "d6t3", text: "Ôn nốt nhóm thẻ educator trên Flashcards." }
+        ],
+        links: [
+          { label: "🃏 Flashcards (48 thẻ)", href: "./FLASHCARDS_TONG_HOP.html" },
+          { label: "⚡ Cheat Sheet", href: "./viewer.html?doc=01_Gemini_Certified_Educator/CHEAT_SHEET.md" }
+        ]
+      },
+      {
+        day: 7, date: "2027-01-02", label: "T7 02/01/2027", phase: "p2", duration: "40 phút",
+        title: "Bài Thi Thử Chuẩn Lần 1 (Baseline · 37 câu EN)",
+        tasks: [
+          { id: "d7t1", text: "(Khởi động) Làm nhanh Quiz Educator tiếng Việt để warm-up." },
+          { id: "d7t2", text: "Làm trọn 37 câu Standard Mock Exam (en-US) trong 1 phiên liên tục, không tra tài liệu." },
+          { id: "d7t3", text: "Ghi điểm + 2 domain yếu nhất vào Bảng theo dõi điểm." },
+          { id: "d7t4", text: "Mở Đáp án EN-VI sau khi nộp bài để đọc giải thích các câu sai / đã flag." }
+        ],
+        links: [
+          { label: "📝 Làm Mock Exam EN (37 câu)", href: "./00_14_DAY_EXAM_CLUSTER/03_MOCK_EXAM_STANDARD_EN.html" },
+          { label: "🔑 Đáp án Mock EN-VI", href: "./viewer.html?doc=00_14_DAY_EXAM_CLUSTER/04_MOCK_EXAM_ANSWER_KEY_EN_VI.md" }
+        ]
+      },
+      {
+        day: 8, date: "2027-01-03", label: "CN 03/01/2027", phase: "p2", duration: "30 phút",
+        title: "Khắc phục lỗ hổng & Lướt khóa Exceed LMS",
+        tasks: [
+          { id: "d8t1", text: "Đăng nhập edu.exceedlms.com xem lướt nhanh thuật ngữ chính thức khóa Generative AI for Educators with Gemini." },
+          { id: "d8t2", text: "Ôn tập trung vào 2 domain điểm thấp nhất từ lần thi thử 1." },
+          { id: "d8t3", text: "Bấm 'Retry Wrong Questions Only' trên Mock Exam đến khi đúng 100% các câu từng sai." }
+        ],
+        links: [
+          { label: "🌐 Exceed LMS", href: "https://edu.exceedlms.com/", external: true },
+          { label: "📝 Retry Wrong (Mock)", href: "./00_14_DAY_EXAM_CLUSTER/03_MOCK_EXAM_STANDARD_EN.html" }
+        ]
+      },
+      {
+        day: 9, date: "2027-01-04", label: "T2 04/01/2027", phase: "p3", duration: "35 phút",
+        title: "Luyện 20 câu 'Bẫy Khó' (EN) & Quét Flashcards",
+        tasks: [
+          { id: "d9t1", text: "Làm trọn 20 câu Hard Trap Drill (tình huống dài BEST/MOST/FIRST/NOT, Select all that apply, ghép công cụ)." },
+          { id: "d9t2", text: "Đọc kỹ mọi hộp Trap Alert / Đáp án EN-VI sau khi nộp bài." },
+          { id: "d9t3", text: "Lọc Unmastered Only trên Flashcards và quét sạch thẻ chưa thuộc." }
+        ],
+        links: [
+          { label: "🔥 Hard Trap Drill (20 câu)", href: "./00_14_DAY_EXAM_CLUSTER/07_HARD_TRAP_DRILL_EN.html" },
+          { label: "🔑 Đáp án Hard Trap EN-VI", href: "./viewer.html?doc=00_14_DAY_EXAM_CLUSTER/08_HARD_TRAP_ANSWER_KEY_EN_VI.md" },
+          { label: "🃏 Flashcards", href: "./FLASHCARDS_TONG_HOP.html" }
+        ]
+      },
+      {
+        day: 10, date: "2027-01-05", label: "T3 05/01/2027", phase: "p3", duration: "45 phút",
+        title: "Bài Thi Thử Chuẩn Lần 2 (Final Dress Rehearsal)",
+        tasks: [
+          { id: "d10t1", text: "Bật Shuffle Questions & Options trong Standard Mock Exam (en-US)." },
+          { id: "d10t2", text: "Làm nghiêm túc 1 phiên liên tục không ngắt quãng trên Google Chrome." },
+          { id: "d10t3", text: "Đạt tiêu chuẩn GO: ≥ 33/37 (89%). Nếu < 33/37 thì dành ngày 06/01 ôn lại domain < 80%." }
+        ],
+        links: [
+          { label: "📝 Final Mock EN (37 câu)", href: "./00_14_DAY_EXAM_CLUSTER/03_MOCK_EXAM_STANDARD_EN.html" }
+        ]
+      },
+      {
+        day: 11, date: "2027-01-06", label: "T4 06/01/2027", phase: "p3", duration: "15 phút",
+        title: "Đệm củng cố nhẹ & Kiểm tra máy thi",
+        tasks: [
+          { id: "d11t1", text: "Rà lại toàn bộ Checklist (Chrome mới nhất, tắt ad-blocker, mạng ổn, tên hiển thị Google Account)." },
+          { id: "d11t2", text: "Đọc lại 1 lần Cheat Sheet — không nhồi kiến thức mới." }
+        ],
+        links: [
+          { label: "✅ Checklist Quy Chuẩn", href: "./viewer.html?doc=00_14_DAY_EXAM_CLUSTER/02_QUY_CHUAN_EXAM_CHECKLIST.md" },
+          { label: "⚡ Cheat Sheet", href: "./viewer.html?doc=01_Gemini_Certified_Educator/CHEAT_SHEET.md" }
+        ]
+      },
+      {
+        day: 12, date: "2027-01-07", label: "T5 07/01/2027", phase: "p3", duration: "60 phút",
+        badge: "🎯 NGÀY THI MỤC TIÊU", badgeType: "warn",
+        title: "THI THẬT CHÍNH THỨC — Gemini Certified Educator",
+        tasks: [
+          { id: "d12t1", text: "Mở educertifications.google/my-exams → chọn Gemini Educator (en-US) → tự bấm Take Exam (1 phiên liên tục)." },
+          { id: "d12t2", text: "Đọc kỹ từ khóa BEST, MOST, FIRST, NOT, Select TWO, free features." },
+          { id: "d12t3", text: "Sau khi PASS: tải ngay PDF Certificate & Digital Badge, ghi ngày hết hạn (+3 năm: 01/2030)." }
+        ],
+        links: [
+          { label: "🚀 Vào cổng thi chính thức", href: "https://educertifications.google/my-exams", external: true }
+        ]
+      },
+      {
+        day: 13, date: "2027-01-08", label: "T6 08/01/2027", phase: "p3", duration: "Dự phòng",
+        title: "Ngày dự phòng #1 (hoặc chuẩn bị chứng chỉ kế tiếp)",
+        tasks: [
+          { id: "d13t1", text: "Nếu đã PASS: lưu trữ PDF + Badge, chuẩn bị đăng ký tiếp Gemini Faculty / University Student." },
+          { id: "d13t2", text: "Nếu chưa thi ở 07/01: thực hiện thi thật ngay hôm nay." }
+        ],
+        links: [
+          { label: "🎓 Xem 6 chứng chỉ", href: "#certs" }
+        ]
+      },
+      {
+        day: 14, date: "2027-01-10", label: "T7 09/01 → CN 10/01/2027", phase: "p3", duration: "Hạn chót",
+        badge: "⏰ HẠN CỨNG < 23:20", badgeType: "bad",
+        title: "Hạn chót cuối cùng của cửa sổ 14 ngày",
+        tasks: [
+          { id: "d14t1", text: "Bắt buộc khởi chạy và nộp bài trước 23:20:11 ngày 10/01/2027 (GMT+7) để không bị chờ 8 ngày." }
+        ],
+        links: [
+          { label: "🚀 Vào cổng thi chính thức", href: "https://educertifications.google/my-exams", external: true }
+        ]
+      }
+    ];
+
+    const DOMAINS = [
+      {
+        code: "D1 · 6 câu",
+        title: "Generative AI Foundations & Limitations",
+        desc: "Cách LLM dự đoán token tiếp theo, xử lý đa phương thức, nhận diện ảo giác & thiên kiến, vai trò AI hỗ trợ chứ không thay thế giáo viên.",
+        keywords: ["token prediction", "multimodal", "hallucination", "bias", "grounding", "augment not replace"]
+      },
+      {
+        code: "D2 · 7 câu",
+        title: "Effective Prompting & Iteration (PARTS)",
+        desc: "Thiết kế prompt đủ 5 yếu tố Persona–Aim–Recipients–Theme–Structure; tinh chỉnh lặp nhiều lượt và chế độ hỏi gợi mở Socratic.",
+        keywords: ["PARTS", "iterative prompting", "Socratic tutoring", "persona", "constraints", "rubric"]
+      },
+      {
+        code: "D3 · 8 câu",
+        title: "Gemini App, Gems & Productivity Tools",
+        desc: "Phân biệt tính năng miễn phí: Gemini App (giáo án, phân hóa 3 mức, ESL), Gems (trợ lý tái sử dụng), Canvas (sửa song song), Deep Research.",
+        keywords: ["Gemini App", "Gems", "Canvas", "Deep Research", "3-level differentiation", "ESL"]
+      },
+      {
+        code: "D4 · 6 câu",
+        title: "NotebookLM (Source-Grounded AI)",
+        desc: "Hỏi đáp bám sát 100% tài liệu nguồn tải lên kèm trích dẫn nội tuyến, tạo Podcast ôn bài (Audio Overview), Mind Map & Study Guide.",
+        keywords: ["source-grounded", "inline citations", "Audio Overview", "Mind Map", "Study Guide", "FAQ"]
+      },
+      {
+        code: "D5 · 5 câu",
+        title: "Data Privacy, Security & Workspace for Edu",
+        desc: "Bảo vệ dữ liệu trường học (FERPA/COPPA) trên Workspace for Education vs quy tắc tuyệt đối không nhập PII học sinh vào tài khoản cá nhân.",
+        keywords: ["Workspace for Edu", "FERPA / COPPA", "no model training", "no human review", "PII", "anonymize"]
+      },
+      {
+        code: "D6 · 5 câu",
+        title: "Responsible AI, Verification & Academic Integrity",
+        desc: "Giáo viên giữ quyền quyết định cuối (human-in-the-loop), luôn kiểm chứng đầu ra, minh bạch khi dùng AI và rèn liêm chính học thuật.",
+        keywords: ["human-in-the-loop", "verify / double-check", "transparency", "academic integrity", "critical thinking"]
+      }
+    ];
+
+    const COMPLIANCE_GROUPS = [
+      {
+        title: "A. Hồ sơ & Tài khoản",
+        items: [
+          { id: "c1", text: "Đăng nhập đúng tài khoản Google đã đăng ký kỳ thi." },
+          { id: "c2", text: "Kiểm tra tên hiển thị Google Account (myaccount.google.com/name) đúng 'Điền Văn Công' trước khi nộp bài." },
+          { id: "c3", text: "Kiểm tra kỳ thi Gemini Educator (English en-US) còn hạn trước 23:20 ngày 10/01/2027." }
+        ]
+      },
+      {
+        title: "B. Kỹ thuật & Môi trường thi",
+        items: [
+          { id: "c4", text: "Dùng Google Chrome mới nhất; tắt tạm ad-blocker / script blocker gây lỗi giao diện thi." },
+          { id: "c5", text: "Mạng ổn định, cắm sạc laptop, tắt Sleep/Notifications, đủ 45–75 phút yên tĩnh." },
+          { id: "c6", text: "Giữ duy nhất 1 cửa sổ thi; không reload / bấm Back giữa chừng." }
+        ]
+      },
+      {
+        title: "C. Quy chuẩn bài thi & NDA",
+        items: [
+          { id: "c7", text: "Tự đọc, tự suy luận và nộp bài trong 1 phiên liên tục (Single Sitting)." },
+          { id: "c8", text: "Tuân thủ NDA: không chụp màn hình, không chia sẻ câu hỏi thi thật." },
+          { id: "c9", text: "Sau khi PASS: tải PDF Certificate, lưu Digital Badge, ghi hạn +3 năm (01/2030)." }
+        ]
+      }
+    ];
+
+    const CERTS = [
+      {
+        num: "01 · ĐANG THI", badge: "Đã đăng ký", badgeType: "ok",
+        title: "Gemini Certified Educator (K-12)",
+        meta: "37 câu · Miễn phí · Cửa sổ 14 ngày · Hiệu lực 3 năm",
+        quiz: "./01_Gemini_Certified_Educator/QUIZ_INTERACTIVE.html",
+        cheat: "01_Gemini_Certified_Educator/CHEAT_SHEET.md",
+        guide: "01_Gemini_Certified_Educator/STUDY_GUIDE.md",
+        test: "01_Gemini_Certified_Educator/PRACTICE_TEST.md"
+      },
+      {
+        num: "02 · KẾ TIẾP", badge: "Miễn phí", badgeType: "",
+        title: "Gemini Certified Faculty (ĐH/CĐ)",
+        meta: "37 câu · Giảng viên ĐH/CĐ · Dùng chung nền tảng AI",
+        quiz: "./02_Gemini_Certified_Faculty/QUIZ_INTERACTIVE.html",
+        cheat: "02_Gemini_Certified_Faculty/CHEAT_SHEET.md",
+        guide: "02_Gemini_Certified_Faculty/STUDY_GUIDE.md",
+        test: "02_Gemini_Certified_Faculty/PRACTICE_TEST.md"
+      },
+      {
+        num: "03", badge: "Miễn phí", badgeType: "",
+        title: "Gemini Certified University Student",
+        meta: "37 câu · Sinh viên ĐH/CĐ · Học tập & nghiên cứu với Gemini",
+        quiz: "./03_Gemini_Certified_University_Student/QUIZ_INTERACTIVE.html",
+        cheat: "03_Gemini_Certified_University_Student/CHEAT_SHEET.md",
+        guide: "03_Gemini_Certified_University_Student/STUDY_GUIDE.md",
+        test: "03_Gemini_Certified_University_Student/PRACTICE_TEST.md"
+      },
+      {
+        num: "04", badge: "Miễn phí", badgeType: "",
+        title: "Gemini Certified Student (K-12)",
+        meta: "37 câu · Học sinh 13–17 tuổi · Cần học module Exceed LMS",
+        quiz: "./04_Gemini_Certified_Student_K12/QUIZ_INTERACTIVE.html",
+        cheat: "04_Gemini_Certified_Student_K12/CHEAT_SHEET.md",
+        guide: "04_Gemini_Certified_Student_K12/STUDY_GUIDE.md",
+        test: "04_Gemini_Certified_Student_K12/PRACTICE_TEST.md"
+      },
+      {
+        num: "05", badge: "Miễn phí (3h + 3 Lab)", badgeType: "",
+        title: "Google Certified Educator Level 1",
+        meta: "Workspace cơ bản · 37 câu + 3 bài thực hành Lab (3 giờ)",
+        quiz: "./05_Google_Certified_Educator_Level_1/QUIZ_INTERACTIVE.html",
+        cheat: "05_Google_Certified_Educator_Level_1/CHEAT_SHEET.md",
+        guide: "05_Google_Certified_Educator_Level_1/STUDY_GUIDE.md",
+        test: "05_Google_Certified_Educator_Level_1/PRACTICE_TEST.md"
+      },
+      {
+        num: "06", badge: "Miễn phí (3h + 3 Lab)", badgeType: "",
+        title: "Google Certified Educator Level 2",
+        meta: "Workspace nâng cao · 37 câu + 3 bài thực hành Lab (3 giờ)",
+        quiz: "./06_Google_Certified_Educator_Level_2/QUIZ_INTERACTIVE.html",
+        cheat: "06_Google_Certified_Educator_Level_2/CHEAT_SHEET.md",
+        guide: "06_Google_Certified_Educator_Level_2/STUDY_GUIDE.md",
+        test: "06_Google_Certified_Educator_Level_2/PRACTICE_TEST.md"
+      }
+    ];
+
+    const MOBILE_PDFS = [
+      { title: "00. Hướng dẫn ôn tập điện thoại", file: "00_Huong_Dan_On_Tap_Dien_Thoai.pdf" },
+      { title: "01. Kế hoạch ôn thi 14 ngày", file: "01_Ke_Hoach_14_Ngay.pdf" },
+      { title: "02. Checklist quy chuẩn thi", file: "02_Checklist_Quy_Chuan_Thi.pdf" },
+      { title: "03. Cheat Sheet Gemini Educator", file: "03_Cheat_Sheet_Gemini_Educator.pdf" },
+      { title: "04. Study Guide Gemini Educator", file: "04_Study_Guide_Gemini_Educator.pdf" },
+      { title: "05. Mock Exam 37 câu EN–VI", file: "05_Mock_Exam_37_Cau_EN_VI.pdf" },
+      { title: "06. Hard Trap 20 câu EN–VI", file: "06_Hard_Trap_20_Cau_EN_VI.pdf" },
+      { title: "07. Flashcards 48 thẻ", file: "07_Flashcards_48_The.pdf" },
+      { title: "08. Luyện 37 câu Tiếng Việt", file: "08_Luyen_37_Cau_Tieng_Viet.pdf" }
+    ];
+
+    function loadJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; }
+      catch { return fallback; }
+    }
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    // Determine current day in 14-day window (GMT+7)
+    function getVietnamTodayStr() {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
+    }
+    function getCurrentDayNumber() {
+      const todayStr = getVietnamTodayStr();
+      const found = ROADMAP_DAYS.find(d => d.date === todayStr);
+      if (found) return found.day;
+      const diffDays = Math.floor((Date.now() - START_MS) / 86400000) + 1;
+      if (diffDays < 1) return 1;
+      if (diffDays > 14) return 14;
+      return diffDays;
+    }
+
+    // Countdown updater
+    function updateCountdown() {
+      const curDay = getCurrentDayNumber();
+      const dayObj = ROADMAP_DAYS.find(d => d.day === curDay) || ROADMAP_DAYS[1];
+      document.getElementById("cd-day").textContent = `Ngày ${curDay} / 14`;
+      document.getElementById("cd-today-focus").textContent = dayObj.title;
+
+      const rem = DEADLINE_MS - Date.now();
+      if (rem > 0) {
+        const d = Math.floor(rem / 86400000);
+        const h = Math.floor((rem % 86400000) / 3600000);
+        const m = Math.floor((rem % 3600000) / 60000);
+        document.getElementById("cd-deadline").textContent = `${d} ngày ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+      } else {
+        document.getElementById("cd-deadline").textContent = "Đã hết hạn";
+      }
+
+      const tgt = TARGET_MS - Date.now();
+      if (tgt > 0) {
+        document.getElementById("cd-target").textContent = `Còn ${Math.ceil(tgt / 86400000)} ngày`;
+      } else {
+        document.getElementById("cd-target").textContent = "Đã tới mốc thi";
+      }
+    }
+
+    // Roadmap state & render
+    let roadmapState = loadJson(ROADMAP_KEY, null);
+    if (!roadmapState) {
+      roadmapState = {};
+      ROADMAP_DAYS.forEach(d => d.tasks.forEach(t => { if (t.defaultDone) roadmapState[t.id] = true; }));
+      saveJson(ROADMAP_KEY, roadmapState);
+    }
+
+    let currentFilter = "all";
+    function updateRoadmapProgress() {
+      let total = 0, done = 0;
+      ROADMAP_DAYS.forEach(d => d.tasks.forEach(t => {
+        total++;
+        if (roadmapState[t.id]) done++;
+      }));
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("cd-progress").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("prog-fill").style.width = pct + "%";
+      document.getElementById("prog-caption").textContent = `${done}/${total} nhiệm vụ (${pct}%)`;
+    }
+
+    function renderRoadmap() {
+      const curDay = getCurrentDayNumber();
+      const list = document.getElementById("roadmap-list");
+      list.innerHTML = "";
+
+      const filtered = ROADMAP_DAYS.filter(d => {
+        const allDone = d.tasks.every(t => !!roadmapState[t.id]);
+        if (currentFilter === "today") return d.day === curDay;
+        if (currentFilter === "p1" || currentFilter === "p2" || currentFilter === "p3") return d.phase === currentFilter;
+        if (currentFilter === "pending") return !allDone;
+        return true;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card" style="color:var(--muted);">Không có mục nào khớp bộ lọc này.</div>`;
+        return;
+      }
+
+      filtered.forEach(d => {
+        const isToday = d.day === curDay;
+        const doneCount = d.tasks.filter(t => !!roadmapState[t.id]).length;
+        const allDone = doneCount === d.tasks.length;
+
+        const card = document.createElement("div");
+        card.className = "day-card" + (isToday ? " is-today" : "") + (allDone ? " is-done" : "");
+        if (isToday) card.id = "today-anchor";
+
+        const badges = [];
+        if (isToday) badges.push(`<span class="tag tag-today">📍 HÔM NAY</span>`);
+        if (d.badge) badges.push(`<span class="tag tag-${d.badgeType || "warn"}">${d.badge}</span>`);
+        badges.push(`<span class="tag">${d.duration}</span>`);
+        badges.push(`<span class="tag ${allDone ? "tag-ok" : ""}">${doneCount}/${d.tasks.length} xong</span>`);
+
+        const tasksHtml = d.tasks.map(t => {
+          const chk = !!roadmapState[t.id];
+          return `<li>
+            <input type="checkbox" id="${t.id}" data-tid="${t.id}" ${chk ? "checked" : ""} />
+            <label for="${t.id}" class="${chk ? "checked" : ""}">${t.text}</label>
+          </li>`;
+        }).join("");
+
+        const linksHtml = d.links.map(l => {
+          const ext = l.external ? ` target="_blank" rel="noopener"` : "";
+          return `<a class="btn btn-sm" href="${l.href}"${ext}>${l.label}</a>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="day-top">
+            <div class="day-title-wrap">
+              <span class="day-num">Ngày ${d.day} · ${d.label}</span>
+              <strong>${d.title}</strong>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">${badges.join("")}</div>
+          </div>
+          <ul class="day-tasks">${tasksHtml}</ul>
+          <div class="day-links">${linksHtml}</div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll("input[type='checkbox']").forEach(cb => {
+        cb.addEventListener("change", () => {
+          roadmapState[cb.dataset.tid] = cb.checked;
+          saveJson(ROADMAP_KEY, roadmapState);
+          updateRoadmapProgress();
+          renderRoadmap();
+        });
+      });
+    }
+
+    document.getElementById("roadmap-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll("#roadmap-filters .chip").forEach(c => c.classList.toggle("active", c === btn));
+      renderRoadmap();
+    });
+
+    document.getElementById("btn-reset-roadmap").onclick = () => {
+      if (!confirm("Đặt lại toàn bộ dấu tick lộ trình về mặc định?")) return;
+      roadmapState = { d1t1: true };
+      saveJson(ROADMAP_KEY, roadmapState);
+      updateRoadmapProgress();
+      renderRoadmap();
+    };
+
+    // Render 6 Domains
+    document.getElementById("domains-grid").innerHTML = DOMAINS.map(d => `
+      <div class="domain-card">
+        <div class="domain-head">
+          <span class="domain-code">${d.code}</span>
+          <a href="./viewer.html?doc=01_Gemini_Certified_Educator/STUDY_GUIDE.md" style="font-size:0.8rem;font-weight:700;text-decoration:none;">Đọc bài →</a>
+        </div>
+        <strong style="font-size:1rem;">${d.title}</strong>
+        <p style="margin:0;font-size:0.88rem;color:var(--muted);flex:1;">${d.desc}</p>
+        <div class="kw-list">${d.keywords.map(k => `<span class="kw">${k}</span>`).join("")}</div>
+      </div>
+    `).join("");
+
+    // Render Practice Suite with live localStorage stats
+    function renderPracticeSuite() {
+      const mockHist = loadJson("gg_cer_std_mock_en_v1_history", []);
+      const mockBest = mockHist.length ? Math.max(...mockHist.map(h => h.pct || Math.round((h.score / 37) * 100))) : null;
+      const mockStat = mockHist.length
+        ? `Đã làm ${mockHist.length} lượt · Cao nhất: ${mockBest}%`
+        : "Chưa làm lượt nào";
+      document.getElementById("cd-mock-best").textContent = mockBest !== null ? `Mock EN cao nhất: ${mockBest}%` : "Mock EN cao nhất: Chưa làm";
+
+      const trapData = loadJson("gg_cer_educator_hard_trap_v1", null);
+      const trapStat = trapData && trapData.best !== undefined && trapData.best !== null
+        ? `Điểm tốt nhất đã lưu: ${trapData.best}`
+        : "Gồm 8 câu dài + Select all + 4 bộ ghép";
+
+      const fcData = loadJson("gg_edu_flashcards_v1_dien_van_cong", null);
+      const fcMastered = fcData && Array.isArray(fcData.mastered) ? fcData.mastered.length : 0;
+
+      const quizTong = loadJson("gg_cer_quiz_dvc_v1", null);
+      const qtBest = quizTong && quizTong.best ? `${quizTong.best.score}/${quizTong.best.total}` : "Chưa làm";
+
+      const cards = [
+        {
+          badge: "CHUẨN THI THẬT · en-US", badgeType: "ok",
+          title: "Standard Mock Exam — 37 Câu Tiếng Anh",
+          desc: "Mô phỏng đúng cấu trúc bài thi chính thức (29 Single, 5 True/False, 3 Select TWO), phân tích điểm theo 6 Domain, Retry Wrong Questions.",
+          stat: mockStat,
+          actions: [
+            { label: "▶ Vào Thi Thử (EN)", href: "./00_14_DAY_EXAM_CLUSTER/03_MOCK_EXAM_STANDARD_EN.html", primary: true },
+            { label: "🔑 Đáp án EN–VI", href: "./viewer.html?doc=00_14_DAY_EXAM_CLUSTER/04_MOCK_EXAM_ANSWER_KEY_EN_VI.md" }
+          ]
+        },
+        {
+          badge: "NÂNG CAO · TRAP DRILL", badgeType: "warn",
+          title: "Hard Trap Drill — 20 Câu Bẫy Khó (en-US)",
+          desc: "Tình huống dài (BEST / MOST / FIRST / NOT / EXCEPT), Select all that apply không báo trước số đáp án, và 4 bộ ghép công cụ–tình huống.",
+          stat: trapStat,
+          actions: [
+            { label: "🔥 Luyện 20 Câu Khó", href: "./00_14_DAY_EXAM_CLUSTER/07_HARD_TRAP_DRILL_EN.html", primary: true },
+            { label: "🔑 Đáp án & Trap Alert", href: "./viewer.html?doc=00_14_DAY_EXAM_CLUSTER/08_HARD_TRAP_ANSWER_KEY_EN_VI.md" }
+          ]
+        },
+        {
+          badge: "GHI NHỚ NHANH", badgeType: "",
+          title: "Flashcards Tổng Hợp — 48 Thẻ",
+          desc: "Lật thẻ bằng chạm hoặc phím Space, lọc theo từng chứng chỉ hoặc chế độ Unmastered Only.",
+          stat: `Đã thuộc: ${fcMastered} / 48 thẻ`,
+          actions: [
+            { label: "🃏 Mở Flashcards", href: "./FLASHCARDS_TONG_HOP.html", primary: true }
+          ]
+        },
+        {
+          badge: "ÔN NHANH TIẾNG VIỆT", badgeType: "",
+          title: "Quiz Tổng Hợp — 62 Câu (6 Chứng Chỉ)",
+          desc: "Ôn nhanh toàn bộ kiến thức AI & Workspace bằng tiếng Việt, chấm điểm tức thì kèm giải thích.",
+          stat: `Kỷ lục cá nhân: ${qtBest}`,
+          actions: [
+            { label: "📝 Mở Quiz 62 Câu", href: "./QUIZ_TONG_HOP.html", primary: true }
+          ]
+        }
+      ];
+
+      document.getElementById("practice-grid").innerHTML = cards.map(c => `
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="tag tag-${c.badgeType}">${c.badge}</span>
+            <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">${c.stat}</span>
+          </div>
+          <strong style="font-size:1.05rem;">${c.title}</strong>
+          <p style="margin:0;font-size:0.89rem;color:var(--muted);flex:1;">${c.desc}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            ${c.actions.map(a => `<a class="btn btn-sm ${a.primary ? "btn-primary" : ""}" href="${a.href}">${a.label}</a>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Compliance checklist
+    let compState = loadJson(COMPLIANCE_KEY, {});
+    function renderCompliance() {
+      const wrap = document.getElementById("compliance-checklist");
+      let total = 0, done = 0;
+      wrap.innerHTML = COMPLIANCE_GROUPS.map(g => {
+        const lis = g.items.map(it => {
+          total++;
+          const chk = !!compState[it.id];
+          if (chk) done++;
+          return `<li>
+            <input type="checkbox" id="${it.id}" data-cid="${it.id}" ${chk ? "checked" : ""} />
+            <label for="${it.id}" class="${chk ? "checked" : ""}">${it.text}</label>
+          </li>`;
+        }).join("");
+        return `<div class="chk-group"><h3>${g.title}</h3><ul class="day-tasks">${lis}</ul></div>`;
+      }).join("");
+      document.getElementById("chk-count").textContent = `${done} / ${total}`;
+
+      wrap.querySelectorAll("input[type='checkbox']").forEach(cb => {
+        cb.addEventListener("change", () => {
+          compState[cb.dataset.cid] = cb.checked;
+          saveJson(COMPLIANCE_KEY, compState);
+          renderCompliance();
+        });
+      });
+    }
+
+    // Domain Score Tracker
+    const TRACKER_ROWS = [
+      { id: "D1", name: "D1. GenAI Foundations", max: 6 },
+      { id: "D2", name: "D2. Prompting (PARTS)", max: 7 },
+      { id: "D3", name: "D3. Gemini App, Gems & Tools", max: 8 },
+      { id: "D4", name: "D4. NotebookLM", max: 6 },
+      { id: "D5", name: "D5. Privacy & Workspace", max: 5 },
+      { id: "D6", name: "D6. Responsible AI & Ethics", max: 5 }
+    ];
+    let trackerState = loadJson(TRACKER_KEY, { r1: {}, r2: {} });
+
+    function updateTrackerSums() {
+      let s1 = 0, s2 = 0;
+      TRACKER_ROWS.forEach(r => {
+        s1 += Number(trackerState.r1[r.id] || 0);
+        s2 += Number(trackerState.r2[r.id] || 0);
+      });
+      const p1 = Math.round((s1 / 37) * 100);
+      const p2 = Math.round((s2 / 37) * 100);
+      document.getElementById("sum-r1").innerHTML = `<strong>${s1} / 37 (${p1}%)</strong>`;
+      document.getElementById("sum-r2").innerHTML = `<strong>${s2} / 37 (${p2}%)</strong>`;
+
+      const best = Math.max(s1, s2);
+      const badge = document.getElementById("go-badge");
+      if (best === 0) {
+        badge.className = "tag";
+        badge.textContent = "Chưa nhập điểm";
+      } else if (best >= 33) {
+        badge.className = "tag tag-ok";
+        badge.textContent = `GO! (${best}/37 · Đạt ≥ 89%)`;
+      } else if (best >= 30) {
+        badge.className = "tag tag-warn";
+        badge.textContent = `Gần đạt (${best}/37 · Mục tiêu ≥ 33)`;
+      } else {
+        badge.className = "tag tag-bad";
+        badge.textContent = `Cần ôn thêm (${best}/37)`;
+      }
+    }
+
+    function renderDomainTracker() {
+      const tbody = document.getElementById("domain-tracker-body");
+      tbody.innerHTML = TRACKER_ROWS.map(r => `
+        <tr>
+          <td>${r.name}</td>
+          <td>${r.max}</td>
+          <td><input class="score-input" type="number" min="0" max="${r.max}" data-round="r1" data-did="${r.id}" value="${trackerState.r1[r.id] ?? ""}" placeholder="-" /></td>
+          <td><input class="score-input" type="number" min="0" max="${r.max}" data-round="r2" data-did="${r.id}" value="${trackerState.r2[r.id] ?? ""}" placeholder="-" /></td>
+        </tr>
+      `).join("");
+      tbody.querySelectorAll(".score-input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const max = Number(inp.max);
+          let val = inp.value === "" ? "" : Math.max(0, Math.min(max, Number(inp.value)));
+          if (val !== "" && String(val) !== inp.value) inp.value = val;
+          trackerState[inp.dataset.round][inp.dataset.did] = val;
+          saveJson(TRACKER_KEY, trackerState);
+          updateTrackerSums();
+        });
+      });
+      updateTrackerSums();
+    }
+
+    // 6 Certifications
+    document.getElementById("certs-grid").innerHTML = CERTS.map(c => `
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="domain-code">${c.num}</span>
+          <span class="tag ${c.badgeType ? "tag-" + c.badgeType : ""}">${c.badge}</span>
+        </div>
+        <strong style="font-size:1rem;">${c.title}</strong>
+        <p style="margin:0;font-size:0.84rem;color:var(--muted);flex:1;">${c.meta}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <a class="btn btn-sm btn-primary" href="${c.quiz}">Quiz</a>
+          <a class="btn btn-sm" href="./viewer.html?doc=${encodeURIComponent(c.cheat)}">Cheat Sheet</a>
+          <a class="btn btn-sm" href="./viewer.html?doc=${encodeURIComponent(c.guide)}">Study Guide</a>
+          <a class="btn btn-sm" href="./viewer.html?doc=${encodeURIComponent(c.test)}">Practice</a>
+        </div>
+      </div>
+    `).join("");
+
+    // Mobile PDFs
+    document.getElementById("pdfs-grid").innerHTML = MOBILE_PDFS.map(p => `
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;">
+        <span style="font-size:0.88rem;font-weight:700;">${p.title}</span>
+        <a class="btn btn-sm" href="./00_MOBILE_ON_TAP_PDF/${p.file}" target="_blank" rel="noopener">Mở PDF</a>
+      </div>
+    `).join("");
+
+    // Init
+    updateCountdown();
+    setInterval(updateCountdown, 30000);
+    updateRoadmapProgress();
+    renderRoadmap();
+    renderPracticeSuite();
+    renderCompliance();
+    renderDomainTracker();
+  </script>
+</body>
+</html>

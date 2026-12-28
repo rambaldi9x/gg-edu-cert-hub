@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luyện Thi Google Certified Educator Level 2 — Điền Văn Công</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --primary: #1a73e8;
+    --primary-hover: #1557b0;
+    --primary-soft: #e8f0fe;
+    --ok: #137333;
+    --ok-bg: #e6f4ea;
+    --bad: #c5221f;
+    --bad-bg: #fce8e6;
+    --warn: #b06000;
+    --warn-bg: #fef7e0;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+  header {
+    background: linear-gradient(135deg, #1a73e8 0%, #4285f4 55%, #34a853 100%);
+    color: #fff;
+    padding: 24px 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  header p { margin: 0; opacity: 0.94; font-size: 0.94rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat .label { font-size: 0.8rem; color: var(--muted); }
+  .stat .value { font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+  .track-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+    color: var(--text);
+  }
+  .track-btn:hover { border-color: #93c5fd; background: #f8fbff; }
+  .track-btn.active { border-color: var(--primary); background: var(--primary-soft); }
+  .track-btn strong { font-size: 0.98rem; margin-bottom: 2px; }
+  .track-btn span { font-size: 0.82rem; color: var(--muted); }
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin: 12px 0 18px;
+    font-size: 0.93rem;
+  }
+  .controls-row label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary { background: #eef2f6; color: var(--text); }
+  .btn-secondary:hover { background: #e2e8f0; }
+  .btn-danger { background: var(--bad-bg); color: var(--bad); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .progress-wrap { width: 100%; height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, #1a73e8, #34a853); width: 0%; transition: width 0.25s ease; }
+  .q-text { font-size: 1.08rem; font-weight: 600; margin: 6px 0 16px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.96rem;
+    color: var(--text);
+    transition: all 0.14s ease;
+    width: 100%;
+  }
+  .opt:hover:not(:disabled) { border-color: #93c5fd; background: #f8fbff; }
+  .opt .key {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #334155;
+  }
+  .opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .opt.selected .key { background: var(--primary); color: #fff; }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); color: #0f5132; }
+  .opt.correct .key { background: var(--ok); color: #fff; }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: #842029; }
+  .opt.wrong .key { background: var(--bad); color: #fff; }
+  .explain {
+    margin-top: 16px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+    background: #f8fafc;
+    font-size: 0.93rem;
+  }
+  .explain.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+  .explain.bad { border-left-color: var(--bad); background: var(--bad-bg); }
+  .nav-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 20px; }
+  .result-banner { padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 18px; }
+  .result-banner.pass { background: var(--ok-bg); color: var(--ok); border: 1px solid #a8dab5; }
+  .result-banner.fail { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde293; }
+  .result-banner .score { font-size: 2.2rem; font-weight: 800; margin: 4px 0; }
+  .review-item { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+  .review-item.ok { border-left: 4px solid var(--ok); }
+  .review-item.bad { border-left: 4px solid var(--bad); }
+  .small { font-size: 0.85rem; color: var(--muted); }
+  .q-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .dot { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-size: 0.78rem; font-weight: 600; cursor: pointer; color: var(--muted); }
+  .dot.current { outline: 2px solid var(--primary); outline-offset: 1px; color: var(--primary); }
+  .dot.done-ok { background: var(--ok-bg); border-color: #a8dab5; color: var(--ok); }
+  .dot.done-bad { background: var(--bad-bg); border-color: #f5c2c7; color: var(--bad); }
+  .dot.answered { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Google Certified Educator Level 2 (Offline)</h1>
+    <p>Học viên: <strong>Điền Văn Công</strong> &bull; Advanced • SAMR: M & R &bull; Ngưỡng đạt: <strong>80% (10/12 câu)</strong></p>
+  </header>
+
+  <section id="view-home" class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;">1. Chọn chế độ luyện tập</h2>
+    <div class="grid" id="track-grid">
+      <button class="track-btn active" data-mode="all">
+        <strong>Toàn bộ câu hỏi Google Certified Educator Level 2</strong>
+        <span>12 câu trắc nghiệm mô phỏng</span>
+      </button>
+      <button class="track-btn" data-mode="wrong">
+        <strong>Ôn lại câu từng làm sai</strong>
+        <span id="wrong-count-label">0 câu đang lưu</span>
+      </button>
+    </div>
+
+    <div class="controls-row">
+      <label><input type="checkbox" id="opt-instant" checked> Hiện đáp án &amp; giải thích ngay (Chế độ học)</label>
+      <label><input type="checkbox" id="opt-shuffle-q" checked> Xáo trộn thứ tự câu hỏi</label>
+      <label><input type="checkbox" id="opt-shuffle-o"> Xáo trộn thứ tự đáp án</label>
+    </div>
+
+    <div class="grid">
+      <div class="stat"><div class="label">Điểm cao nhất</div><div class="value" id="best-score">—</div></div>
+      <div class="stat"><div class="label">Mục tiêu an toàn</div><div class="value">10/12 (≥80%)</div></div>
+      <div class="stat"><div class="label">Số câu sai cần ôn</div><div class="value" id="stat-wrong">0</div></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <button class="btn btn-primary" id="btn-start">Bắt đầu làm bài</button>
+      <button class="btn btn-danger" id="btn-reset-storage">Xóa lịch sử lưu</button>
+    </div>
+  </section>
+
+  <section id="view-quiz" class="card hidden">
+    <div class="topbar">
+      <div><span class="badge" id="q-badge">GCE Level 2</span> &nbsp; Câu <strong id="q-num">1</strong> / <strong id="q-total">12</strong></div>
+      <div>Thời gian: <strong id="timer">00:00</strong> &nbsp;|&nbsp; Đã trả lời: <strong id="q-answered">0</strong></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="q-options"></div>
+    <div class="explain hidden" id="q-explain"></div>
+    <div class="nav-actions">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-secondary" id="btn-prev">← Câu trước</button>
+        <button class="btn btn-primary" id="btn-next">Câu tiếp →</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-secondary" id="btn-quit">Về trang chính</button>
+        <button class="btn btn-primary" id="btn-submit" style="background:#137333;">Nộp bài &amp; chấm điểm</button>
+      </div>
+    </div>
+    <div class="q-dots" id="q-dots"></div>
+  </section>
+
+  <section id="view-result" class="card hidden">
+    <div id="result-banner" class="result-banner">
+      <div id="result-title" style="font-weight:700;font-size:1.15rem;"></div>
+      <div class="score" id="result-score">0%</div>
+      <div id="result-detail"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+      <button class="btn btn-primary" id="btn-retry">Làm lại bộ này</button>
+      <button class="btn btn-secondary" id="btn-review-wrong">Chỉ làm lại câu sai</button>
+      <button class="btn btn-secondary" id="btn-home">Về trang chính</button>
+    </div>
+    <h3 style="margin:0 0 12px;font-size:1.05rem;">Xem lại chi tiết toàn bộ câu hỏi</h3>
+    <div id="review-list"></div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    "id": "L2-1",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Theo mô hình SAMR, cấp độ cao hơn (Level 2) tập trung mạnh vào hai mức chuyển đổi nào?",
+    "o": [
+      "Substitution & Augmentation",
+      "Modification & Redefinition",
+      "Recall & Repeat",
+      "Memorization & Grading"
+    ],
+    "a": 1,
+    "e": "Level 1 gắn với S & A; Level 2 hướng tới M & R (thiết kế lại và tái định nghĩa việc học)."
+  },
+  {
+    "id": "L2-2",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Để thiết kế bài kiểm tra phân luồng cá nhân hóa trên Google Forms (trả lời đúng qua câu nâng cao, sai sang section ôn lại), cần dùng tính năng nào?",
+    "o": [
+      "Shuffle option order",
+      "Go to section based on answer",
+      "Print form",
+      "Clear form"
+    ],
+    "a": 1,
+    "e": "Branching dùng câu hỏi trắc nghiệm 1 lựa chọn hoặc Dropdown kết hợp các Section."
+  },
+  {
+    "id": "L2-3",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Trên Google Sheets có cột B chứa trạng thái \"Đạt\" / \"Chưa đạt\" của 100 học sinh. Hàm nào đếm số học sinh \"Đạt\"?",
+    "o": [
+      "=SUM(B2:B101)",
+      "=COUNTIF(B2:B101, \"Đạt\")",
+      "=AVERAGE(B2:B101)",
+      "=MIN(B2:B101)"
+    ],
+    "a": 1,
+    "e": "COUNTIF(range, criterion) đếm số ô thỏa mãn điều kiện cụ thể."
+  },
+  {
+    "id": "L2-4",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Giáo viên chia sẻ bảng tính theo dõi tiến độ cho học sinh điền tên nhóm ở cột A, nhưng không muốn học sinh vô tình xóa công thức ở cột E. Nên dùng:",
+    "o": [
+      "Remove access for everyone",
+      "Protected sheets and ranges (Bảo vệ trang tính và dải ô)",
+      "Version history",
+      "Sparkline"
+    ],
+    "a": 1,
+    "e": "Khóa vùng/cột công thức chỉ cho phép giáo viên sửa, học sinh vẫn nhập liệu ở cột mở."
+  },
+  {
+    "id": "L2-5",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Công cụ Google nào tốt nhất để học sinh xây dựng portfolio điện tử (ePortfolio) chứa ảnh, nhúng trực tiếp Docs, Slides, YouTube và bản đồ?",
+    "o": [
+      "Google Sites",
+      "Gmail",
+      "Google Calculator",
+      "Google Keep"
+    ],
+    "a": 0,
+    "e": "Google Sites là trình tạo trang web kéo-thả tích hợp chặt với Google Workspace."
+  },
+  {
+    "id": "L2-6",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Học sinh cần tìm các bài báo khoa học đáng tin cậy, lưu danh mục tham khảo và tạo trích dẫn đúng chuẩn APA/MLA. Công cụ nào phù hợp nhất?",
+    "o": [
+      "Google Trends",
+      "Google Scholar",
+      "Google Drawings",
+      "Google Photos"
+    ],
+    "a": 1,
+    "e": "Google Scholar hỗ trợ tìm bài báo học thuật, Cite, My Library và Alerts."
+  },
+  {
+    "id": "L2-7",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Giáo viên muốn học sinh so sánh mức độ quan tâm tìm kiếm toàn cầu về \"solar energy\" trong 5 năm qua theo từng quốc gia. Công cụ nào phù hợp nhất?",
+    "o": [
+      "Google Trends",
+      "Google Keep",
+      "Google Forms",
+      "Google Tasks"
+    ],
+    "a": 0,
+    "e": "Google Trends trực quan hóa xu hướng tìm kiếm theo thời gian và khu vực địa lý."
+  },
+  {
+    "id": "L2-8",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Giáo viên có ảnh chụp bảng trắng đầy chữ ghi chú và muốn chuyển nhanh thành văn bản chỉnh sửa được trong Docs. Nên dùng tính năng nào của Google Keep?",
+    "o": [
+      "Change note color",
+      "Grab image text (OCR) rồi Copy to Google Docs",
+      "Add collaborator",
+      "Archive note"
+    ],
+    "a": 1,
+    "e": "Google Keep tích hợp OCR trích chữ từ ảnh và chuyển thẳng sang Docs."
+  },
+  {
+    "id": "L2-9",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Trong mô hình Flipped Classroom (Lớp học đảo ngược), cách ứng dụng công nghệ nào đúng nhất?",
+    "o": [
+      "Chiếu bài giảng trên lớp 45 phút rồi không giao hoạt động tương tác nào.",
+      "Học sinh xem trước video ngắn/tài liệu ở nhà kèm quiz nhỏ trên Forms; thời gian trên lớp dành cho thảo luận, giải quyết vấn đề và hỗ trợ cá nhân.",
+      "Gửi bài kiểm tra cuối kỳ qua email.",
+      "In toàn bộ slide phát cho học sinh chép lại."
+    ],
+    "a": 1,
+    "e": "Flipped Classroom đảo lý thuyết về nhà và ưu tiên thực hành/tương tác trên lớp."
+  },
+  {
+    "id": "L2-10",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Khi tạo bài trình chiếu tương tác kiểu \"Choose Your Own Adventure\" trên Google Slides (bấm lựa chọn nhảy tới slide khác), cần dùng tính năng nào?",
+    "o": [
+      "Hyperlink nội bộ (Link > Slides in this presentation)",
+      "Crop image",
+      "WordArt",
+      "Presenter notes"
+    ],
+    "a": 0,
+    "e": "Liên kết nội bộ tới từng slide giúp tạo bài học rẽ nhánh và HyperDocs tương tác."
+  },
+  {
+    "id": "L2-11",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Trong Google Classroom, tính năng nào giúp so sánh bài nộp của học sinh với các nguồn web và bài nộp khác trong trường để phát hiện sao chép/thiếu trích dẫn?",
+    "o": [
+      "Theme color",
+      "Originality reports (Báo cáo tính nguyên bản)",
+      "Class code",
+      "Archive class"
+    ],
+    "a": 1,
+    "e": "Originality reports hỗ trợ kiểm tra trùng lặp và rèn kỹ năng trích dẫn."
+  },
+  {
+    "id": "L2-12",
+    "track": "l2",
+    "tag": "GCE Level 2",
+    "q": "Giáo viên muốn tổng hợp động điểm trung bình theo từng lớp và từng chủ đề từ bảng dữ liệu 500 dòng trong Google Sheets mà không viết hàng chục công thức phức tạp. Công cụ nào hiệu quả nhất?",
+    "o": [
+      "Pivot Table (Bảng tổng hợp động)",
+      "Merge cells",
+      "Spell check",
+      "Strikethrough"
+    ],
+    "a": 0,
+    "e": "Pivot Table tóm tắt dữ liệu lớn linh hoạt chỉ bằng thao tác kéo thả."
+  }
+];
+const STORAGE_KEY = "gg_cer_quiz_gce_l2_v1";
+const KEYS = ["A", "B", "C", "D"];
+
+let state = { mode: "all", items: [], idx: 0, answers: {}, instant: true, startedAt: 0, timerId: null };
+
+function loadStore() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"best":null,"wrong":[]}'); }
+  catch { return { best: null, wrong: [] }; }
+}
+function saveStore(s) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function formatTime(sec) {
+  return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+}
+function showView(id) {
+  ["view-home", "view-quiz", "view-result"].forEach(v =>
+    document.getElementById(v).classList.toggle("hidden", v !== id)
+  );
+}
+function refreshHomeStats() {
+  const s = loadStore();
+  document.getElementById("best-score").textContent = s.best != null ? s.best + "%" : "—";
+  const wc = s.wrong.length;
+  document.getElementById("stat-wrong").textContent = wc;
+  document.getElementById("wrong-count-label").textContent = wc + " câu đang lưu";
+}
+
+document.querySelectorAll(".track-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".track-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.mode = btn.dataset.mode;
+  });
+});
+
+document.getElementById("btn-reset-storage").addEventListener("click", () => {
+  if (confirm("Xóa toàn bộ điểm cao nhất và danh sách câu sai đang lưu?")) {
+    saveStore({ best: null, wrong: [] });
+    refreshHomeStats();
+  }
+});
+
+function startQuiz(modeOverride) {
+  const mode = modeOverride || state.mode;
+  state.mode = mode;
+  const store = loadStore();
+  const pool = mode === "wrong" ? QUESTIONS.filter(q => store.wrong.includes(q.id)) : QUESTIONS.slice();
+  if (!pool.length) {
+    alert("Hiện chưa có câu sai nào đang lưu. Hãy làm bài trước nhé!");
+    return;
+  }
+  const doShuffleQ = document.getElementById("opt-shuffle-q").checked;
+  const doShuffleO = document.getElementById("opt-shuffle-o").checked;
+  state.instant = document.getElementById("opt-instant").checked;
+
+  const chosen = doShuffleQ ? shuffle(pool) : pool.slice();
+  state.items = chosen.map(q => {
+    const indexed = q.o.map((text, i) => ({ text, isCorrect: i === q.a }));
+    const opts = doShuffleO ? shuffle(indexed) : indexed;
+    return { id: q.id, tag: q.tag, q: q.q, o: opts.map(x => x.text), a: opts.findIndex(x => x.isCorrect), e: q.e };
+  });
+
+  state.idx = 0;
+  state.answers = {};
+  state.startedAt = Date.now();
+  if (state.timerId) clearInterval(state.timerId);
+  document.getElementById("timer").textContent = "00:00";
+  state.timerId = setInterval(() => {
+    document.getElementById("timer").textContent = formatTime(Math.floor((Date.now() - state.startedAt) / 1000));
+  }, 1000);
+  showView("view-quiz");
+  renderQuestion();
+}
+
+function renderDots() {
+  const box = document.getElementById("q-dots");
+  box.innerHTML = "";
+  state.items.forEach((item, i) => {
+    const b = document.createElement("button");
+    b.className = "dot";
+    b.textContent = i + 1;
+    if (i === state.idx) b.classList.add("current");
+    const ans = state.answers[item.id];
+    if (ans !== undefined) {
+      if (state.instant) b.classList.add(ans === item.a ? "done-ok" : "done-bad");
+      else b.classList.add("answered");
+    }
+    b.addEventListener("click", () => { state.idx = i; renderQuestion(); });
+    box.appendChild(b);
+  });
+}
+
+function renderQuestion() {
+  const item = state.items[state.idx];
+  const total = state.items.length;
+  const answeredCount = Object.keys(state.answers).length;
+  const picked = state.answers[item.id];
+
+  document.getElementById("q-badge").textContent = item.tag;
+  document.getElementById("q-num").textContent = state.idx + 1;
+  document.getElementById("q-total").textContent = total;
+  document.getElementById("q-answered").textContent = answeredCount;
+  document.getElementById("progress-bar").style.width = ((answeredCount / total) * 100).toFixed(1) + "%";
+  document.getElementById("q-text").textContent = item.q;
+
+  const optsEl = document.getElementById("q-options");
+  optsEl.innerHTML = "";
+  item.o.forEach((txt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = '<span class="key">' + KEYS[i] + '</span><span></span>';
+    btn.querySelector("span:last-child").textContent = txt;
+    if (picked !== undefined) {
+      if (state.instant) {
+        btn.disabled = true;
+        if (i === item.a) btn.classList.add("correct");
+        else if (i === picked) btn.classList.add("wrong");
+      } else if (i === picked) {
+        btn.classList.add("selected");
+      }
+    }
+    btn.addEventListener("click", () => {
+      if (state.instant && state.answers[item.id] !== undefined) return;
+      state.answers[item.id] = i;
+      renderQuestion();
+    });
+    optsEl.appendChild(btn);
+  });
+
+  const expEl = document.getElementById("q-explain");
+  if (state.instant && picked !== undefined) {
+    const isOk = picked === item.a;
+    expEl.className = "explain " + (isOk ? "ok" : "bad");
+    expEl.innerHTML = "<strong>" + (isOk ? "Chính xác!" : "Chưa đúng — đáp án là " + KEYS[item.a] + ".") + "</strong> " + item.e;
+  } else {
+    expEl.className = "explain hidden";
+    expEl.textContent = "";
+  }
+  document.getElementById("btn-prev").disabled = state.idx === 0;
+  document.getElementById("btn-next").disabled = state.idx === total - 1;
+  renderDots();
+}
+
+function submitQuiz() {
+  const total = state.items.length;
+  const answered = Object.keys(state.answers).length;
+  if (answered < total && !confirm("Bạn mới trả lời " + answered + "/" + total + " câu. Vẫn nộp bài và chấm điểm?")) return;
+  if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+  const elapsed = formatTime(Math.floor((Date.now() - state.startedAt) / 1000));
+
+  let correct = 0;
+  const store = loadStore();
+  const wrongSet = new Set(store.wrong);
+  state.items.forEach(item => {
+    const ok = state.answers[item.id] === item.a;
+    if (ok) { correct++; wrongSet.delete(item.id); }
+    else wrongSet.add(item.id);
+  });
+  const pct = Math.round((correct / total) * 100);
+  if (state.mode === "all") store.best = Math.max(store.best || 0, pct);
+  store.wrong = Array.from(wrongSet);
+  saveStore(store);
+
+  const pass = pct >= 80;
+  const banner = document.getElementById("result-banner");
+  banner.className = "result-banner " + (pass ? "pass" : "fail");
+  document.getElementById("result-title").textContent = pass
+    ? "ĐẠT NGƯỠNG CHUẨN (≥ 80%) — Sẵn sàng tự tin vào thi!"
+    : "CHƯA ĐẠT 80% — Ôn lại các câu sai bên dưới rồi làm lại nhé.";
+  document.getElementById("result-score").textContent = correct + "/" + total + " (" + pct + "%)";
+  document.getElementById("result-detail").textContent = "Thời gian làm bài: " + elapsed;
+
+  const list = document.getElementById("review-list");
+  list.innerHTML = "";
+  state.items.forEach((item, idx) => {
+    const pick = state.answers[item.id];
+    const ok = pick === item.a;
+    const div = document.createElement("div");
+    div.className = "review-item " + (ok ? "ok" : "bad");
+    const yourText = pick !== undefined ? KEYS[pick] + ". " + item.o[pick] : "(Chưa trả lời)";
+    div.innerHTML =
+      '<div class="small" style="margin-bottom:4px;"><strong>Câu ' + (idx + 1) + '</strong> &bull; ' + item.tag + ' &bull; ' + (ok ? "Đúng" : "Sai") + '</div>' +
+      '<div style="font-weight:600;margin-bottom:6px;"></div>' +
+      '<div style="font-size:0.92rem;">Bạn chọn: <span class="y"></span></div>' +
+      (ok ? "" : '<div style="font-size:0.92rem;color:var(--ok);">Đáp án đúng: <strong class="c"></strong></div>') +
+      '<div class="small" style="margin-top:6px;"></div>';
+    div.querySelector("div:nth-child(2)").textContent = item.q;
+    div.querySelector(".y").textContent = yourText;
+    if (!ok) div.querySelector(".c").textContent = KEYS[item.a] + ". " + item.o[item.a];
+    div.querySelector("div:last-child").textContent = "Giải thích: " + item.e;
+    list.appendChild(div);
+  });
+
+  document.getElementById("btn-review-wrong").disabled = store.wrong.length === 0;
+  showView("view-result");
+}
+
+document.getElementById("btn-start").addEventListener("click", () => startQuiz());
+document.getElementById("btn-prev").addEventListener("click", () => { if (state.idx > 0) { state.idx--; renderQuestion(); } });
+document.getElementById("btn-next").addEventListener("click", () => { if (state.idx < state.items.length - 1) { state.idx++; renderQuestion(); } });
+document.getElementById("btn-submit").addEventListener("click", submitQuiz);
+document.getElementById("btn-quit").addEventListener("click", () => {
+  if (confirm("Thoát bài đang làm và về trang chính?")) {
+    if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+    refreshHomeStats();
+    showView("view-home");
+  }
+});
+document.getElementById("btn-home").addEventListener("click", () => { refreshHomeStats(); showView("view-home"); });
+document.getElementById("btn-retry").addEventListener("click", () => startQuiz(state.mode));
+document.getElementById("btn-review-wrong").addEventListener("click", () => startQuiz("wrong"));
+
+refreshHomeStats();
+</script>
+</body>
+</html>

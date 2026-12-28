@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcards Ôn Nhanh — 6 Chứng Chỉ Google for Education</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5d6b7a;
+      --primary: #1a73e8;
+      --primary-dark: #1558b0;
+      --accent: #0f9d58;
+      --warn: #d93025;
+      --border: #dce3ec;
+      --shadow: 0 10px 30px rgba(20, 40, 80, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+    }
+    header {
+      width: 100%;
+      max-width: 820px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      color: var(--primary-dark);
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .toolbar {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 14px 0 10px;
+    }
+    button, select {
+      font: inherit;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover, select:hover { border-color: var(--primary); }
+    button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    button.primary:hover { background: var(--primary-dark); }
+    button.good {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    button.again {
+      background: #fff5f5;
+      color: var(--warn);
+      border-color: #f3c4c0;
+      font-weight: 600;
+    }
+    .stats {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .progress-bar {
+      width: 100%;
+      max-width: 820px;
+      height: 8px;
+      background: #e1e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .stage {
+      width: 100%;
+      max-width: 820px;
+      perspective: 1200px;
+      margin-bottom: 16px;
+    }
+    .card {
+      width: 100%;
+      min-height: 290px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(.22,.61,.36,1);
+      cursor: pointer;
+    }
+    .card.flipped { transform: rotateY(180deg); }
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .face.back {
+      transform: rotateY(180deg);
+      background: #f8fbff;
+      border-color: #c5dcfb;
+    }
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e8f0fe;
+      color: var(--primary-dark);
+      letter-spacing: 0.02em;
+    }
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .status-pill.done { color: var(--accent); }
+    .content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.28rem;
+      line-height: 1.55;
+      padding: 18px 8px;
+      white-space: pre-line;
+    }
+    .face.back .content {
+      font-size: 1.08rem;
+      text-align: left;
+      justify-content: flex-start;
+    }
+    .hint {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .controls {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .shortcuts {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+    .empty {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--muted);
+      width: 100%;
+      max-width: 820px;
+    }
+    code {
+      background: #edf2f7;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.92em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Flashcards Ôn Nhanh — 6 Chứng Chỉ Google for Education</h1>
+    <p>Học viên: <strong>Điền Văn Công</strong> · Miễn phí trên <code>educertifications.google</code> · Chạy offline &amp; tự lưu tiến độ</p>
+  </header>
+
+  <div class="toolbar" id="trackFilters"></div>
+
+  <div class="toolbar">
+    <button id="toggleUnmastered">Chỉ hiện thẻ chưa thuộc</button>
+    <button id="btnShuffle">Xáo trộn</button>
+    <button id="btnReset">Đặt lại tiến độ</button>
+  </div>
+
+  <div class="stats">
+    <span id="counter">Thẻ 0 / 0</span>
+    <span id="masteredCount">Đã thuộc: 0 / 0 (0%)</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="stage" id="stage">
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Lật thẻ">
+      <div class="face front">
+        <div class="badge-row">
+          <span class="badge" id="frontBadge">Track</span>
+          <span class="status-pill" id="frontStatus">Chưa thuộc</span>
+        </div>
+        <div class="content" id="frontText"></div>
+        <div class="hint">Bấm vào thẻ hoặc nhấn <strong>Space</strong> để xem đáp án</div>
+      </div>
+      <div class="face back">
+        <div class="badge-row">
+          <span class="badge" id="backBadge">Đáp án</span>
+          <span class="status-pill" id="backStatus">Chưa thuộc</span>
+        </div>
+        <div class="content" id="backText"></div>
+        <div class="hint">Bấm vào thẻ hoặc nhấn <strong>Space</strong> để quay lại câu hỏi</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty" id="emptyBox" style="display:none;">
+    Bạn đã đánh dấu <strong>Đã thuộc</strong> tất cả thẻ trong bộ lọc này! Tắt bộ lọc “Chỉ hiện thẻ chưa thuộc” hoặc chọn track khác để ôn tiếp.
+  </div>
+
+  <div class="controls" id="controls">
+    <button id="btnPrev">← Trước</button>
+    <button class="again" id="btnAgain">Cần ôn lại (1)</button>
+    <button class="primary" id="btnFlip">Lật thẻ (Space)</button>
+    <button class="good" id="btnMaster">Đã thuộc (2)</button>
+    <button id="btnNext">Sau →</button>
+  </div>
+
+  <div class="shortcuts">
+    Phím tắt: <code>Space</code> lật thẻ · <code>←</code> / <code>→</code> chuyển thẻ · <code>1</code> cần ôn lại · <code>2</code> đã thuộc
+  </div>
+
+  <script>
+    const STORAGE_KEY = "gg_edu_flashcards_v1_dien_van_cong";
+
+    const TRACKS = [
+      { id: "all", label: "Tất cả (48)" },
+      { id: "gemini-core", label: "Gemini Nền tảng (4 track)" },
+      { id: "educator", label: "Gemini Educator" },
+      { id: "faculty", label: "Gemini Faculty" },
+      { id: "uni", label: "University Student" },
+      { id: "k12", label: "Student K-12" },
+      { id: "l1", label: "GCE Level 1" },
+      { id: "l2", label: "GCE Level 2" }
+    ];
+
+    const CARDS = [
+      // Gemini Core (shared across 4 Gemini tracks)
+      { id: "C1", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Generative AI khác phần mềm truyền thống ở điểm nào?", a: "GenAI học mẫu (patterns) từ dữ liệu lớn để tạo ra nội dung mới (văn bản, ảnh, mã lệnh, âm thanh), thay vì chỉ chạy theo quy tắc cố định (rule-based)." },
+      { id: "C2", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "LLM (Large Language Model) hoạt động cơ bản như thế nào?", a: "Được huấn luyện trên lượng văn bản khổng lồ để hiểu ngữ cảnh và dự đoán token/từ tiếp theo tự nhiên, mạch lạc." },
+      { id: "C3", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Multimodal AI là gì?", a: "Mô hình xử lý và hiểu đồng thời nhiều dạng dữ liệu đầu vào/đầu ra: văn bản, hình ảnh, PDF, tài liệu, mã lệnh, âm thanh, video." },
+      { id: "C4", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Hallucination (ảo giác AI) là gì và xử lý thế nào?", a: "AI tự tạo thông tin nghe rất hợp lý/tự tin nhưng sai hoặc không tồn tại (vd: bịa trích dẫn).\n→ Xử lý: luôn kiểm chứng chéo nguồn uy tín/Google Search và dùng NotebookLM (source-grounded)." },
+      { id: "C5", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Bias (thiên kiến AI) bắt nguồn từ đâu?", a: "Từ các định kiến có sẵn trong dữ liệu huấn luyện (văn hóa, giới tính, vùng miền, ngôn ngữ).\n→ Cần rà soát góc nhìn đa chiều trước khi dùng." },
+      { id: "C6", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Khung viết prompt PARTS gồm 5 thành phần nào?", a: "P — Persona (vai trò)\nA — Aim (mục tiêu/hành động cụ thể)\nR — Recipients (đối tượng nhận kết quả)\nT — Theme (giọng văn, độ dài, ràng buộc)\nS — Structure (định dạng: bảng, rubric, bullet list...)" },
+      { id: "C7", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Iterative prompting là gì?", a: "Hỏi lặp nhiều lượt để tinh chỉnh kết quả (rút gọn, đổi định dạng, thêm ví dụ, đổi cấp độ), luôn tốt hơn chấp nhận câu trả lời đầu tiên." },
+      { id: "C8", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Khi cần AI trả lời CHỈ bám sát bộ tài liệu PDF/Docs/Slides bạn tải lên kèm trích dẫn, chọn công cụ nào?", a: "NotebookLM — trợ lý nghiên cứu/học tập source-grounded giúp giảm tối đa hallucination." },
+      { id: "C9", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Tính năng nào biến tài liệu khô khan thành podcast đối thoại 2 người để nghe ôn bài?", a: "Audio Overview trong NotebookLM." },
+      { id: "C10", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Tính năng nào tạo sơ đồ tư duy tương tác từ tài liệu nguồn?", a: "Mind Map trong NotebookLM." },
+      { id: "C11", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Phân biệt Gems vs Gemini Canvas?", a: "• Gems: tạo trợ lý AI tùy chỉnh dùng lại nhiều lần với system instructions cố định (vd: Gia sư Socrates).\n• Canvas: không gian làm việc song song để soạn/chỉnh sửa trực tiếp văn bản, giáo án, bài luận hoặc code." },
+      { id: "C12", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Khi cần nghiên cứu web đa bước, tổng hợp thành báo cáo có cấu trúc, chọn tính năng nào?", a: "Deep Research." },
+      { id: "C13", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Khác biệt bảo mật giữa Google Workspace for Education và tài khoản cá nhân?", a: "Workspace for Education:\n• KHÔNG dùng prompt/file để huấn luyện AI\n• KHÔNG có human reviewer đọc nội dung\n• KHÔNG bán/dùng cho quảng cáo\n• Hỗ trợ tuân thủ FERPA, COPPA." },
+      { id: "C14", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Triết lý cốt lõi của Google for Education về AI?", a: "Augment, not replace (hỗ trợ/khuếch đại năng lực người dạy & người học, KHÔNG thay thế tư duy phản biện, phán đoán sư phạm và kết nối con người)." },
+      { id: "C15", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Quy tắc vàng về PII (dữ liệu nhận dạng cá nhân)?", a: "Không bao giờ nhập họ tên kèm điểm số, CCCD, địa chỉ, hồ sơ y tế/kỷ luật, mật khẩu vào AI công cộng/tài khoản cá nhân. Luôn ẩn danh hóa trước nếu cần xử lý." },
+      { id: "C16", tracks: ["gemini-core","educator","faculty","uni","k12"], tag: "Gemini Nền tảng", q: "Quy định cửa sổ thi & thi lại nhóm Gemini Certifications?", a: "• Cửa sổ mở thi: 14 ngày kể từ khi đăng ký.\n• Quá hạn hoặc chưa đạt: chờ 8 ngày để đăng ký/thi lại.\n• Hiệu lực chứng chỉ: 3 năm.\n• Lệ phí: Miễn phí." },
+
+      // Educator K-12
+      { id: "E1", tracks: ["educator"], tag: "Gemini Educator", q: "Giáo viên K-12 dùng Gemini thế nào để phân hóa (differentiation) hiệu quả nhất?", a: "Dùng prompt PARTS nêu rõ trình độ đọc, hỗ trợ học sinh đa ngôn ngữ (ESL), ví dụ trực quan, kết hợp Audio Overview/Mind Map và tự kiểm duyệt trước khi phát." },
+      { id: "E2", tracks: ["educator"], tag: "Gemini Educator", q: "Một giáo viên muốn có công cụ kiểm tra giáo án theo chuẩn chương trình dùng lặp lại cả năm. Chọn gì?", a: "Tạo một Gem tùy chỉnh lưu sẵn tiêu chí chuẩn chương trình, giọng điệu và định dạng phản hồi." },
+      { id: "E3", tracks: ["educator"], tag: "Gemini Educator", q: "Có nên giao hoàn toàn việc chấm điểm bài luận học sinh cho AI mà không xem lại?", a: "KHÔNG. Luôn giữ Human-in-the-loop: giáo viên chịu trách nhiệm đánh giá cuối cùng và phản hồi mang tính sư phạm." },
+      { id: "E4", tracks: ["educator"], tag: "Gemini Educator", q: "Viết email nhạy cảm gửi phụ huynh bằng Gemini in Gmail cần lưu ý gì?", a: "Không nhập PII nhạy cảm vào tài khoản cá nhân; kiểm tra lại giọng điệu đồng cảm, chuyên nghiệp và tính chính xác thông tin trước khi gửi." },
+
+      // Faculty
+      { id: "F1", tracks: ["faculty"], tag: "Gemini Faculty", q: "Authentic assessment trong kỷ nguyên AI là gì?", a: "Đánh giá gắn với quy trình tư duy, dự án thực tiễn, phản biện/vấn đáp thay vì chỉ giao bài luận dễ sao chép từ AI." },
+      { id: "F2", tracks: ["faculty"], tag: "Gemini Faculty", q: "Chính sách AI trong đề cương học phần (syllabus) nên có 3 phần rõ ràng nào?", a: "1. Allowed Uses (phạm vi được dùng)\n2. Prohibited Uses (hành vi bị cấm)\n3. Citation / Transparency Rule (quy định khai báo, trích dẫn khi dùng AI)." },
+      { id: "F3", tracks: ["faculty"], tag: "Gemini Faculty", q: "Giảng viên cần tổng hợp nhanh 20 bài báo PDF và giữ trích dẫn chính xác từng đoạn. Chọn công cụ nào?", a: "NotebookLM (source-grounded, có trích dẫn nội tuyến), kết hợp tự đối chiếu bài gốc." },
+      { id: "F4", tracks: ["faculty"], tag: "Gemini Faculty", q: "Khi dùng AI cho nghiên cứu học thuật, rủi ro lớn nhất cần kiểm tra là gì?", a: "Ảo giác trích dẫn (bịa tên bài, tác giả, năm, DOI, số liệu) và rò rỉ dữ liệu nghiên cứu chưa công bố/PII sinh viên nếu dùng tài khoản cá nhân." },
+
+      // University Student
+      { id: "U1", tracks: ["uni"], tag: "University Student", q: "Socratic prompting giúp sinh viên học hiệu quả hơn thế nào?", a: "Yêu cầu AI đóng vai gia sư đặt từng câu hỏi gợi mở, không tiết lộ đáp án ngay, đưa gợi ý nhẹ khi trả lời sai để tự hiểu sâu bản chất." },
+      { id: "U2", tracks: ["uni"], tag: "University Student", q: "Cách phân biệt dùng AI ĐÚNG vs SAI trong liêm chính học thuật?", a: "• ĐÚNG: brainstorm, lập dàn ý, giải thích khái niệm, góp ý diễn đạt, tạo câu hỏi tự luyện, luyện phỏng vấn.\n• SAI: nhờ AI viết nguyên bài nộp như của mình (đạo văn), bỏ qua kiểm chứng, giấu việc dùng AI nơi bị cấm." },
+      { id: "U3", tracks: ["uni"], tag: "University Student", q: "Sinh viên muốn luyện phỏng vấn xin việc theo JD cụ thể nên dùng gì?", a: "Dùng Gems (hoặc Gemini role-play) đóng vai nhà tuyển dụng theo đúng JD, hỏi từng câu và góp ý cải thiện sau mỗi câu trả lời." },
+      { id: "U4", tracks: ["uni"], tag: "University Student", q: "Khi Gemini đưa ra 3 nguồn nghiên cứu cho tiểu luận, bước bắt buộc tiếp theo là gì?", a: "Fact-check qua Google Scholar / thư viện trường / bài báo gốc để đảm bảo nguồn có thật và đúng nội dung trước khi trích dẫn." },
+
+      // Student K-12
+      { id: "K1", tracks: ["k12"], tag: "Student K-12", q: "Điều kiện bắt buộc để mở khóa bài thi Gemini Certified Student (K-12) là gì?", a: "Phải tick hoàn thành đầy đủ các module học phần bắt buộc trên cổng Exceed LMS (edu.exceedlms.com)." },
+      { id: "K2", tracks: ["k12"], tag: "Student K-12", q: "Những thông tin nào học sinh tuyệt đối KHÔNG được nhập vào AI?", a: "Họ tên đầy đủ kèm địa chỉ nhà, số điện thoại, mật khẩu, hình ảnh nhạy cảm, thông tin cá nhân của bạn bè/thầy cô." },
+      { id: "K3", tracks: ["k12"], tag: "Student K-12", q: "Nếu AI giải thích một sự kiện lịch sử khác với sách giáo khoa, em nên làm gì?", a: "Kiểm chứng lại bằng nguồn đáng tin cậy (sách giáo khoa, Google Search, hỏi thầy cô) vì AI có thể bị hallucination." },
+      { id: "K4", tracks: ["k12"], tag: "Student K-12", q: "Nhờ AI viết hộ toàn bộ bài văn rồi chép nộp cho cô giáo có đúng không?", a: "KHÔNG — đó là đạo văn / không trung thực học thuật. Chỉ nên dùng AI để gợi ý ý tưởng, giải thích và tự sửa bài của mình." },
+
+      // GCE Level 1
+      { id: "L1-1", tracks: ["l1"], tag: "GCE Level 1", q: "Cấu trúc, thời gian, lệ phí và mức SAMR của GCE Level 1 bản mới?", a: "• 37 câu trắc nghiệm + 3 bài Lab thực hành\n• 3 giờ liên tục (KHÔNG pause được)\n• Miễn phí trên educertifications.google (legacy cũ $10)\n• SAMR: Substitution & Augmentation." },
+      { id: "L1-2", tracks: ["l1"], tag: "GCE Level 1", q: "Phân biệt 3 chế độ tệp đính kèm trong Google Classroom Assignment?", a: "1. Students can view file: cả lớp chỉ xem.\n2. Students can edit file: cả lớp sửa chung 1 file.\n3. Make a copy for each student: mỗi học sinh 1 bản riêng mang tên mình." },
+      { id: "L1-3", tracks: ["l1"], tag: "GCE Level 1", q: "Điểm mạnh lớn nhất của Shared Drives so với My Drive?", a: "Tệp thuộc quyền sở hữu của tổ chức/nhóm, không bị mất khi một cá nhân rời trường." },
+      { id: "L1-4", tracks: ["l1"], tag: "GCE Level 1", q: "Trong Google Sheets, muốn tự lọc dữ liệu mà KHÔNG làm thay đổi góc nhìn của người đang cùng mở file thì dùng gì?", a: "Filter Views (Chế độ xem bộ lọc)." },
+      { id: "L1-5", tracks: ["l1"], tag: "GCE Level 1", q: "Muốn phụ huynh tự chọn khung giờ trống để họp phụ huynh trên Calendar, dùng tính năng nào?", a: "Appointment schedules (Lịch biểu cuộc hẹn)." },
+      { id: "L1-6", tracks: ["l1"], tag: "GCE Level 1", q: "Trên YouTube, chế độ hiển thị nào cho phép CHỈ người có đường link xem (không hiện khi tìm kiếm công khai)?", a: "Unlisted (Không công khai)." },
+      { id: "L1-7", tracks: ["l1"], tag: "GCE Level 1", q: "3 mức quyền chia sẻ Drive từ thấp đến cao?", a: "Viewer (xem) → Commenter (nhận xét) → Editor (chỉnh sửa). Trong bài Lab phải chọn đúng mức đề yêu cầu!" },
+      { id: "L1-8", tracks: ["l1"], tag: "GCE Level 1", q: "Lỗi dễ mất điểm nhất ở Lab Classroom và Lab Forms?", a: "• Classroom: quên bấm Assign/Post (để ở Draft).\n• Forms: quên bật Make this a quiz hoặc quên liên kết xuất sang Sheets nếu đề yêu cầu." },
+
+      // GCE Level 2
+      { id: "L2-1", tracks: ["l2"], tag: "GCE Level 2", q: "Cấu trúc, thời gian, lệ phí và mức SAMR của GCE Level 2 bản mới?", a: "• 37 câu trắc nghiệm + 3 bài Lab thực hành\n• 3 giờ liên tục (KHÔNG pause được)\n• Miễn phí trên educertifications.google (legacy cũ $25)\n• SAMR: Modification & Redefinition." },
+      { id: "L2-2", tracks: ["l2"], tag: "GCE Level 2", q: "Trong Google Forms, làm thế nào tạo bài học phân hóa (tự chuyển phần theo câu trả lời)?", a: "Dùng Branching — Go to section based on answer (kết hợp chia các Sections riêng)." },
+      { id: "L2-3", tracks: ["l2"], tag: "GCE Level 2", q: "Trong Google Sheets, muốn ngăn học sinh vô tình sửa ô chứa công thức thì dùng gì?", a: "Protected ranges / Protected sheets (khóa vùng/trang tính)." },
+      { id: "L2-4", tracks: ["l2"], tag: "GCE Level 2", q: "Công cụ Google nào cho phép trích xuất chữ từ ảnh chụp (OCR) và kéo ghi chú thẳng sang Google Docs?", a: "Google Keep (tính năng Grab image text)." },
+      { id: "L2-5", tracks: ["l2"], tag: "GCE Level 2", q: "Công cụ nào chuyên tìm bài báo học thuật, lưu My Library, bấm Cite (APA/MLA) và đặt Alerts?", a: "Google Scholar." },
+      { id: "L2-6", tracks: ["l2"], tag: "GCE Level 2", q: "Phân biệt Google Trends vs Google My Maps / Earth?", a: "• Google Trends: phân tích xu hướng tìm kiếm theo thời gian & khu vực.\n• Google Earth / My Maps: tour ảo (virtual field trips), ghim địa điểm (pins), lớp dữ liệu (layers), đo khoảng cách." },
+      { id: "L2-7", tracks: ["l2"], tag: "GCE Level 2", q: "Trong Classroom nâng cao, tính năng nào giúp kiểm tra trùng lặp/đạo văn trong bài nộp?", a: "Originality reports (Báo cáo tính nguyên bản)." },
+      { id: "L2-8", tracks: ["l2"], tag: "GCE Level 2", q: "2 bước bắt buộc dễ quên nhất khi làm Lab Google Sites?", a: "1. Bấm Publish (Xuất bản) sau khi sửa xong.\n2. Mở quyền xem phù hợp cho MỌI tệp Docs/Slides/Forms được nhúng bên trong trang." }
+    ];
+
+    let state = {
+      track: "all",
+      unmasteredOnly: false,
+      mastered: {},
+      order: [],
+      index: 0,
+      flipped: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && typeof saved === "object" && saved.mastered) {
+        state.mastered = saved.mastered;
+      }
+    } catch (_) {}
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ mastered: state.mastered }));
+      } catch (_) {}
+    }
+
+    function getFilteredCards() {
+      return CARDS.filter(c => {
+        const trackOk = state.track === "all" || c.tracks.includes(state.track);
+        const masterOk = !state.unmasteredOnly || !state.mastered[c.id];
+        return trackOk && masterOk;
+      });
+    }
+
+    function rebuildOrder(shuffle = false) {
+      const list = getFilteredCards().map(c => c.id);
+      if (shuffle) {
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      }
+      state.order = list;
+      state.index = 0;
+      state.flipped = false;
+      render();
+    }
+
+    function renderFilters() {
+      const container = document.getElementById("trackFilters");
+      container.innerHTML = "";
+      TRACKS.forEach(t => {
+        const btn = document.createElement("button");
+        btn.textContent = t.label;
+        if (state.track === t.id) btn.classList.add("active");
+        btn.onclick = () => {
+          state.track = t.id;
+          rebuildOrder(false);
+          renderFilters();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function render() {
+      const inTrack = CARDS.filter(c => state.track === "all" || c.tracks.includes(state.track));
+      const masteredInTrack = inTrack.filter(c => state.mastered[c.id]).length;
+      const pct = inTrack.length ? Math.round((masteredInTrack / inTrack.length) * 100) : 0;
+
+      document.getElementById("masteredCount").textContent =
+        `Đã thuộc: ${masteredInTrack} / ${inTrack.length} (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      const stage = document.getElementById("stage");
+      const emptyBox = document.getElementById("emptyBox");
+      const controls = document.getElementById("controls");
+      const cardEl = document.getElementById("card");
+
+      if (state.order.length === 0) {
+        stage.style.display = "none";
+        controls.style.display = "none";
+        emptyBox.style.display = "block";
+        document.getElementById("counter").textContent = "Thẻ 0 / 0";
+        return;
+      }
+
+      stage.style.display = "block";
+      controls.style.display = "flex";
+      emptyBox.style.display = "none";
+
+      if (state.index >= state.order.length) state.index = 0;
+      if (state.index < 0) state.index = state.order.length - 1;
+
+      const cardData = CARDS.find(c => c.id === state.order[state.index]);
+      const isMastered = !!state.mastered[cardData.id];
+
+      document.getElementById("counter").textContent =
+        `Thẻ ${state.index + 1} / ${state.order.length}`;
+      document.getElementById("frontBadge").textContent = `${cardData.tag} · ${cardData.id}`;
+      document.getElementById("backBadge").textContent = `Đáp án · ${cardData.tag}`;
+      document.getElementById("frontText").textContent = cardData.q;
+      document.getElementById("backText").textContent = cardData.a;
+
+      ["frontStatus", "backStatus"].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = isMastered ? "✓ Đã thuộc" : "Chưa thuộc";
+        el.classList.toggle("done", isMastered);
+      });
+
+      cardEl.classList.toggle("flipped", state.flipped);
+      document.getElementById("toggleUnmastered").classList.toggle("active", state.unmasteredOnly);
+    }
+
+    function flip() {
+      state.flipped = !state.flipped;
+      render();
+    }
+    function next() {
+      if (!state.order.length) return;
+      state.index = (state.index + 1) % state.order.length;
+      state.flipped = false;
+      render();
+    }
+    function prev() {
+      if (!state.order.length) return;
+      state.index = (state.index - 1 + state.order.length) % state.order.length;
+      state.flipped = false;
+      render();
+    }
+    function mark(val) {
+      if (!state.order.length) return;
+      const id = state.order[state.index];
+      if (val) state.mastered[id] = true;
+      else delete state.mastered[id];
+      save();
+      if (state.unmasteredOnly && val) {
+        state.order.splice(state.index, 1);
+        state.flipped = false;
+        render();
+      } else {
+        next();
+      }
+    }
+
+    document.getElementById("card").onclick = flip;
+    document.getElementById("btnFlip").onclick = flip;
+    document.getElementById("btnNext").onclick = next;
+    document.getElementById("btnPrev").onclick = prev;
+    document.getElementById("btnMaster").onclick = () => mark(true);
+    document.getElementById("btnAgain").onclick = () => mark(false);
+    document.getElementById("btnShuffle").onclick = () => rebuildOrder(true);
+    document.getElementById("toggleUnmastered").onclick = () => {
+      state.unmasteredOnly = !state.unmasteredOnly;
+      rebuildOrder(false);
+    };
+    document.getElementById("btnReset").onclick = () => {
+      if (confirm("Đặt lại toàn bộ tiến độ đánh dấu Đã thuộc?")) {
+        state.mastered = {};
+        save();
+        rebuildOrder(false);
+      }
+    };
+
+    document.addEventListener("keydown", e => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.code === "Space") { e.preventDefault(); flip(); }
+      else if (e.code === "ArrowRight") next();
+      else if (e.code === "ArrowLeft") prev();
+      else if (e.key === "1") mark(false);
+      else if (e.key === "2") mark(true);
+    });
+
+    renderFilters();
+    rebuildOrder(false);
+  </script>
+</body>
+</html>

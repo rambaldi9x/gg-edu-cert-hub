@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trình Đọc Tài Liệu Ôn Thi — GG Edu Cert Hub</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #182230;
+      --muted: #5a6678;
+      --border: #dfe5ef;
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --primary-soft: #e8f0fe;
+      --ok: #137333;
+      --ok-bg: #e6f4ea;
+      --warn: #b06000;
+      --warn-bg: #fef7e0;
+      --bad: #c5221f;
+      --bad-bg: #fce8e6;
+      --code-bg: #f1f5f9;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #172033;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-dark: #93c5fd;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.15);
+      --code-bg: #0f172a;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+    .doc-crumb {
+      font-size: 0.86rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { order: 2; }
+    }
+    .sidebar {
+      position: sticky;
+      top: 66px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 86px);
+      overflow-y: auto;
+    }
+    @media (max-width: 920px) {
+      .sidebar { position: static; max-height: none; }
+    }
+    .side-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 10px 0 6px;
+      font-weight: 700;
+    }
+    .side-link {
+      display: block;
+      padding: 6px 9px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+    }
+    .side-link:hover { background: var(--primary-soft); color: var(--primary); }
+    .side-link.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+    .toc-link {
+      display: block;
+      padding: 4px 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.83rem;
+      border-left: 2px solid transparent;
+    }
+    .toc-link:hover { color: var(--primary); border-left-color: var(--primary); }
+    .toc-link.lvl3 { padding-left: 18px; font-size: 0.8rem; }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    @media (max-width: 600px) {
+      .article-card { padding: 18px 16px; }
+    }
+    .spoiler-banner {
+      background: var(--warn-bg);
+      border: 1px solid #f59e0b66;
+      color: var(--warn);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .blurred { filter: blur(6px); user-select: none; pointer-events: none; transition: filter 0.2s; }
+
+    /* Markdown Typography */
+    .md h1 { font-size: 1.65rem; margin: 0 0 14px; line-height: 1.3; color: var(--primary-dark); }
+    .md h2 { font-size: 1.28rem; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .md h3 { font-size: 1.08rem; margin: 20px 0 8px; }
+    .md p { margin: 0 0 12px; }
+    .md ul, .md ol { margin: 0 0 14px; padding-left: 22px; }
+    .md li { margin-bottom: 5px; }
+    .md li.task { list-style: none; margin-left: -18px; }
+    .md li.task input { margin-right: 7px; accent-color: var(--primary); }
+    .md a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    .md a:hover { text-decoration: underline; }
+    .md code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.88em;
+    }
+    .md pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      margin: 0 0 14px;
+    }
+    .md pre code { background: transparent; padding: 0; }
+    .md hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+    .md blockquote {
+      margin: 0 0 14px;
+      padding: 10px 14px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 0 10px 10px 0;
+    }
+    .md blockquote.alert-important { border-left-color: #d93025; background: var(--bad-bg); }
+    .md blockquote.alert-tip { border-left-color: #137333; background: var(--ok-bg); }
+    .md blockquote.alert-warning { border-left-color: #b06000; background: var(--warn-bg); }
+    .md blockquote.alert-note { border-left-color: var(--primary); background: var(--primary-soft); }
+    .alert-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .md table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .md th, .md td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .md th {
+      background: var(--surface-2);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .md tr:last-child td { border-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-left">
+        <a class="btn btn-primary" href="./index.html">← Trang Chủ Hub</a>
+        <span class="doc-crumb" id="doc-crumb">Đang tải tài liệu...</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a class="btn" id="btn-raw" href="#" target="_blank" rel="noopener">Mở file gốc</a>
+        <button class="btn" id="btn-theme" type="button">🌓 Giao diện</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-title">Mục lục trang này</div>
+      <div id="toc-list"><span style="font-size:0.84rem;color:var(--muted);">Đang phân tích...</span></div>
+
+      <div class="side-title" style="margin-top:18px;">Cụm Ôn Thi 14 Ngày</div>
+      <div id="quick-nav"></div>
+    </aside>
+
+    <main class="article-card">
+      <div id="spoiler-box" class="spoiler-banner" style="display:none;">
+        <span>⚠️ <strong>Tài liệu Đáp Án:</strong> Nên tự làm bài thi thử trước khi xem đáp án & giải thích chi tiết.</span>
+        <button class="btn" id="btn-toggle-spoiler" type="button">👁️ Hiện đáp án</button>
+      </div>
+      <article class="md" id="md-content">Đang tải nội dung...</article>
+    </main>
+  </div>
+
+  <script>
+    const THEME_KEY = "gg_cer_portal_theme_v1";
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    document.getElementById("btn-theme").onclick = () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    };
+
+    const QUICK_DOCS = [
+      { label: "📅 Kế hoạch 14 ngày", doc: "00_14_DAY_EXAM_CLUSTER/01_KE_HOACH_14_NGAY.md" },
+      { label: "✅ Checklist quy chuẩn thi", doc: "00_14_DAY_EXAM_CLUSTER/02_QUY_CHUAN_EXAM_CHECKLIST.md" },
+      { label: "📊 Bảng theo dõi tiến độ", doc: "00_14_DAY_EXAM_CLUSTER/06_TRACKER_TIEN_DO.md" },
+      { label: "⚡ Cheat Sheet (Educator)", doc: "01_Gemini_Certified_Educator/CHEAT_SHEET.md" },
+      { label: "📘 Study Guide (Educator)", doc: "01_Gemini_Certified_Educator/STUDY_GUIDE.md" },
+      { label: "📝 Đề luyện tiếng Việt (37 câu)", doc: "01_Gemini_Certified_Educator/PRACTICE_TEST.md" },
+      { label: "🔑 Đáp án Mock Exam EN-VI", doc: "00_14_DAY_EXAM_CLUSTER/04_MOCK_EXAM_ANSWER_KEY_EN_VI.md" },
+      { label: "🔑 Đáp án Hard Trap EN-VI", doc: "00_14_DAY_EXAM_CLUSTER/08_HARD_TRAP_ANSWER_KEY_EN_VI.md" },
+      { label: "📚 Tổng quan 6 chứng chỉ", doc: "README.md" }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const docPath = (params.get("doc") || "00_14_DAY_EXAM_CLUSTER/01_KE_HOACH_14_NGAY.md").replace(/^\/+/, "");
+    document.getElementById("doc-crumb").textContent = docPath;
+    document.getElementById("btn-raw").href = "./" + docPath;
+
+    const quickNav = document.getElementById("quick-nav");
+    QUICK_DOCS.forEach(item => {
+      const a = document.createElement("a");
+      a.className = "side-link" + (item.doc === docPath ? " active" : "");
+      a.href = "./viewer.html?doc=" + encodeURIComponent(item.doc);
+      a.textContent = item.label;
+      quickNav.appendChild(a);
+    });
+
+    function resolveRelativePath(baseDoc, rel) {
+      if (/^(https?:|mailto:|#)/i.test(rel)) return rel;
+      const baseParts = baseDoc.split("/");
+      baseParts.pop();
+      for (const seg of rel.split("/")) {
+        if (!seg || seg === ".") continue;
+        if (seg === "..") baseParts.pop();
+        else baseParts.push(seg);
+      }
+      return baseParts.join("/");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderInline(text, baseDoc) {
+      let s = escapeHtml(text);
+      const codes = [];
+      s = s.replace(/`([^`]+)`/g, (_, code) => {
+        codes.push(`<code>${code}</code>`);
+        return `\x00C${codes.length - 1}\x00`;
+      });
+      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+        const cleanHref = href.replace(/&amp;/g, "&").trim();
+        if (/^(https?:|mailto:)/i.test(cleanHref)) {
+          return `<a href="${cleanHref}" target="_blank" rel="noopener">${label}</a>`;
+        }
+        if (cleanHref.startsWith("#")) {
+          return `<a href="${cleanHref}">${label}</a>`;
+        }
+        const [pathPart, hashPart] = cleanHref.split("#");
+        const resolved = resolveRelativePath(baseDoc, pathPart);
+        if (/\.md$/i.test(resolved)) {
+          const hash = hashPart ? "#" + hashPart : "";
+          return `<a href="./viewer.html?doc=${encodeURIComponent(resolved)}${hash}">${label}</a>`;
+        }
+        return `<a href="./${resolved}${hashPart ? "#" + hashPart : ""}">${label}</a>`;
+      });
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      s = s.replace(/\x00C(\d+)\x00/g, (_, i) => codes[Number(i)]);
+      return s;
+    }
+
+    function slugify(txt) {
+      return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "sec";
+    }
+
+    function parseMarkdown(md, baseDoc) {
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      const toc = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+
+        // Code block
+        if (/^```/.test(line)) {
+          const lang = line.slice(3).trim();
+          const buf = [];
+          i++;
+          while (i < lines.length && !/^```/.test(lines[i])) {
+            buf.push(escapeHtml(lines[i]));
+            i++;
+          }
+          i++;
+          out.push(`<pre><code class="lang-${escapeHtml(lang)}">${buf.join("\n")}</code></pre>`);
+          continue;
+        }
+
+        // Blank
+        if (/^\s*$/.test(line)) { i++; continue; }
+
+        // HR
+        if (/^(\*\*\*+|---+|___+)\s*$/.test(line)) {
+          out.push("<hr>");
+          i++;
+          continue;
+        }
+
+        // Heading
+        const hMatch = line.match(/^(#{1,4})\s+(.*)$/);
+        if (hMatch) {
+          const lvl = hMatch[1].length;
+          const raw = hMatch[2].trim();
+          const id = slugify(raw) + "-" + toc.length;
+          if (lvl === 2 || lvl === 3) toc.push({ lvl, text: raw.replace(/[`*]/g, ""), id });
+          out.push(`<h${lvl} id="${id}">${renderInline(raw, baseDoc)}</h${lvl}>`);
+          i++;
+          continue;
+        }
+
+        // Blockquote / GitHub Alert
+        if (/^>\s?/.test(line)) {
+          const bqLines = [];
+          while (i < lines.length && /^>\s?/.test(lines[i])) {
+            bqLines.push(lines[i].replace(/^>\s?/, ""));
+            i++;
+          }
+          let alertClass = "";
+          let alertBadge = "";
+          const first = bqLines[0] || "";
+          const alertM = first.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$/i);
+          if (alertM) {
+            const kind = alertM[1].toUpperCase();
+            alertClass = `alert-${kind.toLowerCase()}`;
+            alertBadge = `<div class="alert-label">${kind}</div>`;
+            bqLines[0] = alertM[2] || "";
+          }
+          const bodyHtml = bqLines.filter(Boolean).map(l => `<p>${renderInline(l, baseDoc)}</p>`).join("");
+          out.push(`<blockquote class="${alertClass}">${alertBadge}${bodyHtml}</blockquote>`);
+          continue;
+        }
+
+        // Table
+        if (/^\|/.test(line) && i + 1 < lines.length && /^\|[\s:|-]+\|/.test(lines[i + 1])) {
+          const splitRow = r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+          const headers = splitRow(line);
+          i += 2;
+          const rows = [];
+          while (i < lines.length && /^\|/.test(lines[i])) {
+            rows.push(splitRow(lines[i]));
+            i++;
+          }
+          const th = headers.map(c => `<th>${renderInline(c, baseDoc)}</th>`).join("");
+          const trs = rows.map(r => `<tr>${headers.map((_, idx) => `<td>${renderInline(r[idx] || "", baseDoc)}</td>`).join("")}</tr>`).join("");
+          out.push(`<div class="table-wrap"><table><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table></div>`);
+          continue;
+        }
+
+        // Lists
+        if (/^(\s*[-*+]|\s*\d+\.)\s+/.test(line)) {
+          const isOl = /^\s*\d+\.\s+/.test(line);
+          const tag = isOl ? "ol" : "ul";
+          const items = [];
+          while (i < lines.length && /^(\s*[-*+]|\s*\d+\.)\s+/.test(lines[i])) {
+            const rawItem = lines[i].replace(/^(\s*[-*+]|\s*\d+\.)\s+/, "");
+            const taskM = rawItem.match(/^\[( |x|X)\]\s+(.*)$/);
+            if (taskM) {
+              const checked = taskM[1].toLowerCase() === "x" ? "checked" : "";
+              items.push(`<li class="task"><input type="checkbox" ${checked} disabled />${renderInline(taskM[2], baseDoc)}</li>`);
+            } else {
+              items.push(`<li>${renderInline(rawItem, baseDoc)}</li>`);
+            }
+            i++;
+          }
+          out.push(`<${tag}>${items.join("")}</${tag}>`);
+          continue;
+        }
+
+        // Paragraph
+        const pLines = [];
+        while (i < lines.length && !/^\s*$/.test(lines[i]) && !/^(#{1,4}\s|>\s?|```|\||(\s*[-*+]|\s*\d+\.)\s|(\*\*\*+|---+|___+)\s*$)/.test(lines[i])) {
+          pLines.push(lines[i]);
+          i++;
+        }
+        out.push(`<p>${renderInline(pLines.join(" "), baseDoc)}</p>`);
+      }
+      return { html: out.join("\n"), toc };
+    }
+
+    async function loadDocText(path) {
+      try {
+        const res = await fetch("./" + path);
+        if (res.ok) return await res.text();
+      } catch (_) {}
+      // Offline file:// fallback via bundled script
+      if (!window.DOCS_BUNDLE) {
+        await new Promise((resolve) => {
+          const s = document.createElement("script");
+          s.src = "./assets/docs-bundle.js";
+          s.onload = resolve;
+          s.onerror = resolve;
+          document.head.appendChild(s);
+        });
+      }
+      if (window.DOCS_BUNDLE && window.DOCS_BUNDLE[path]) {
+        return window.DOCS_BUNDLE[path];
+      }
+      throw new Error("Không tìm thấy tài liệu: " + path);
+    }
+
+    (async () => {
+      const container = document.getElementById("md-content");
+      const tocEl = document.getElementById("toc-list");
+      try {
+        const text = await loadDocText(docPath);
+        const { html, toc } = parseMarkdown(text, docPath);
+        container.innerHTML = html;
+
+        const h1 = container.querySelector("h1");
+        if (h1) document.title = h1.textContent + " — GG Edu Cert Hub";
+
+        if (/ANSWER_KEY/i.test(docPath)) {
+          const sp = document.getElementById("spoiler-box");
+          const btn = document.getElementById("btn-toggle-spoiler");
+          sp.style.display = "flex";
+          container.classList.add("blurred");
+          btn.onclick = () => {
+            const hidden = container.classList.toggle("blurred");
+            btn.textContent = hidden ? "👁️ Hiện đáp án" : "🙈 Ẩn lại đáp án";
+          };
+        }
+
+        if (toc.length) {
+          tocEl.innerHTML = toc.map(t =>
+            `<a class="toc-link ${t.lvl === 3 ? "lvl3" : ""}" href="#${t.id}">${escapeHtml(t.text)}</a>`
+          ).join("");
+        } else {
+          tocEl.innerHTML = `<span style="font-size:0.83rem;color:var(--muted);">Không có mục lục phụ</span>`;
+        }
+      } catch (err) {
+        container.innerHTML = `<p style="color:var(--bad);">Lỗi tải tài liệu: ${escapeHtml(err.message)}</p>`;
+        tocEl.innerHTML = "";
+      }
+    })();
+  </script>
+</body>
+</html>

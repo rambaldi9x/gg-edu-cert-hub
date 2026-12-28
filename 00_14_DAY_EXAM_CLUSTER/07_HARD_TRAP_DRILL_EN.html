@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hard Trap Drill — Gemini Certified Educator (en-US)</title>
+<style>
+  :root {
+    --bg: #f4f3f8;
+    --surface: #ffffff;
+    --text: #1b1e2b;
+    --muted: #5a6073;
+    --border: #dfe2ee;
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --primary-soft: #eef2ff;
+    --trap: #b45309;
+    --trap-bg: #fffbeb;
+    --trap-border: #fcd34d;
+    --ok: #15803d;
+    --ok-bg: #ecfdf3;
+    --bad: #b91c1c;
+    --bad-bg: #fef2f2;
+    --flag: #d97706;
+    --flag-bg: #fffbeb;
+    --radius: 14px;
+    --shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.56;
+  }
+  .hidden { display: none !important; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 20px 16px 64px; }
+  header.hero {
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #b45309 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 1.48rem; letter-spacing: -0.01em; }
+  header.hero p { margin: 0; opacity: 0.94; font-size: 0.95rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .meta-box {
+    background: #f8f8fc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .meta-box .k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .meta-box .v { font-size: 1.01rem; font-weight: 700; margin-top: 3px; }
+  .section-title { font-size: 1rem; font-weight: 700; margin: 18px 0 10px; }
+  .banner {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.91rem;
+    margin-bottom: 14px;
+    border: 1px solid transparent;
+  }
+  .banner.warn { background: var(--trap-bg); border-color: var(--trap-border); color: #78350f; }
+  .banner.info { background: var(--primary-soft); border-color: #c7d2fe; color: #312e81; }
+  .banner.bad { background: var(--bad-bg); border-color: #fecaca; color: #7f1d1d; }
+  .banner.ok { background: var(--ok-bg); border-color: #bbf7d0; color: #14532d; }
+
+  .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 6px; }
+  .chip {
+    border: 1px solid var(--border);
+    background: #f8f9fc;
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 0.87rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .chip:hover { border-color: #a5b4fc; }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .opt-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin: 10px 0 6px;
+    font-size: 0.92rem;
+  }
+  .opt-row label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .opt-row input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-secondary { background: #eef0f7; color: var(--text); }
+  .btn-secondary:hover:not(:disabled) { background: #dfe3f0; }
+  .btn-flag { background: var(--flag-bg); color: var(--flag); border: 1px solid #fcd34d; }
+  .btn-flag.active { background: #f59e0b; color: #fff; border-color: #d97706; }
+  .btn-danger { background: var(--bad-bg); color: var(--bad); }
+  .btn-ok { background: var(--ok); color: #fff; }
+  .btn-ok:hover:not(:disabled) { background: #166534; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+  .small { font-size: 0.85rem; color: var(--muted); }
+  .kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 0.78rem;
+    background: #f8fafc;
+    font-family: ui-monospace, monospace;
+  }
+
+  /* Exam View */
+  .exam-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .topbar-stats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; font-weight: 600; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .pill-domain { background: #eef2ff; color: #3730a3; }
+  .pill-single { background: #e0f2fe; color: #075985; }
+  .pill-multi { background: #fef3c7; color: #92400e; }
+  .pill-match { background: #fae8ff; color: #86198f; }
+  .pill-diff { background: #fee2e2; color: #991b1b; }
+
+  .exam-grid {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .exam-grid { grid-template-columns: 1fr; }
+  }
+  .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .q-stem {
+    font-size: 1.04rem;
+    font-weight: 600;
+    margin: 10px 0 10px;
+    white-space: pre-line;
+  }
+  .q-instruction {
+    font-size: 0.87rem;
+    color: var(--trap);
+    background: var(--trap-bg);
+    border: 1px dashed #f59e0b;
+    padding: 7px 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    background: #fcfcff;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .choice:hover { border-color: #818cf8; background: #f5f7ff; }
+  .choice.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .choice.correct-hl { border-color: var(--ok); background: var(--ok-bg); }
+  .choice.wrong-hl { border-color: var(--bad); background: var(--bad-bg); }
+  .choice.missed-hl { border-color: #d97706; background: var(--trap-bg); border-style: dashed; }
+  .choice input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--primary); flex-shrink: 0; }
+  .choice .letter { font-weight: 700; min-width: 22px; color: var(--primary-dark); }
+
+  /* Matching widget */
+  .match-table { display: flex; flex-direction: column; gap: 11px; }
+  .match-row {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    background: #fcfcff;
+  }
+  @media (max-width: 680px) {
+    .match-row { grid-template-columns: 1fr; }
+  }
+  .match-row.correct-hl { border-color: var(--ok); background: var(--ok-bg); }
+  .match-row.wrong-hl { border-color: var(--bad); background: var(--bad-bg); }
+  .match-row select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 0.91rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  .match-row select:focus { outline: none; border-color: var(--primary); }
+  .match-row .pair-note { font-size: 0.8rem; margin-top: 4px; font-weight: 600; }
+
+  .coach-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: #f8faff;
+    font-size: 0.91rem;
+  }
+  .coach-box .trap-line {
+    margin-top: 8px;
+    padding: 8px 11px;
+    background: var(--trap-bg);
+    border-left: 3.5px solid #d97706;
+    border-radius: 6px;
+    color: #78350f;
+  }
+
+  /* Sidebar Palette */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin: 12px 0;
+  }
+  .p-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 0;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    position: relative;
+  }
+  .p-btn.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .p-btn.answered { background: var(--primary-soft); border-color: #a5b4fc; color: var(--primary-dark); }
+  .p-btn.partial { background: #fef9c3; border-color: #fde047; color: #854d0e; }
+  .p-btn.flagged::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f59e0b;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; border: 1px solid #cbd5e1; }
+
+  /* Results */
+  .score-hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .score-big { font-size: 2.35rem; font-weight: 800; line-height: 1.05; }
+  .bar-row { margin: 10px 0; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+  .bar-track { height: 10px; border-radius: 999px; background: #e8ecf4; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.35s ease; }
+  .bar-fill.ok { background: var(--ok); }
+  .bar-fill.warn { background: #d97706; }
+  .bar-fill.bad { background: var(--bad); }
+
+  .review-card {
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .review-card.is-ok { border-left-color: var(--ok); }
+  .review-card.is-bad { border-left-color: var(--bad); }
+  .review-opt {
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 0.89rem;
+    margin: 5px 0;
+    border: 1px solid transparent;
+  }
+  .review-opt.r-correct { background: var(--ok-bg); border-color: #86efac; }
+  .review-opt.r-wrong { background: var(--bad-bg); border-color: #fca5a5; }
+  .review-opt.r-missed { background: var(--trap-bg); border-color: #fcd34d; }
+  .rationale {
+    margin-top: 10px;
+    padding: 11px 13px;
+    background: #f8fafc;
+    border-radius: 9px;
+    font-size: 0.89rem;
+    border: 1px solid #e2e8f0;
+  }
+  .rationale .vi { margin-top: 7px; color: #334155; padding-top: 7px; border-top: 1px dashed #cbd5e1; }
+  .rationale .trap {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--trap-bg);
+    border-left: 3.5px solid #d97706;
+    color: #78350f;
+  }
+  table.hist { width: 100%; border-collapse: collapse; font-size: 0.87rem; margin-top: 8px; }
+  table.hist th, table.hist td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  table.hist th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <h1>Hard Trap Drill — Gemini Certified Educator (en-US)</h1>
+    <p>20 fresh, high-difficulty practice items replicating the toughest real-exam patterns: long scenarios (BEST / MOST / FIRST / NOT / EXCEPT), variable "Select all that apply", and tool-to-scenario matching.</p>
+  </header>
+
+  <!-- START SCREEN -->
+  <section id="view-start">
+    <div id="resume-banner" class="banner info hidden">
+      <strong>In-progress Hard Trap Drill found!</strong> Resume where you left off or discard to start a new sitting.
+      <div class="actions" style="margin-top:10px;">
+        <button class="btn btn-primary" id="btn-resume">Resume Drill</button>
+        <button class="btn btn-danger" id="btn-discard">Discard Saved Drill</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="meta-grid">
+        <div class="meta-box"><div class="k">Total Fresh Items</div><div class="v">20 Trap Questions</div></div>
+        <div class="meta-box"><div class="k">Part A · Scenarios</div><div class="v">8 Long Single-Choice</div></div>
+        <div class="meta-box"><div class="k">Part B · Select All</div><div class="v">8 Variable Multi-Select</div></div>
+        <div class="meta-box"><div class="k">Part C · Matching</div><div class="v">4 Sets (16 Tool Pairs)</div></div>
+        <div class="meta-box"><div class="k">Scoring Rule</div><div class="v">Strict All-or-Nothing</div></div>
+        <div class="meta-box"><div class="k">Readiness Target</div><div class="v">≥ 80% (16/20 Full Drill)</div></div>
+      </div>
+
+      <div class="banner warn">
+        <strong>Why this drill is harder than the base mock:</strong> On the real exam, distractors are often <em>technically possible</em>, and <em>Select all that apply</em> questions may <strong>not tell you how many options are correct</strong>. Every item here tests that exact nuance—plus includes a <strong>Trap Alert (EN + VI)</strong> in the review explaining why the tempting option fails.
+      </div>
+
+      <div class="section-title">1. Choose Drill Scope</div>
+      <div class="chip-group" id="scope-chips">
+        <button class="chip active" data-scope="all">Full Hard Drill (20 Qs)</button>
+        <button class="chip" data-scope="single">Part A: Scenarios Only (8)</button>
+        <button class="chip" data-scope="multi_all">Part B: Select All Only (8)</button>
+        <button class="chip" data-scope="match">Part C: Matching Only (4)</button>
+      </div>
+
+      <div class="section-title">2. Drill Mode &amp; Options</div>
+      <div class="opt-row">
+        <label><input type="radio" name="drill-mode" value="strict" checked> <strong>Strict Exam Mode</strong> (answers hidden until Submit)</label>
+        <label><input type="radio" name="drill-mode" value="coach"> <strong>Coach Mode</strong> (unlock "Check Answer" per question)</label>
+      </div>
+      <div class="opt-row">
+        <label><input type="checkbox" id="opt-shuffle-q"> Shuffle question order</label>
+        <label><input type="checkbox" id="opt-shuffle-opt" checked> Shuffle answer options / matching task order</label>
+        <label><input type="checkbox" id="opt-focus-warn" checked> Warn on tab switch (Strict Mode)</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-start">Start Hard Trap Drill</button>
+        <span class="small">Shortcuts: <span class="kbd">←</span> <span class="kbd">→</span> navigate · <span class="kbd">F</span> flag</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h3 style="margin:0;">Hard Trap Drill History (Stored Locally)</h3>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" id="btn-export-hist" style="padding:7px 12px;font-size:0.84rem;">Export JSON</button>
+          <button class="btn btn-danger" id="btn-clear-hist" style="padding:7px 12px;font-size:0.84rem;">Clear History</button>
+        </div>
+      </div>
+      <div id="history-body" class="small" style="margin-top:8px;">No completed attempts yet.</div>
+    </div>
+  </section>
+
+  <!-- EXAM VIEW -->
+  <section id="view-exam" class="hidden">
+    <div class="exam-topbar">
+      <div class="topbar-stats">
+        <span id="tb-progress">Question 1 / 20</span>
+        <span id="tb-answered">Answered: 0 / 20</span>
+        <span id="tb-flagged">Flagged: 0</span>
+        <span id="tb-timer">⏱ 00:00</span>
+        <span id="tb-mode" class="pill pill-domain">Strict</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-secondary" id="btn-save-exit" style="padding:7px 12px;font-size:0.84rem;">Save &amp; Exit</button>
+        <button class="btn btn-ok" id="btn-submit-top" style="padding:7px 14px;font-size:0.84rem;">Submit Drill</button>
+      </div>
+    </div>
+
+    <div id="focus-alert" class="banner bad hidden"></div>
+
+    <div class="exam-grid">
+      <div class="card">
+        <div class="q-meta" id="q-meta"></div>
+        <div class="q-stem" id="q-stem"></div>
+        <div class="q-instruction" id="q-instruction"></div>
+        <div id="q-body"></div>
+
+        <div id="coach-feedback" class="coach-box hidden"></div>
+
+        <div class="actions" style="justify-content:space-between;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary" id="btn-prev">← Previous</button>
+            <button class="btn btn-flag" id="btn-flag">⚑ Flag</button>
+            <button class="btn btn-secondary hidden" id="btn-coach-check">Check Answer</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-next">Next →</button>
+            <button class="btn btn-ok hidden" id="btn-submit-last">Submit Drill</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" style="padding:18px;">
+        <h3 style="margin:0 0 6px;font-size:0.98rem;">Question Palette</h3>
+        <div class="small" id="palette-sub">Click any number to jump directly.</div>
+        <div class="palette-grid" id="palette"></div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--primary-soft);border-color:#a5b4fc;"></i>Answered</span>
+          <span><i class="dot" style="background:#fef9c3;border-color:#fde047;"></i>Partial Match</span>
+          <span><i class="dot" style="background:#fff;"></i>Unanswered</span>
+          <span><i class="dot" style="background:#f59e0b;border-color:#d97706;"></i>Flagged</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULTS VIEW -->
+  <section id="view-results" class="hidden">
+    <div class="card">
+      <div class="score-hero">
+        <div>
+          <div class="small" id="res-meta">Completed</div>
+          <div class="score-big" id="res-score">0 / 20 (0%)</div>
+          <div id="res-verdict" style="margin-top:6px;font-weight:700;"></div>
+        </div>
+        <div style="text-align:right;" class="small" id="res-extra"></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-retry-wrong">Retry Wrong Items Only</button>
+        <button class="btn btn-secondary" id="btn-retake-all">Start New Drill</button>
+        <button class="btn btn-secondary" id="btn-export-report">Export Report JSON</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;">Breakdown by Trap Pattern</h3>
+      <div id="pattern-bars"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;">Breakdown by Domain (D1–D6)</h3>
+      <div id="domain-bars"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <h3 style="margin:0;">Detailed Review &amp; Trap Alerts (EN + VI)</h3>
+        <div class="chip-group" id="review-filters" style="margin:0;">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="wrong">Wrong Only</button>
+          <button class="chip" data-filter="flagged">Flagged Only</button>
+          <button class="chip" data-filter="multi_all">Select All</button>
+          <button class="chip" data-filter="match">Matching</button>
+        </div>
+      </div>
+      <div id="review-list"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const STORAGE_KEY = "gg_cer_educator_hard_trap_v1";
+
+const DOMAIN_LABELS = {
+  D1: "D1. GenAI Foundations & Limitations",
+  D2: "D2. Prompting & Iteration (PARTS)",
+  D3: "D3. Gemini App, Gems & Productivity",
+  D4: "D4. NotebookLM (Source-Grounded AI)",
+  D5: "D5. Data Privacy & Workspace for Edu",
+  D6: "D6. Responsible AI & Academic Integrity"
+};
+
+const PATTERN_LABELS = {
+  single: "Part A · Long Scenario Traps (Single-Choice)",
+  multi_all: "Part B · Variable Select All That Apply",
+  match: "Part C · Tool-to-Scenario Matching"
+};
+
+// Zero letter leaks inside rationales so shuffling answer options is always accurate.
+const QUESTION_BANK = [
+  // ================= PART A: LONG SCENARIO TRAPS (8) =================
+  {
+    id: "HT-SC-01",
+    type: "single",
+    domain: "D5",
+    keyword: "BEST",
+    stem: "Late on Sunday evening, a high school teacher is logged into a personal consumer Gmail account on a home laptop because the school laptop charger stopped working. The teacher wants AI help drafting a calmer parent email addressing a student's repeated missed assignments, classroom outbursts, and newly approved accommodation plan (IEP). Which action is BEST?",
+    options: [
+      "Strip all names, initials, student IDs, exact dates, school name, and unique identifying details—keeping only generic educational context—or wait to use the protected school Workspace for Education account.",
+      "Paste the raw notes into Gemini, adding a sentence telling the model not to save the conversation or use it for training.",
+      "Upload the student's PDF accommodation plan directly to Gemini on the personal account, then delete the chat immediately afterward so the data is never reviewed.",
+      "Keep the student's full name inside the prompt for clarity, but use a made-up alias for the parent's name before sending the message."
+    ],
+    answer: [0],
+    rationale_en: "A personal consumer account does not carry Google Workspace for Education enterprise protections. Removing all direct and indirect PII (or waiting for the managed school account) is the safest approach. Adding a prompt instruction asking the model 'not to store it' or deleting the chat afterward does not replace account-level privacy protections.",
+    rationale_vi: "Tài khoản cá nhân (Consumer Gmail) không có lớp bảo vệ cấp tổ chức như Workspace for Education. Cách an toàn nhất là loại bỏ toàn bộ thông tin định danh trực tiếp lẫn gián tiếp (tên, mã, ngày cụ thể, tên trường, chi tiết hiếm dễ suy ra học sinh) hoặc chờ dùng tài khoản trường.",
+    trap_en: "Tempting trap: assuming a polite prompt ('do not save this') or deleting the chat afterward provides the same compliance protection as Workspace for Education.",
+    trap_vi: "Bẫy thường gặp: tưởng rằng dặn AI 'đừng lưu dữ liệu' hoặc xóa lịch sử chat ngay sau đó sẽ tạo ra mức bảo mật tương đương Workspace for Education."
+  },
+  {
+    id: "HT-SC-02",
+    type: "single",
+    domain: "D3",
+    keyword: "MOST appropriate",
+    stem: "A university lecturer teaches three sections of Introductory Physics across a 15-week semester. Students keep asking for quick answers instead of working through problem steps. The lecturer wants a reusable AI study coach that ALWAYS follows the same rules: ask one guiding question at a time, never reveal the final numeric solution on the first turn, encourage unit checks, and match the department's supportive tone—without re-pasting instructions every time a new chat starts. Which tool is MOST appropriate?",
+    options: [
+      "A Deep Research prompt saved in a Google Doc for students to copy each week.",
+      "A custom Gem configured with persistent system instructions defining the Socratic rules, unit-check habit, and tone.",
+      "A single NotebookLM Audio Overview summarizing the entire semester's problem sets.",
+      "A standard Gemini chat thread started fresh by each student using only the course title."
+    ],
+    answer: [1],
+    rationale_en: "Gems are specifically built for reusable, rule-bound AI assistants with persistent instructions (persona, pedagogical constraints, formatting, tone). That eliminates repeated copy-pasting and keeps coaching behavior consistent across sessions.",
+    rationale_vi: "Gems được thiết kế cho trợ lý AI tái sử dụng với hướng dẫn hệ thống cố định (vai trò, quy tắc sư phạm Socrates, giọng điệu), tránh phải dán lại prompt mỗi lần mở phiên mới.",
+    trap_en: "Tempting trap: confusing a static saved prompt doc or Deep Research with a persistent, rule-following assistant (Gem).",
+    trap_vi: "Bẫy thường gặp: nhầm giữa việc lưu prompt thủ công / Deep Research với công cụ tạo trợ lý cố định quy tắc (Gem)."
+  },
+  {
+    id: "HT-SC-03",
+    type: "single",
+    domain: "D1",
+    keyword: "LEAST accurate",
+    stem: "During a faculty workshop introducing generative AI, four colleagues share explanations of how large language models (LLMs) produce responses. Which colleague's statement is LEAST accurate?",
+    options: [
+      "LLMs generate output probabilistically by predicting likely sequences of tokens based on patterns learned during training.",
+      "Even fluent, confident phrasing from an LLM can contain fabricated citations or incorrect dates—commonly called hallucinations.",
+      "Because training data reflects human-written content, LLM outputs can reproduce cultural, historical, or language biases unless reviewed carefully.",
+      "When an LLM cites a specific journal article with a DOI, it is retrieving and verifying that exact paper from a live peer-reviewed database before printing the sentence."
+    ],
+    answer: [3],
+    rationale_en: "Standard LLM text generation predicts plausible token sequences—it does NOT automatically retrieve and verify every citation against a live peer-reviewed database unless explicitly grounded via connected search/source tools (and even then, educators must verify the cited source).",
+    rationale_vi: "LLM tiêu chuẩn sinh văn bản bằng xác suất dự đoán chuỗi token chứ KHÔNG tự động tra cứu và xác thực từng DOI trên cơ sở dữ liệu bình duyệt trực tuyến trước khi viết câu.",
+    trap_en: "Tempting trap: assuming polished academic formatting (Author, Year, DOI) implies real-time database verification.",
+    trap_vi: "Bẫy thường gặp: thấy AI viết trích dẫn rất đẹp mắt (Tác giả, Năm, DOI) nên tưởng mô hình đã kiểm chứng thật từ kho học thuật."
+  },
+  {
+    id: "HT-SC-04",
+    type: "single",
+    domain: "D2",
+    keyword: "FIRST",
+    stem: "A middle school science teacher asks Gemini: 'Create a lesson plan about cellular respiration.' The output is well-organized but far too abstract for 7th graders, uses dense college-level jargon, and offers no scaffolds for English Language Learners (ELLs). What should the teacher do FIRST?",
+    options: [
+      "Switch to another AI tool immediately because Gemini cannot simplify science vocabulary for middle schoolers.",
+      "Print the lesson plan as-is and ask students to translate unfamiliar terms at home using an online dictionary.",
+      "Shorten the prompt to 'Cellular respiration easy' so the model uses simpler logic.",
+      "Use iterative prompting in the same conversation to specify the missing context—grade level, ELL language supports, concrete analogies, reading level, and desired output structure."
+    ],
+    answer: [3],
+    rationale_en: "The initial prompt lacked Recipients (7th graders, ELL needs) and clear Aim/Structure constraints. Refining iteratively in the same thread with specific context (grade level, language scaffolds, reading level, format) is the fastest, most effective next step.",
+    rationale_vi: "Prompt ban đầu thiếu đối tượng người học (Recipients: lớp 7, học sinh ELL) và ràng buộc độ khó/định dạng. Bước đầu tiên đúng chuẩn là hỏi lặp (iterative prompting) ngay trong cùng hội thoại để bổ sung rõ bối cảnh.",
+    trap_en: "Tempting trap: assuming a generic first draft means the AI tool failed—or shortening the prompt instead of adding concrete audience constraints.",
+    trap_vi: "Bẫy thường gặp: nghĩ kết quả chung chung là do công cụ kém rồi đổi tool, hoặc rút ngắn prompt khiến kết quả càng mơ hồ."
+  },
+  {
+    id: "HT-SC-05",
+    type: "single",
+    domain: "D6",
+    keyword: "MOST appropriate",
+    stem: "An English teacher receives a polished essay from a student whose earlier in-class writing was much simpler. A free third-party 'AI detector' website flags the essay as '84% AI-generated.' No process history or drafts were collected. Which response is MOST appropriate?",
+    options: [
+      "Assign an automatic zero immediately and record an academic dishonesty violation solely based on the 84% detector score.",
+      "Paste the student's full name and essay into a consumer chatbot to ask the AI whether it wrote the text itself.",
+      "Treat the detector score as inconclusive, hold a calm formative conference asking the student to explain their thesis and reasoning, and improve future assignments to include drafts, reflection, or process checkpoints.",
+      "Ignore the concern completely and grade the essay higher than usual to reward the sudden improvement."
+    ],
+    answer: [2],
+    rationale_en: "AI detectors produce both false positives (especially for multilingual writers or formal prose) and false negatives, and chatbots cannot reliably verify their own authorship. Responsible educator practice pairs dialogue/process verification with better assignment design.",
+    rationale_vi: "Công cụ phát hiện AI có tỷ lệ báo nhầm (đặc biệt với học sinh không phải bản ngữ tiếng Anh) và chatbot cũng không thể tự chứng minh bài viết có phải do mình tạo ra hay không. Cách xử lý chuẩn sư phạm là trao đổi trực tiếp và thiết kế lại bài tập có mốc quy trình/bản nháp.",
+    trap_en: "Tempting trap: treating an exact percentage ('84% AI-generated') as objective, courtroom-grade proof.",
+    trap_vi: "Bẫy thường gặp: tin con số phần trăm ('84% AI') là bằng chứng tuyệt đối để chấm 0 điểm ngay."
+  },
+  {
+    id: "HT-SC-06",
+    type: "single",
+    domain: "D4",
+    keyword: "EXCEPT",
+    stem: "A department chair uploads six local policy documents and two older slide decks into NotebookLM to help new teachers prepare for onboarding. All of the following are accurate statements about NotebookLM's source-grounded approach EXCEPT which one?",
+    options: [
+      "It automatically verifies whether statements inside the uploaded older slide decks are still legally accurate according to external government websites.",
+      "Responses include clickable inline citations pointing back to exact passages inside the uploaded sources.",
+      "It significantly reduces unsupported hallucinations compared to open-ended prompts without source documents.",
+      "Educators can generate structured study guides, FAQs, Briefing Docs, or Audio Overviews derived from those uploaded materials."
+    ],
+    answer: [0],
+    rationale_en: "Source-grounding means NotebookLM stays faithful to the uploaded sources—if an uploaded slide deck contains outdated or inaccurate policy rules, NotebookLM cannot automatically audit it against external live legislation. Human curation of accurate sources remains essential.",
+    rationale_vi: "Source-grounding nghĩa là bám sát tài liệu được tải lên. Nếu slide cũ có quy định lỗi thời hoặc sai lệch, NotebookLM không tự kiểm chứng ngược lại với văn bản luật bên ngoài — giáo viên vẫn phải chọn lọc và kiểm duyệt nguồn.",
+    trap_en: "Tempting trap: equating 'grounded in your sources' with 'independently fact-checked against reality.'",
+    trap_vi: "Bẫy thường gặp: nhầm 'bám sát tài liệu tải lên' với 'đã kiểm chứng đúng sai với thực tế bên ngoài'."
+  },
+  {
+    id: "HT-SC-07",
+    type: "single",
+    domain: "D3",
+    keyword: "BEST",
+    stem: "An instructional coach needs to prepare a briefing for school leadership comparing recent evidence-based approaches to formative math assessment published across multiple education websites and research summaries over the past two years. The coach does NOT yet have a curated folder of PDFs and wants a multi-step synthesized report with web source links before drafting slides. Which tool is BEST to start with?",
+    options: [
+      "NotebookLM Audio Overview created from an empty notebook.",
+      "Deep Research in Gemini to conduct multi-step web browsing and compile a structured, source-linked research overview.",
+      "A Gem programmed solely to rewrite parent newsletters in a friendly tone.",
+      "Google Keep checklist reminders."
+    ],
+    answer: [1],
+    rationale_en: "When you do NOT yet have uploaded PDFs and need multi-step exploration across current web sources with links for verification, Deep Research is the ideal starting point. Later, you can verify and curate the strongest PDFs/links into NotebookLM for deep study.",
+    rationale_vi: "Khi chưa có sẵn tập PDF và cần AI quét web nhiều bước, tổng hợp thành báo cáo có liên kết nguồn để đối chiếu, Deep Research là lựa chọn tối ưu. Sau khi chọn lọc xong nguồn tin cậy mới đưa vào NotebookLM để học/khai thác sâu.",
+    trap_en: "Tempting trap: choosing NotebookLM even though the scenario explicitly says the educator does NOT have curated documents yet.",
+    trap_vi: "Bẫy thường gặp: chọn NotebookLM theo thói quen dù đề bài nêu rõ chưa có sẵn tệp nguồn và cần khảo sát web nhiều bước."
+  },
+  {
+    id: "HT-SC-08",
+    type: "single",
+    domain: "D6",
+    keyword: "BEST",
+    stem: "A history teacher asks Gemini to suggest five influential scientists for a Grade 9 poster project. The list returns only male researchers from Western Europe and North America. What is the BEST pedagogical response?",
+    options: [
+      "Use the list directly because it represents the first answer the AI prioritized.",
+      "Ban AI from the classroom for the entire semester since the tool cannot produce balanced ideas.",
+      "Critically review the output, iteratively prompt for broader geographic, gender, and historical representation, verify every suggested scientist independently, and briefly discuss with students how AI bias shows up in default suggestions.",
+      "Submit the original list to students as 'completely objective fact' generated by modern software."
+    ],
+    answer: [2],
+    rationale_en: "Default LLM responses can mirror historical representation gaps in training data. The best educator action combines human-in-the-loop correction, independent verification, and turning the moment into practical AI literacy for learners.",
+    rationale_vi: "Kết quả mặc định của LLM có thể phản ánh sự thiên lệch lịch sử trong dữ liệu huấn luyện. Phản ứng sư phạm tốt nhất là giáo viên rà soát, prompt lặp để mở rộng đa dạng nguồn, kiểm chứng độc lập từng nhân vật và biến đó thành bài học năng lực AI (AI literacy) cho học sinh.",
+    trap_en: "Tempting trap: overreacting by banning AI entirely OR passively accepting the first default list as neutral.",
+    trap_vi: "Bẫy thường gặp: phản ứng cực đoan (cấm AI hoàn toàn) hoặc mặc định danh sách đầu tiên là khách quan."
+  },
+
+  // ================= PART B: VARIABLE SELECT ALL THAT APPLY (8) =================
+  {
+    id: "HT-SA-01",
+    type: "multi_all",
+    domain: "D1",
+    stem: "A colleague says, 'If I write a really polite, clear prompt in Gemini, the answer will basically be guaranteed accurate.' Which statements accurately explain why hallucinations or flawed outputs can STILL occur?",
+    options: [
+      "Saying 'please' and 'be 100% honest' completely eliminates fabrication inside neural networks.",
+      "LLMs predict likely next tokens based on statistical patterns rather than reasoning from verified ground truth.",
+      "Free Gemini plans automatically pause generation whenever the model is unsure of a historical date.",
+      "Outdated or incomplete information in training data can lead to stale facts or missing recent developments.",
+      "Ambiguous prompts or missing source grounding encourage the model to fill gaps with plausible-sounding guesses."
+    ],
+    answer: [1, 3, 4],
+    rationale_en: "Statistical token prediction, training data limitations, and ungrounded gap-filling are the core drivers of hallucinations. Polite phrasing cannot switch off probabilistic generation, and models do not reliably auto-pause when uncertain.",
+    rationale_vi: "Ba nguyên nhân cốt lõi gây hallucination là: dự đoán token theo xác suất, dữ liệu huấn luyện có giới hạn/lỗi thời, và việc AI tự lấp chỗ trống khi thiếu nguồn/bối cảnh. Câu nói lịch sự hay tự bảo AI 'trung thực 100%' không triệt tiêu được lỗi này.",
+    trap_en: "Select-all trap: assuming politeness modifiers ('be 100% honest') or hidden self-checks prevent wrong answers.",
+    trap_vi: "Bẫy chọn nhiều: tưởng thêm câu 'hãy trung thực 100%' sẽ khóa được bịa đặt, hoặc tưởng AI tự dừng lại khi không chắc chắn."
+  },
+  {
+    id: "HT-SA-02",
+    type: "multi_all",
+    domain: "D2",
+    stem: "A teacher wants to build a strong PARTS-aligned prompt asking Gemini to create differentiated lab instructions on density for Grade 8 students. Which additions genuinely strengthen the prompt?",
+    options: [
+      "Persona: 'Act as a Grade 8 physical science educator experienced with Universal Design for Learning (UDL).'",
+      "Vague Filler: 'Make it awesome, smart, and super long so nothing is left out.'",
+      "Aim & Recipients: 'Create three tiered versions of a water-displacement density lab for emerging ELLs, on-level learners, and advanced students.'",
+      "Theme / Tone: 'Use clear, encouraging, lab-safety-first language with short action verbs.'",
+      "Structure: 'Format each tier as a numbered checklist with Materials, Safety Note, Steps, and a 2-question Exit Ticket table.'"
+    ],
+    answer: [0, 2, 3, 4],
+    rationale_en: "All four structured elements map cleanly to PARTS (Persona, Aim, Recipients, Theme/Tone, Structure). Adding vague adjectives like 'awesome' and 'super long' adds noise without actionable constraints.",
+    rationale_vi: "Cả 4 yếu tố đầu đều khớp chính xác khung PARTS (Persona, Aim, Recipients, Theme, Structure). Ngược lại, các tính từ mơ hồ như 'awesome', 'super long' chỉ làm prompt loãng và thiếu kiểm soát.",
+    trap_en: "Select-all trap: some learners assume 'Select all' usually has only 2 or 3 answers—here 4 of 5 choices are genuinely strong!",
+    trap_vi: "Bẫy tâm lý Select-all: nhiều thí sinh quen mặc định chỉ có 2–3 đáp án đúng, nhưng ở câu này có tới 4/5 phương án đúng."
+  },
+  {
+    id: "HT-SA-03",
+    type: "multi_all",
+    domain: "D3",
+    stem: "Which educator workflows specifically benefit from using Gemini Canvas (the side-by-side interactive editing workspace) instead of scrolling through a long standard chat thread?",
+    options: [
+      "Hosting private, HIPAA/FERPA-audited district student gradebooks permanently inside a personal Gmail account.",
+      "Generating a two-host podcast-style audio debate strictly from 12 uploaded PDF chapters.",
+      "Iteratively revising a full lesson plan or rubric by highlighting specific paragraphs and refining just that section in place.",
+      "Replacing all teacher grading decisions without reviewing student submissions.",
+      "Prototyping, previewing, and tweaking a simple interactive HTML/JavaScript quiz or classroom timer alongside the conversation."
+    ],
+    answer: [2, 4],
+    rationale_en: "Canvas excels at co-editing structured documents (lesson plans, rubrics, handouts) and live code/interactive prototypes side by side. Permanent PII gradebooks never belong in consumer Gmail, and two-host audio over uploaded PDFs belongs to NotebookLM Audio Overview.",
+    rationale_vi: "Canvas tối ưu cho việc chỉnh sửa từng đoạn giáo án/rubric song song hoặc dựng và xem trước mã nguồn/bài tập tương tác HTML/JS. Lưu sổ điểm ở Gmail cá nhân vi phạm bảo mật, còn podcast 2 người dẫn từ PDF là tính năng Audio Overview của NotebookLM.",
+    trap_en: "Select-all trap: Audio Overview sounds attractive and real—but it is a NotebookLM feature, NOT Gemini Canvas.",
+    trap_vi: "Bẫy chọn nhiều: Audio Overview là tính năng có thật nên rất dễ chọn nhầm, nhưng nó thuộc NotebookLM chứ không phải Canvas."
+  },
+  {
+    id: "HT-SA-04",
+    type: "multi_all",
+    domain: "D4",
+    stem: "Which statements accurately describe NotebookLM's core capabilities and boundaries when an educator uploads course readings, syllabus PDFs, and YouTube lecture links?",
+    options: [
+      "It permanently uses your private uploaded PDFs to train Google's public foundation models so all other users can quote them.",
+      "It grounds answers in the uploaded notebook sources and provides inline citations linking back to exact excerpts.",
+      "It can generate study aids such as FAQs, Study Guides, Briefing Docs, Mind Maps, and Audio Overviews from the selected sources.",
+      "It guarantees every external claim inside an outdated user-uploaded PDF is factually true without human verification.",
+      "Educators can toggle which specific sources inside a notebook are active when asking a focused question."
+    ],
+    answer: [1, 2, 4],
+    rationale_en: "NotebookLM is built around source-grounded Q&A with clickable citations, active source filtering, and multimodal study formats (Audio Overview, Mind Map, Study Guide/FAQ/Briefing Doc). It does not share/train public models on private uploads, and it cannot magically validate inaccurate uploaded sources.",
+    rationale_vi: "NotebookLM nổi bật ở khả năng bám sát nguồn có trích dẫn nội tuyến, bật/tắt chọn lọc nguồn khi hỏi, và xuất tài liệu học tập (FAQ, Study Guide, Mind Map, Audio Overview). Nó không dùng PDF riêng tư để train mô hình công cộng và không tự sửa sự thật sai bên trong PDF nguồn.",
+    trap_en: "Select-all trap: mixing one real privacy myth (training public models on private uploads) with one grounding myth (auto-verifying flawed PDFs).",
+    trap_vi: "Bẫy chọn nhiều: gài song song hai hiểu lầm phổ biến về quyền riêng tư (train public model) và giới hạn grounding."
+  },
+  {
+    id: "HT-SA-05",
+    type: "multi_all",
+    domain: "D5",
+    stem: "Which prompts are SAFE to enter directly into a personal consumer AI account WITHOUT further redaction or anonymization?",
+    options: [
+      "Review this paragraph written by 'Maria Gonzalez, DOB 04/12/2013, Room 204' describing her asthma emergency plan and suggest clearer wording.",
+      "Draft three open-ended exit ticket questions on photosynthesis for a mixed-ability 6th grade science class.",
+      "Summarize these uploaded screenshots showing 10 students' names next to their mid-semester quiz scores and parent phone numbers.",
+      "Write a personalized recommendation letter mentioning 'Student #A4918, who was suspended twice last fall at Lincoln High School for truancy.'",
+      "Create a generic rubric comparing Argumentative Essay claims, evidence, reasoning, and conventions on a 1–4 scale."
+    ],
+    answer: [1, 4],
+    rationale_en: "Only completely generic instructional prompts (exit tickets, general rubrics) contain zero direct or indirect student PII. Even a student ID combined with school name and rare disciplinary facts can re-identify a student!",
+    rationale_vi: "Chỉ các prompt thuần học liệu chung (exit ticket, rubric tổng quát) mới thực sự an toàn trên tài khoản cá nhân. Ngay cả mã học sinh kết hợp tên trường và kỷ luật đặc thù cũng là thông tin định danh gián tiếp gây lộ danh tính.",
+    trap_en: "Select-all trap: thinking 'Student #A4918' is anonymized even though pairing ID + school name + specific suspension dates easily re-identifies the student.",
+    trap_vi: "Bẫy chọn nhiều: tưởng thay tên bằng mã số (#A4918) là đủ ẩn danh, dù kèm tên trường và sự kiện kỷ luật hiếm vẫn có thể truy ngược ra học sinh."
+  },
+  {
+    id: "HT-SA-06",
+    type: "multi_all",
+    domain: "D6",
+    stem: "A department allows students to use Gemini as a brainstorming and feedback partner during a semester research paper. Which classroom practices best uphold academic integrity and transparency?",
+    options: [
+      "Define clearly in the assignment rubric which stages allow AI support (e.g., outlining, questioning ideas) and which must be original student work.",
+      "Tell students they can copy AI-generated paragraphs word-for-word as long as they change a few synonyms.",
+      "Require students to include a brief AI Use Disclosure noting how they used AI and what claims they verified with primary sources.",
+      "Grade students partially on process evidence (draft history, annotated sources, brief oral check-in) rather than only the polished final PDF.",
+      "Skip verifying student citations if the bibliography looks neatly formatted in APA style."
+    ],
+    answer: [0, 2, 3],
+    rationale_en: "Clear permitted-use boundaries, transparent AI disclosure, and process-based assessment directly strengthen academic integrity while preparing students for responsible real-world AI use. Synonym-swapping hides plagiarism, and clean APA formatting does not prove citations are real.",
+    rationale_vi: "Quy định rõ phạm vi được dùng AI, yêu cầu khai báo minh bạch cách dùng (AI Use Disclosure) và đánh giá cả quá trình (bản nháp, kiểm chứng nguồn) là chuẩn liêm chính học thuật hiện đại. Đổi từ đồng nghĩa vẫn là đạo văn, và định dạng APA đẹp vẫn có thể là trích dẫn ảo.",
+    trap_en: "Select-all trap: synonym-swapping or neat formatting can look like 'editing effort' but actually violates academic integrity and verification.",
+    trap_vi: "Bẫy chọn nhiều: sửa vài từ đồng nghĩa không biến đoạn văn do AI viết thành tác phẩm gốc, và trích dẫn đẹp không đảm bảo nguồn có thật."
+  },
+  {
+    id: "HT-SA-07",
+    type: "multi_all",
+    domain: "D3",
+    stem: "Which free Gemini and NotebookLM workflows genuinely support diverse learners (ESL/ELL, auditory learners, visual organizers, and students needing scaffolded reading levels)?",
+    options: [
+      "Publishing one single dense, jargon-heavy academic article to the entire class so every student experiences identical difficulty.",
+      "Using Gemini to auto-translate a parent announcement without ever having a fluent speaker or teacher glance over accuracy and cultural tone.",
+      "Rewriting the same science article at multiple reading levels while preserving key vocabulary and definitions.",
+      "Generating a NotebookLM Audio Overview so auditory learners can review uploaded unit notes by listening.",
+      "Creating a NotebookLM Mind Map to visually show how major concepts inside uploaded readings connect."
+    ],
+    answer: [2, 3, 4],
+    rationale_en: "Tiered reading levels, Audio Overviews, and Mind Maps provide multimodal UDL access points. Uniform un-scaffolded difficulty ignores learner diversity, and unreviewed auto-translation risks errors or culturally insensitive phrasing.",
+    rationale_vi: "Điều chỉnh cấp độ đọc, Audio Overview (học qua nghe) và Mind Map (trực quan hóa liên kết khái niệm) đều là hỗ trợ đa phương thức UDL chuẩn xác. Để nguyên 1 độ khó duy nhất hoặc gửi bản dịch tự động không rà soát đều sai nguyên tắc sư phạm.",
+    trap_en: "Select-all trap: auto-translation sounds supportive for ESL families, but skipping human review violates quality and cultural-accuracy standards.",
+    trap_vi: "Bẫy chọn nhiều: dịch tự động cho phụ huynh nghe rất hợp lý, nhưng gửi ngay không rà soát lại ngữ nghĩa/văn hóa là thiếu kiểm chứng."
+  },
+  {
+    id: "HT-SA-08",
+    type: "multi_all",
+    domain: "D5",
+    stem: "When educators use Gemini inside a properly configured Google Workspace for Education account, which statements accurately reflect enterprise-grade data protection expectations?",
+    options: [
+      "Because the account is protected, teachers no longer need to verify AI output accuracy, bias, or appropriateness before sharing it with students.",
+      "Prompts and classroom data entered in the protected Workspace for Education environment are not used to train Google's generative AI models.",
+      "Students can safely share their school password with Gemini inside Workspace for Education to speed up assignments.",
+      "Protected Workspace for Education interactions are not read by human reviewers for ad targeting or model improvement.",
+      "IT administrators manage access permissions and age-based controls across the institution's Workspace for Education domain."
+    ],
+    answer: [1, 3, 4],
+    rationale_en: "Workspace for Education protects prompts and classroom data from model training and human ad/improvement review, and enables IT administrators to manage domain-wide access and age-based controls. However, teachers MUST still verify output accuracy and bias, and passwords must NEVER be entered into any AI tool.",
+    rationale_vi: "Workspace for Education không dùng prompt để huấn luyện mô hình hay cho người duyệt đọc để quảng cáo, đồng thời cho phép quản trị viên IT kiểm soát quyền truy cập theo độ tuổi. Tuy nhiên, giáo viên VẪN phải kiểm chứng độ chính xác/thiên kiến và tuyệt đối KHÔNG nhập mật khẩu vào AI.",
+    trap_en: "Select-all trap: confusing strong privacy guarantees (no training, no human review) with permission to skip fact-checking or share passwords.",
+    trap_vi: "Bẫy chọn nhiều: đánh đồng 'bảo mật dữ liệu tốt' với 'được miễn kiểm chứng đầu ra' hoặc 'chia sẻ mật khẩu an toàn'."
+  },
+
+  // ================= PART C: TOOL-TO-SCENARIO MATCHING (4 SETS) =================
+  {
+    id: "HT-MT-01",
+    type: "match",
+    domain: "D3",
+    stem: "Match each educator task to the BEST primary Google AI tool from the dropdown list.",
+    optionsPool: [
+      "Gemini App (standard prompt)",
+      "Custom Gem",
+      "NotebookLM",
+      "Deep Research"
+    ],
+    pairs: [
+      {
+        task: "Quickly brainstorm 5 hook activities and a 3-question exit ticket for tomorrow's lesson on fractions.",
+        answer: "Gemini App (standard prompt)"
+      },
+      {
+        task: "Maintain a reusable writing feedback coach that ALWAYS enforces the same 4 rubric criteria and supportive tone across the whole year.",
+        answer: "Custom Gem"
+      },
+      {
+        task: "Upload 4 district handbook PDFs and answer policy questions using clickable inline citations linked to exact passages.",
+        answer: "NotebookLM"
+      },
+      {
+        task: "Explore unfamiliar web literature across multiple sites to synthesize recent STEM teaching strategies with web source links before building a slide deck.",
+        answer: "Deep Research"
+      }
+    ],
+    rationale_en: "Quick ideation -> Gemini App. Reusable persistent rules/persona -> Custom Gem. Strict Q&A over uploaded PDFs with citations -> NotebookLM. Multi-step web exploration without pre-curated files -> Deep Research.",
+    rationale_vi: "Brainstorm/exit ticket nhanh -> Gemini App. Trợ lý cố định quy tắc dùng suốt kỳ -> Custom Gem. Hỏi đáp bám sát bộ PDF có trích dẫn -> NotebookLM. Nghiên cứu web nhiều bước khi chưa có PDF -> Deep Research.",
+    trap_en: "Matching trap: swapping NotebookLM (your uploaded sources) and Deep Research (open multi-step web discovery).",
+    trap_vi: "Bẫy ghép cặp: rất dễ hoán đổi giữa NotebookLM (dựa trên file tải lên) và Deep Research (tìm & tổng hợp web nhiều bước)."
+  },
+  {
+    id: "HT-MT-02",
+    type: "match",
+    domain: "D4",
+    stem: "Match each study or authoring goal to the BEST feature/output format.",
+    optionsPool: [
+      "NotebookLM Audio Overview",
+      "NotebookLM Mind Map",
+      "Gemini Canvas",
+      "NotebookLM Study Guide / FAQ"
+    ],
+    pairs: [
+      {
+        task: "Let commuting or auditory learners listen to a conversational two-host summary grounded in uploaded unit readings.",
+        answer: "NotebookLM Audio Overview"
+      },
+      {
+        task: "Give visual learners an interactive branching overview showing how key concepts across uploaded chapters connect.",
+        answer: "NotebookLM Mind Map"
+      },
+      {
+        task: "Co-edit specific paragraphs of a lesson plan or tweak a live HTML interactive quiz side-by-side with the prompt thread.",
+        answer: "Gemini Canvas"
+      },
+      {
+        task: "Turn 5 syllabus and lecture PDFs into structured key terms, Q&A pairs, and briefing notes for exam review.",
+        answer: "NotebookLM Study Guide / FAQ"
+      }
+    ],
+    rationale_en: "Audio Overview = conversational listening. Mind Map = visual concept relationships. Canvas = side-by-side editing / interactive code preview. Study Guide / FAQ = structured text review derived from uploaded files.",
+    rationale_vi: "Audio Overview = tóm tắt hội thoại âm thanh. Mind Map = sơ đồ trực quan liên kết khái niệm. Canvas = soạn thảo/code tương tác song song. Study Guide / FAQ = bộ câu hỏi ôn tập có cấu trúc từ file nguồn.",
+    trap_en: "Matching trap: placing Study Guide/FAQ and Mind Map incorrectly when both live inside NotebookLM.",
+    trap_vi: "Bẫy ghép cặp: nhầm lẫn giữa các chế độ đầu ra cùng nằm trong NotebookLM (Audio Overview, Mind Map, Study Guide/FAQ)."
+  },
+  {
+    id: "HT-MT-03",
+    type: "match",
+    domain: "D6",
+    stem: "Match each classroom challenge to the MOST appropriate AI strategy or safeguard.",
+    optionsPool: [
+      "Socratic Prompting",
+      "Iterative Refinement",
+      "Human-in-the-Loop Verification",
+      "PII Anonymization / De-identification"
+    ],
+    pairs: [
+      {
+        task: "Students copy AI answers blindly, so the teacher instructs AI to give one hint at a time instead of revealing the final solution.",
+        answer: "Socratic Prompting"
+      },
+      {
+        task: "The first AI-generated worksheet is too hard for Grade 5, so the teacher replies with reading level, ESL scaffolds, and table format tweaks.",
+        answer: "Iterative Refinement"
+      },
+      {
+        task: "Before distributing an AI-drafted history handout, the teacher cross-checks every date, quote, and statistic against reliable primary sources.",
+        answer: "Human-in-the-Loop Verification"
+      },
+      {
+        task: "Before requesting help phrasing feedback on a personal device, the teacher removes student names, IDs, dates of birth, and school details.",
+        answer: "PII Anonymization / De-identification"
+      }
+    ],
+    rationale_en: "Guiding hints without answers = Socratic Prompting. Follow-up constraints = Iterative Refinement. Fact/bias checking before sharing = Human-in-the-Loop. Stripping identifiable info = PII Anonymization.",
+    rationale_vi: "Gợi mở từng bước không cho đáp án ngay = Socratic Prompting. Chỉnh prompt qua nhiều lượt = Iterative Refinement. Đối chiếu lại nguồn trước khi dạy = Human-in-the-Loop. Xóa thông tin định danh = PII Anonymization.",
+    trap_en: "Matching trap: distinguishing Socratic Prompting (how AI teaches the student) from Iterative Refinement (how the educator improves the draft).",
+    trap_vi: "Bẫy ghép cặp: phân biệt giữa Socratic Prompting (cách AI gợi mở cho người học) và Iterative Refinement (cách giáo viên tinh chỉnh kết quả)."
+  },
+  {
+    id: "HT-MT-04",
+    type: "match",
+    domain: "D2",
+    stem: "Match each tricky 'look-alike' scenario to the RIGHT choice to avoid real-exam confusion.",
+    optionsPool: [
+      "Use a Custom Gem shared with teachers",
+      "Use NotebookLM with only the approved PDFs toggled ON",
+      "Verify directly via Google Scholar / official primary sources",
+      "Use Gemini App with a full PARTS prompt"
+    ],
+    pairs: [
+      {
+        task: "A school science team wants every teacher to generate labs matching the exact same safety format and rubric structure each month.",
+        answer: "Use a Custom Gem shared with teachers"
+      },
+      {
+        task: "An advisor needs answers strictly from the 2026-2027 handbook—NOT mixed with older 2024 handbook versions stored in the same notebook.",
+        answer: "Use NotebookLM with only the approved PDFs toggled ON"
+      },
+      {
+        task: "An AI summary cites a specific medical study statistic that will appear in a university lecture deck.",
+        answer: "Verify directly via Google Scholar / official primary sources"
+      },
+      {
+        task: "A teacher needs a brand-new, one-off debate prompt tailored to Grade 10 tone, time limit, and output table format.",
+        answer: "Use Gemini App with a full PARTS prompt"
+      }
+    ],
+    rationale_en: "Repeatable team workflow -> Custom Gem. Controlling exact document version -> NotebookLM source toggles. Confirming cited statistics -> primary/scholarly verification. One-off tailored output -> Gemini App + PARTS.",
+    rationale_vi: "Chuẩn lặp lại cho cả tổ chuyên môn -> Custom Gem. Tránh lẫn bản sổ tay cũ/mới -> NotebookLM bật đúng nguồn cần dùng. Xác nhận số liệu khoa học -> tra Google Scholar/nguồn gốc. Tạo 1 đề tranh luận dùng 1 lần -> Gemini App + PARTS.",
+    trap_en: "Matching trap: keeping outdated and current PDFs both active inside NotebookLM instead of toggling off the outdated file.",
+    trap_vi: "Bẫy ghép cặp: nếu bật cả PDF cũ lẫn mới trong NotebookLM thì câu trả lời vẫn có thể trích nhầm quy định lỗi thời."
+  }
+];
+
+// ================= STATE & HELPERS =================
+let state = {
+  screen: "start",
+  scope: "all",
+  mode: "strict",
+  focusWarn: true,
+  items: [], // working copies with shuffled options/pairs
+  idx: 0,
+  answers: {}, // { [id]: number[] | Record<string, string> }
+  flags: {},   // { [id]: true }
+  checked: {}, // { [id]: true } (coach mode)
+  startedAt: null,
+  elapsedSec: 0,
+  tabSwitches: 0,
+  timerHandle: null,
+  lastReport: null
+};
+
+const $ = (id) => document.getElementById(id);
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function loadStore() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+function saveStore(obj) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, "0");
+  const s = (sec % 60).toString().padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function buildWorkingItems(baseList, shuffleQ, shuffleOpt) {
+  const list = shuffleQ ? shuffle(baseList) : baseList.slice();
+  return list.map((q) => {
+    if (q.type === "single" || q.type === "multi_all") {
+      const indices = q.options.map((_, i) => i);
+      const order = shuffleOpt ? shuffle(indices) : indices;
+      const newOpts = order.map((oldIdx) => q.options[oldIdx]);
+      const newAns = q.answer.map((oldAns) => order.indexOf(oldAns)).sort((a, b) => a - b);
+      return { ...q, options: newOpts, answer: newAns };
+    }
+    if (q.type === "match") {
+      const pairs = shuffleOpt ? shuffle(q.pairs) : q.pairs.slice();
+      const pool = shuffleOpt ? shuffle(q.optionsPool) : q.optionsPool.slice();
+      return { ...q, pairs: pairs.map((p) => ({ ...p })), optionsPool: pool };
+    }
+    return { ...q };
+  });
+}
+
+function isItemAnswered(q) {
+  const a = state.answers[q.id];
+  if (q.type === "single" || q.type === "multi_all") return Array.isArray(a) && a.length > 0;
+  if (q.type === "match") {
+    if (!a || typeof a !== "object") return false;
+    return q.pairs.every((p) => Boolean(a[p.task]));
+  }
+  return false;
+}
+
+function isItemPartial(q) {
+  if (q.type !== "match") return false;
+  const a = state.answers[q.id];
+  if (!a || typeof a !== "object") return false;
+  const filled = q.pairs.filter((p) => Boolean(a[p.task])).length;
+  return filled > 0 && filled < q.pairs.length;
+}
+
+function gradeItem(q) {
+  const a = state.answers[q.id];
+  if (q.type === "single" || q.type === "multi_all") {
+    const picked = Array.isArray(a) ? a.slice().sort((x, y) => x - y) : [];
+    const target = q.answer.slice().sort((x, y) => x - y);
+    const exact = picked.length === target.length && picked.every((v, i) => v === target[i]);
+    return { correct: exact, picked, target };
+  }
+  if (q.type === "match") {
+    const map = a && typeof a === "object" ? a : {};
+    let rightPairs = 0;
+    const detail = q.pairs.map((p) => {
+      const ok = map[p.task] === p.answer;
+      if (ok) rightPairs++;
+      return { task: p.task, picked: map[p.task] || "", answer: p.answer, ok };
+    });
+    return { correct: rightPairs === q.pairs.length, rightPairs, totalPairs: q.pairs.length, detail };
+  }
+  return { correct: false };
+}
+
+function persistProgress() {
+  const store = loadStore();
+  store.inProgress = {
+    scope: state.scope,
+    mode: state.mode,
+    focusWarn: state.focusWarn,
+    items: state.items,
+    idx: state.idx,
+    answers: state.answers,
+    flags: state.flags,
+    checked: state.checked,
+    startedAt: state.startedAt,
+    elapsedSec: state.elapsedSec,
+    tabSwitches: state.tabSwitches
+  };
+  saveStore(store);
+}
+
+function clearProgress() {
+  const store = loadStore();
+  delete store.inProgress;
+  saveStore(store);
+}
+
+function startTimer() {
+  stopTimer();
+  state.timerHandle = setInterval(() => {
+    state.elapsedSec++;
+    $("tb-timer").textContent = `⏱ ${formatTime(state.elapsedSec)}`;
+    if (state.elapsedSec % 10 === 0) persistProgress();
+  }, 1000);
+}
+function stopTimer() {
+  if (state.timerHandle) {
+    clearInterval(state.timerHandle);
+    state.timerHandle = null;
+  }
+}
+
+function showView(name) {
+  state.screen = name;
+  $("view-start").classList.toggle("hidden", name !== "start");
+  $("view-exam").classList.toggle("hidden", name !== "exam");
+  $("view-results").classList.toggle("hidden", name !== "results");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHistory() {
+  const store = loadStore();
+  const hist = Array.isArray(store.history) ? store.history : [];
+  const box = $("history-body");
+  if (!hist.length) {
+    box.textContent = "No completed attempts yet.";
+    return;
+  }
+  const rows = hist.slice().reverse().slice(0, 12).map((h) => `
+    <tr>
+      <td>${new Date(h.ts).toLocaleString()}</td>
+      <td>${h.scopeLabel}</td>
+      <td>${h.mode === "strict" ? "Strict" : "Coach"}</td>
+      <td><strong>${h.score}/${h.total} (${h.pct}%)</strong></td>
+      <td>${formatTime(h.elapsedSec)}</td>
+      <td>${h.pairTotal ? `${h.pairRight}/${h.pairTotal} pairs` : "—"}</td>
+    </tr>
+  `).join("");
+  box.innerHTML = `<table class="hist"><thead><tr><th>Time</th><th>Scope</th><th>Mode</th><th>Score</th><th>Duration</th><th>Matching Pairs</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function initStartScreen() {
+  const store = loadStore();
+  $("resume-banner").classList.toggle("hidden", !store.inProgress);
+  renderHistory();
+}
+
+function startNewDrill(customBaseList, scopeLabelOverride) {
+  const scope = customBaseList ? "retry" : state.scope;
+  const base = customBaseList
+    ? customBaseList
+    : state.scope === "all"
+      ? QUESTION_BANK
+      : QUESTION_BANK.filter((q) => q.type === state.scope);
+  const shuffleQ = $("opt-shuffle-q").checked;
+  const shuffleOpt = $("opt-shuffle-opt").checked;
+  state.mode = document.querySelector('input[name="drill-mode"]:checked').value;
+  state.focusWarn = $("opt-focus-warn").checked;
+  state.scope = scope;
+  state.scopeLabel = scopeLabelOverride || (scope === "all" ? "Full (20)" : scope === "single" ? "Scenarios (8)" : scope === "multi_all" ? "Select All (8)" : "Matching (4)");
+  state.items = buildWorkingItems(base, shuffleQ, shuffleOpt);
+  state.idx = 0;
+  state.answers = {};
+  state.flags = {};
+  state.checked = {};
+  state.startedAt = Date.now();
+  state.elapsedSec = 0;
+  state.tabSwitches = 0;
+  $("focus-alert").classList.add("hidden");
+  persistProgress();
+  showView("exam");
+  renderQuestion();
+  startTimer();
+}
+
+function renderPalette() {
+  const p = $("palette");
+  p.innerHTML = "";
+  let answeredCount = 0;
+  let flaggedCount = 0;
+  state.items.forEach((q, i) => {
+    const done = isItemAnswered(q);
+    const partial = isItemPartial(q);
+    const fl = Boolean(state.flags[q.id]);
+    if (done) answeredCount++;
+    if (fl) flaggedCount++;
+    const btn = document.createElement("button");
+    btn.className = "p-btn";
+    if (i === state.idx) btn.classList.add("current");
+    if (done) btn.classList.add("answered");
+    else if (partial) btn.classList.add("partial");
+    if (fl) btn.classList.add("flagged");
+    btn.textContent = String(i + 1);
+    btn.addEventListener("click", () => {
+      state.idx = i;
+      persistProgress();
+      renderQuestion();
+    });
+    p.appendChild(btn);
+  });
+  $("tb-progress").textContent = `Question ${state.idx + 1} / ${state.items.length}`;
+  $("tb-answered").textContent = `Answered: ${answeredCount} / ${state.items.length}`;
+  $("tb-flagged").textContent = `Flagged: ${flaggedCount}`;
+  $("tb-mode").textContent = state.mode === "strict" ? "Strict Exam Mode" : "Coach Mode";
+}
+
+function renderCoachFeedback(q) {
+  const box = $("coach-feedback");
+  if (state.mode !== "coach" || !state.checked[q.id]) {
+    box.classList.add("hidden");
+    return;
+  }
+  const g = gradeItem(q);
+  const head = g.correct
+    ? `<strong style="color:var(--ok);">✓ Correct!</strong>`
+    : `<strong style="color:var(--bad);">✕ Not quite${q.type === "match" ? ` (${g.rightPairs}/${g.totalPairs} pairs right)` : ""}.</strong>`;
+  box.innerHTML = `
+    <div>${head}</div>
+    <div style="margin-top:6px;">${q.rationale_en}</div>
+    <div style="margin-top:6px;color:#334155;"><em>VI:</em> ${q.rationale_vi}</div>
+    <div class="trap-line"><strong>Trap Alert:</strong> ${q.trap_en}</div>
+  `;
+  box.classList.remove("hidden");
+}
+
+function renderQuestion() {
+  const q = state.items[state.idx];
+  const meta = $("q-meta");
+  const typePill = q.type === "single"
+    ? `<span class="pill pill-single">Single-Choice · ${q.keyword || "BEST"}</span>`
+    : q.type === "multi_all"
+      ? `<span class="pill pill-multi">Select ALL That Apply</span>`
+      : `<span class="pill pill-match">Tool-to-Scenario Matching</span>`;
+  meta.innerHTML = `
+    <span class="pill pill-domain">${DOMAIN_LABELS[q.domain]}</span>
+    ${typePill}
+    <span class="pill pill-diff">Hard Trap</span>
+    <span class="small" style="margin-left:auto;">ID: ${q.id}</span>
+  `;
+
+  $("q-stem").textContent = `${state.idx + 1}. ${q.stem}`;
+
+  const inst = $("q-instruction");
+  if (q.type === "single") {
+    inst.textContent = "Choose the ONE best answer. Watch out for distractors that sound technically possible.";
+  } else if (q.type === "multi_all") {
+    inst.textContent = "Select ALL statements that apply. (Number of correct answers is NOT disclosed — real-exam style!)";
+  } else {
+    inst.textContent = "Match each scenario on the left to the BEST option on the right. Each option is used once.";
+  }
+
+  const body = $("q-body");
+  body.innerHTML = "";
+  const isRevealed = state.mode === "coach" && Boolean(state.checked[q.id]);
+
+  if (q.type === "single" || q.type === "multi_all") {
+    const wrap = document.createElement("div");
+    wrap.className = "choices";
+    const picked = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
+    q.options.forEach((opt, i) => {
+      const lbl = document.createElement("label");
+      lbl.className = "choice";
+      const selected = picked.includes(i);
+      if (selected) lbl.classList.add("selected");
+      if (isRevealed) {
+        const isCorrect = q.answer.includes(i);
+        if (isCorrect && selected) lbl.classList.add("correct-hl");
+        else if (!isCorrect && selected) lbl.classList.add("wrong-hl");
+        else if (isCorrect && !selected) lbl.classList.add("missed-hl");
+      }
+      const inp = document.createElement("input");
+      inp.type = q.type === "single" ? "radio" : "checkbox";
+      inp.name = `q-${q.id}`;
+      inp.checked = selected;
+      inp.disabled = isRevealed;
+      inp.addEventListener("change", () => {
+        if (q.type === "single") {
+          state.answers[q.id] = [i];
+        } else {
+          const cur = new Set(Array.isArray(state.answers[q.id]) ? state.answers[q.id] : []);
+          if (inp.checked) cur.add(i); else cur.delete(i);
+          state.answers[q.id] = Array.from(cur).sort((a, b) => a - b);
+        }
+        persistProgress();
+        renderQuestion();
+      });
+      const letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = String.fromCharCode(65 + i) + ".";
+      const txt = document.createElement("span");
+      txt.textContent = opt;
+      lbl.append(inp, letter, txt);
+      wrap.appendChild(lbl);
+    });
+    body.appendChild(wrap);
+  } else if (q.type === "match") {
+    const wrap = document.createElement("div");
+    wrap.className = "match-table";
+    const curMap = state.answers[q.id] && typeof state.answers[q.id] === "object" ? state.answers[q.id] : {};
+    q.pairs.forEach((p, i) => {
+      const row = document.createElement("div");
+      row.className = "match-row";
+      const val = curMap[p.task] || "";
+      if (isRevealed) {
+        row.classList.add(val === p.answer ? "correct-hl" : "wrong-hl");
+      }
+      const left = document.createElement("div");
+      left.innerHTML = `<strong>${String.fromCharCode(65 + i)}.</strong> ${p.task}`;
+      if (isRevealed && val !== p.answer) {
+        left.innerHTML += `<div class="pair-note" style="color:var(--bad);">Correct match: ${p.answer}</div>`;
+      }
+      const right = document.createElement("div");
+      const sel = document.createElement("select");
+      sel.disabled = isRevealed;
+      const blank = document.createElement("option");
+      blank.value = "";
+      blank.textContent = "— Select matching option —";
+      sel.appendChild(blank);
+      q.optionsPool.forEach((opt) => {
+        const o = document.createElement("option");
+        o.value = opt;
+        o.textContent = opt;
+        if (val === opt) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", () => {
+        const next = { ...(state.answers[q.id] || {}) };
+        if (sel.value) next[p.task] = sel.value;
+        else delete next[p.task];
+        state.answers[q.id] = next;
+        persistProgress();
+        renderPalette();
+      });
+      right.appendChild(sel);
+      row.append(left, right);
+      wrap.appendChild(row);
+    });
+    body.appendChild(wrap);
+  }
+
+  $("btn-prev").disabled = state.idx === 0;
+  const isLast = state.idx === state.items.length - 1;
+  $("btn-next").classList.toggle("hidden", isLast);
+  $("btn-submit-last").classList.toggle("hidden", !isLast);
+
+  const flBtn = $("btn-flag");
+  flBtn.classList.toggle("active", Boolean(state.flags[q.id]));
+  flBtn.textContent = state.flags[q.id] ? "⚑ Flagged" : "⚑ Flag";
+
+  const coachBtn = $("btn-coach-check");
+  coachBtn.classList.toggle("hidden", state.mode !== "coach" || Boolean(state.checked[q.id]));
+
+  renderCoachFeedback(q);
+  renderPalette();
+}
+
+function submitDrill() {
+  const unanswered = state.items.filter((q) => !isItemAnswered(q)).length;
+  if (unanswered > 0) {
+    const ok = confirm(`You still have ${unanswered} unanswered/incomplete item(s). Submit anyway?`);
+    if (!ok) return;
+  }
+  stopTimer();
+
+  let score = 0;
+  let pairRight = 0;
+  let pairTotal = 0;
+  const byPattern = { single: [0, 0], multi_all: [0, 0], match: [0, 0] };
+  const byDomain = {};
+  Object.keys(DOMAIN_LABELS).forEach((d) => (byDomain[d] = [0, 0]));
+
+  const results = state.items.map((q) => {
+    const g = gradeItem(q);
+    if (g.correct) score++;
+    byPattern[q.type][1]++;
+    if (g.correct) byPattern[q.type][0]++;
+    byDomain[q.domain][1]++;
+    if (g.correct) byDomain[q.domain][0]++;
+    if (q.type === "match") {
+      pairRight += g.rightPairs;
+      pairTotal += g.totalPairs;
+    }
+    return { q, g, flagged: Boolean(state.flags[q.id]) };
+  });
+
+  const total = state.items.length;
+  const pct = total ? Math.round((score / total) * 100) : 0;
+
+  const report = {
+    ts: new Date().toISOString(),
+    scope: state.scope,
+    scopeLabel: state.scopeLabel || state.scope,
+    mode: state.mode,
+    score,
+    total,
+    pct,
+    pairRight,
+    pairTotal,
+    elapsedSec: state.elapsedSec,
+    tabSwitches: state.tabSwitches,
+    byPattern,
+    byDomain,
+    results
+  };
+  state.lastReport = report;
+
+  const store = loadStore();
+  if (!Array.isArray(store.history)) store.history = [];
+  store.history.push({
+    ts: report.ts,
+    scopeLabel: report.scopeLabel,
+    mode: report.mode,
+    score,
+    total,
+    pct,
+    elapsedSec: report.elapsedSec,
+    pairRight,
+    pairTotal
+  });
+  delete store.inProgress;
+  saveStore(store);
+
+  renderResults(report);
+  showView("results");
+}
+
+function renderBarBlock(container, entries) {
+  container.innerHTML = entries.map(([label, ok, tot]) => {
+    if (!tot) return "";
+    const pct = Math.round((ok / tot) * 100);
+    const cls = pct >= 80 ? "ok" : pct >= 60 ? "warn" : "bad";
+    return `
+      <div class="bar-row">
+        <div class="bar-label"><span>${label}</span><span>${ok} / ${tot} (${pct}%)</span></div>
+        <div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderReviewList(report, filter) {
+  const list = $("review-list");
+  const filtered = report.results.filter(({ q, g, flagged }) => {
+    if (filter === "wrong") return !g.correct;
+    if (filter === "flagged") return flagged;
+    if (filter === "multi_all") return q.type === "multi_all";
+    if (filter === "match") return q.type === "match";
+    return true;
+  });
+  if (!filtered.length) {
+    list.innerHTML = `<div class="small">No items match this filter.</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(({ q, g, flagged }, idx) => {
+    let bodyHtml = "";
+    if (q.type === "single" || q.type === "multi_all") {
+      bodyHtml = q.options.map((opt, i) => {
+        const isAns = q.answer.includes(i);
+        const isPick = g.picked.includes(i);
+        let cls = "";
+        let tag = "";
+        if (isAns && isPick) { cls = "r-correct"; tag = " ✓ Your pick (Correct)"; }
+        else if (isAns && !isPick) { cls = "r-missed"; tag = " ★ Correct answer (Missed)"; }
+        else if (!isAns && isPick) { cls = "r-wrong"; tag = " ✕ Your pick (Incorrect)"; }
+        return `<div class="review-opt ${cls}"><strong>${String.fromCharCode(65 + i)}.</strong> ${opt}<span class="small" style="font-weight:700;">${tag}</span></div>`;
+      }).join("");
+    } else if (q.type === "match") {
+      bodyHtml = g.detail.map((d, i) => `
+        <div class="review-opt ${d.ok ? "r-correct" : "r-wrong"}">
+          <strong>${String.fromCharCode(65 + i)}.</strong> ${d.task}<br>
+          <span class="small"><strong>Your match:</strong> ${d.picked || "(blank)"} ${d.ok ? "✓" : `· <strong>Correct:</strong> ${d.answer}`}</span>
+        </div>
+      `).join("");
+    }
+
+    const typeLabel = q.type === "single" ? `Single-Choice (${q.keyword})` : q.type === "multi_all" ? `Select ALL (${q.answer.length} correct)` : `Matching (${g.rightPairs}/${g.totalPairs} pairs)`;
+    return `
+      <div class="review-card ${g.correct ? "is-ok" : "is-bad"}">
+        <div class="q-meta">
+          <span class="pill ${g.correct ? "pill-domain" : "pill-diff"}">${g.correct ? "✓ CORRECT" : "✕ WRONG"}</span>
+          <span class="pill pill-domain">${DOMAIN_LABELS[q.domain]}</span>
+          <span class="pill pill-multi">${typeLabel}</span>
+          ${flagged ? `<span class="pill pill-diff" style="background:#fef3c7;color:#92400e;">⚑ Flagged</span>` : ""}
+          <span class="small" style="margin-left:auto;">${q.id}</span>
+        </div>
+        <div style="font-weight:600;margin:6px 0 10px;">${idx + 1}. ${q.stem}</div>
+        ${bodyHtml}
+        <div class="rationale">
+          <div><strong>EN Rationale:</strong> ${q.rationale_en}</div>
+          <div class="vi"><strong>Giải thích VI:</strong> ${q.rationale_vi}</div>
+          <div class="trap"><strong>⚠ Trap Alert:</strong> ${q.trap_en}<br><span style="opacity:0.9;"><em>Bẫy đề:</em> ${q.trap_vi}</span></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderResults(report) {
+  $("res-meta").textContent = `${report.scopeLabel} · ${report.mode === "strict" ? "Strict Exam Mode" : "Coach Mode"} · Duration: ${formatTime(report.elapsedSec)}`;
+  $("res-score").textContent = `${report.score} / ${report.total} (${report.pct}%)`;
+  const verdict = report.pct >= 90
+    ? `<span style="color:var(--ok);">EXCELLENT — Trap-proof! Ready for the real exam.</span>`
+    : report.pct >= 80
+      ? `<span style="color:var(--ok);">PASS TARGET REACHED (≥ 80%) — Review missed trap alerts before exam day.</span>`
+      : `<span style="color:var(--bad);">BELOW TARGET (&lt; 80%) — Study the Trap Alerts below and retry wrong items.</span>`;
+  $("res-verdict").innerHTML = verdict;
+  $("res-extra").innerHTML = `
+    ${report.pairTotal ? `<div>Matching pairs accuracy: <strong>${report.pairRight}/${report.pairTotal}</strong></div>` : ""}
+    <div>Tab switches during drill: <strong>${report.tabSwitches}</strong></div>
+  `;
+
+  renderBarBlock(
+    $("pattern-bars"),
+    Object.keys(PATTERN_LABELS).map((k) => [PATTERN_LABELS[k], report.byPattern[k][0], report.byPattern[k][1]])
+  );
+  renderBarBlock(
+    $("domain-bars"),
+    Object.keys(DOMAIN_LABELS).map((d) => [DOMAIN_LABELS[d], report.byDomain[d][0], report.byDomain[d][1]])
+  );
+
+  const wrongCount = report.results.filter((r) => !r.g.correct).length;
+  $("btn-retry-wrong").disabled = wrongCount === 0;
+  $("btn-retry-wrong").textContent = wrongCount ? `Retry Wrong Items Only (${wrongCount})` : "No Wrong Items to Retry!";
+
+  document.querySelectorAll("#review-filters .chip").forEach((c) => c.classList.toggle("active", c.dataset.filter === "all"));
+  renderReviewList(report, "all");
+}
+
+function downloadJson(obj, name) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ================= EVENTS =================
+document.querySelectorAll("#scope-chips .chip").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#scope-chips .chip").forEach((c) => c.classList.remove("active"));
+    btn.classList.add("active");
+    state.scope = btn.dataset.scope;
+  });
+});
+
+$("btn-start").addEventListener("click", () => startNewDrill());
+$("btn-resume").addEventListener("click", () => {
+  const saved = loadStore().inProgress;
+  if (!saved) return;
+  Object.assign(state, saved);
+  state.scopeLabel = saved.scope === "all" ? "Full (20)" : saved.scope;
+  showView("exam");
+  renderQuestion();
+  startTimer();
+});
+$("btn-discard").addEventListener("click", () => {
+  if (!confirm("Discard the saved in-progress drill?")) return;
+  clearProgress();
+  initStartScreen();
+});
+
+$("btn-prev").addEventListener("click", () => {
+  if (state.idx > 0) { state.idx--; persistProgress(); renderQuestion(); }
+});
+$("btn-next").addEventListener("click", () => {
+  if (state.idx < state.items.length - 1) { state.idx++; persistProgress(); renderQuestion(); }
+});
+$("btn-flag").addEventListener("click", () => {
+  const q = state.items[state.idx];
+  if (state.flags[q.id]) delete state.flags[q.id];
+  else state.flags[q.id] = true;
+  persistProgress();
+  renderQuestion();
+});
+$("btn-coach-check").addEventListener("click", () => {
+  const q = state.items[state.idx];
+  if (!isItemAnswered(q)) {
+    alert("Select/complete your answer first before checking.");
+    return;
+  }
+  state.checked[q.id] = true;
+  persistProgress();
+  renderQuestion();
+});
+$("btn-save-exit").addEventListener("click", () => {
+  stopTimer();
+  persistProgress();
+  showView("start");
+  initStartScreen();
+});
+$("btn-submit-top").addEventListener("click", submitDrill);
+$("btn-submit-last").addEventListener("click", submitDrill);
+
+$("btn-retry-wrong").addEventListener("click", () => {
+  if (!state.lastReport) return;
+  const wrongIds = new Set(state.lastReport.results.filter((r) => !r.g.correct).map((r) => r.q.id));
+  const list = QUESTION_BANK.filter((q) => wrongIds.has(q.id));
+  if (list.length) startNewDrill(list, `Retry Wrong (${list.length})`);
+});
+$("btn-retake-all").addEventListener("click", () => {
+  showView("start");
+  initStartScreen();
+});
+$("btn-export-report").addEventListener("click", () => {
+  if (state.lastReport) downloadJson(state.lastReport, `hard_trap_report_${Date.now()}.json`);
+});
+$("btn-export-hist").addEventListener("click", () => {
+  downloadJson(loadStore().history || [], `hard_trap_history_${Date.now()}.json`);
+});
+$("btn-clear-hist").addEventListener("click", () => {
+  if (!confirm("Clear local Hard Trap Drill history?")) return;
+  const s = loadStore();
+  s.history = [];
+  saveStore(s);
+  renderHistory();
+});
+
+document.querySelectorAll("#review-filters .chip").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#review-filters .chip").forEach((c) => c.classList.remove("active"));
+    btn.classList.add("active");
+    if (state.lastReport) renderReviewList(state.lastReport, btn.dataset.filter);
+  });
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && state.screen === "exam" && state.mode === "strict" && state.focusWarn) {
+    state.tabSwitches++;
+    persistProgress();
+  } else if (!document.hidden && state.screen === "exam" && state.mode === "strict" && state.focusWarn && state.tabSwitches > 0) {
+    const al = $("focus-alert");
+    al.innerHTML = `<strong>Focus Alert:</strong> You left the exam tab (count: <strong>${state.tabSwitches}</strong>). On the real certification exam, stay in one uninterrupted Chrome window.`;
+    al.classList.remove("hidden");
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (state.screen !== "exam") return;
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
+  if (e.key === "ArrowLeft" && state.idx > 0) { state.idx--; persistProgress(); renderQuestion(); }
+  else if (e.key === "ArrowRight" && state.idx < state.items.length - 1) { state.idx++; persistProgress(); renderQuestion(); }
+  else if (e.key.toLowerCase() === "f") { $("btn-flag").click(); }
+});
+
+initStartScreen();
+</script>
+</body>
+</html>

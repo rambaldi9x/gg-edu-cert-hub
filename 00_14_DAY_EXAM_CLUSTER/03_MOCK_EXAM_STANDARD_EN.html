@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Mock Exam — Gemini Certified Educator (en-US)</title>
+<style>
+  :root {
+    --bg: #f3f5fa;
+    --surface: #ffffff;
+    --text: #182230;
+    --muted: #5b6677;
+    --border: #dfe4ec;
+    --primary: #1a73e8;
+    --primary-dark: #1557b0;
+    --primary-soft: #e8f0fe;
+    --ok: #137333;
+    --ok-bg: #e6f4ea;
+    --warn: #b06000;
+    --warn-bg: #fef7e0;
+    --bad: #c5221f;
+    --bad-bg: #fce8e6;
+    --flag: #d97706;
+    --flag-bg: #fffbeb;
+    --radius: 14px;
+    --shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .hidden { display: none !important; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+  header.hero {
+    background: linear-gradient(135deg, #174ea6 0%, #1a73e8 60%, #1e8e3e 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  header.hero h1 { margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -0.01em; }
+  header.hero p { margin: 0; opacity: 0.94; font-size: 0.95rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .meta-box {
+    background: #f8fafd;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .meta-box .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .meta-box .v { font-size: 1.02rem; font-weight: 700; margin-top: 3px; }
+  .section-title { font-size: 1rem; font-weight: 700; margin: 18px 0 10px; }
+  .check-list { display: flex; flex-direction: column; gap: 10px; }
+  .check-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fbfcfe;
+    cursor: pointer;
+    font-size: 0.93rem;
+  }
+  .check-item input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--primary); }
+  .opt-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    margin: 10px 0 6px;
+    font-size: 0.92rem;
+  }
+  .opt-row label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .opt-row input { width: 16px; height: 16px; accent-color: var(--primary); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-secondary { background: #edf1f7; color: var(--text); }
+  .btn-secondary:hover:not(:disabled) { background: #dfe6f0; }
+  .btn-flag { background: var(--flag-bg); color: var(--flag); border: 1px solid #fcd34d; }
+  .btn-flag.active { background: #f59e0b; color: #fff; border-color: #d97706; }
+  .btn-danger { background: var(--bad-bg); color: var(--bad); }
+  .btn-ok { background: var(--ok); color: #fff; }
+  .btn-ok:hover:not(:disabled) { background: #0f5c28; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+
+  /* Exam Layout */
+  .exam-topbar {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #eef2f7;
+    color: var(--text);
+  }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.flag { background: var(--flag-bg); color: var(--flag); }
+  .pill.primary { background: var(--primary-soft); color: var(--primary-dark); }
+  .exam-layout {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .exam-layout { grid-template-columns: 1fr; }
+  }
+  .q-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+  .badge.multi { background: #f3e8ff; color: #6b21a8; }
+  .badge.tf { background: #e0f2fe; color: #075985; }
+  .q-stem {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin: 0 0 18px;
+    color: #101828;
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    text-align: left;
+    font-size: 0.96rem;
+    color: var(--text);
+  }
+  .option:hover { border-color: #93c5fd; background: #f7fbff; }
+  .option.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .option .letter {
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.86rem;
+    background: #eef2f7;
+    color: var(--text);
+  }
+  .option.selected .letter { background: var(--primary); color: #fff; }
+  .q-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-card { position: sticky; top: 82px; }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .nav-btn {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+  }
+  .nav-btn.answered { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary-dark); }
+  .nav-btn.flagged { border-color: #f59e0b; background: var(--flag-bg); color: var(--flag); }
+  .nav-btn.answered.flagged { box-shadow: inset 0 -3px 0 #f59e0b; background: var(--primary-soft); color: var(--primary-dark); }
+  .nav-btn.current { outline: 2px solid #101828; outline-offset: 1px; font-weight: 800; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; border: 1px solid var(--border); }
+  .dot.ans { background: var(--primary-soft); border-color: #93c5fd; }
+  .dot.flg { background: var(--flag-bg); border-color: #f59e0b; }
+
+  .banner {
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+    border: 1px solid transparent;
+  }
+  .banner.warn { background: var(--warn-bg); color: var(--warn); border-color: #fde68a; }
+  .banner.info { background: var(--primary-soft); color: var(--primary-dark); border-color: #bfdbfe; }
+  .banner.bad { background: var(--bad-bg); color: var(--bad); border-color: #fecaca; }
+  .banner.ok { background: var(--ok-bg); color: var(--ok); border-color: #bbf7d0; }
+
+  /* Results */
+  .result-hero {
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    border: 2px solid transparent;
+  }
+  .result-hero.pass { background: var(--ok-bg); border-color: #86efac; color: #0b461f; }
+  .result-hero.fail { background: var(--bad-bg); border-color: #fca5a5; color: #7f1d1d; }
+  .result-hero h2 { margin: 0 0 6px; font-size: 1.35rem; }
+  .domain-row { margin-bottom: 12px; }
+  .domain-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+  .bar-track { height: 10px; background: #e8edf4; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+  .bar-fill.good { background: #1e8e3e; }
+  .bar-fill.low { background: #d93025; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 17px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .rev-card.ok { border-left-color: var(--ok); }
+  .rev-card.bad { border-left-color: var(--bad); }
+  .rev-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 0.8rem; color: var(--muted); }
+  .rev-opts { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+  .rev-opts li { padding: 7px 10px; border-radius: 8px; border: 1px solid #edf0f5; background: #fafbfd; }
+  .rev-opts li.is-correct { background: var(--ok-bg); border-color: #86efac; color: #0f4c24; font-weight: 600; }
+  .rev-opts li.is-wrong { background: var(--bad-bg); border-color: #fca5a5; color: #8c1d18; }
+  .rationale {
+    background: #f8fafd;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 0.89rem;
+    margin-top: 8px;
+  }
+  .rationale .vi { margin-top: 5px; color: #334155; }
+  table.hist { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
+  table.hist th, table.hist td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  table.hist th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+  .modal {
+    background: #fff;
+    border-radius: var(--radius);
+    max-width: 480px;
+    width: 100%;
+    padding: 22px 24px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+  }
+  .modal h3 { margin: 0 0 8px; }
+  .modal p { margin: 0 0 12px; font-size: 0.94rem; color: var(--muted); }
+  .small { font-size: 0.84rem; color: var(--muted); }
+  .kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    font-size: 0.78rem;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #f8fafc;
+    font-family: ui-monospace, monospace;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <h1>Standard Mock Exam — Gemini Certified Educator (en-US)</h1>
+    <p>Offline simulation built strictly to match the official 37-question Google for Education exam format, rules, and English language requirement.</p>
+  </header>
+
+  <!-- START SCREEN -->
+  <section id="view-start">
+    <div id="resume-banner" class="banner info hidden">
+      <strong>In-progress exam found!</strong> You can resume your previous sitting where you left off or discard it to start fresh.
+      <div class="actions" style="margin-top:10px;">
+        <button class="btn btn-primary" id="btn-resume">Resume Sitting</button>
+        <button class="btn btn-danger" id="btn-discard">Discard Saved Sitting</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="meta-grid">
+        <div class="meta-box"><div class="k">Candidate</div><div class="v">Điền Văn Công</div></div>
+        <div class="meta-box"><div class="k">Registered Exam</div><div class="v">Gemini Educator (en-US)</div></div>
+        <div class="meta-box"><div class="k">Registration / Deadline</div><div class="v">#3029387 · Jan 10, 2027</div></div>
+        <div class="meta-box"><div class="k">Format &amp; Items</div><div class="v">37 Qs (29 SC · 5 T/F · 3 Multi)</div></div>
+        <div class="meta-box"><div class="k">Time Policy</div><div class="v">No Hard Limit · 1 Sitting</div></div>
+        <div class="meta-box"><div class="k">Pass / Safe Target</div><div class="v">≥ 80% (30/37) · Safe 33/37</div></div>
+      </div>
+
+      <div class="banner warn">
+        <strong>Notice:</strong> This is an independent <strong>practice simulation</strong> created for exam preparation inside your 14-day window (Dec 27, 2026 – Jan 10, 2027). The official certification exam must be taken independently on <code>educertifications.google</code> in compliance with Google's Exam Terms &amp; NDA.
+      </div>
+
+      <div class="section-title">1. Exam Settings</div>
+      <div class="opt-row">
+        <label><input type="checkbox" id="opt-shuffle-q"> Shuffle question order (recommended for Attempt 2)</label>
+        <label><input type="checkbox" id="opt-shuffle-opt"> Shuffle answer choices (keeps True/False fixed)</label>
+        <label><input type="checkbox" id="opt-pacing" checked> 60-minute pacing reminder (no auto-submit)</label>
+        <label><input type="checkbox" id="opt-focus-warn" checked> Warn on tab/window switch</label>
+      </div>
+
+      <div class="section-title">2. Candidate Readiness Gate (required to unlock exam)</div>
+      <div class="check-list">
+        <label class="check-item"><input type="checkbox" class="gate-cb"> <span>I understand this mock exam is strictly in <strong>English (en-US)</strong> to mirror my registered official exam language.</span></label>
+        <label class="check-item"><input type="checkbox" class="gate-cb"> <span>I will complete all <strong>37 questions in a single continuous sitting</strong> without translation tools, notes, or AI assistance.</span></label>
+        <label class="check-item"><input type="checkbox" class="gate-cb"> <span>I understand that <strong>correct answers, scores, and rationales remain hidden</strong> until I submit the complete exam.</span></label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-start" disabled>Start Standard 37-Question Exam</button>
+        <span class="small">Keyboard shortcuts during exam: <span class="kbd">←</span> <span class="kbd">→</span> navigate · <span class="kbd">F</span> flag</span>
+      </div>
+    </div>
+
+    <div class="card" id="history-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h3 style="margin:0;">Attempt History (Stored Locally)</h3>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary" id="btn-export-hist" style="padding:7px 12px;font-size:0.84rem;">Export JSON</button>
+          <button class="btn btn-danger" id="btn-clear-hist" style="padding:7px 12px;font-size:0.84rem;">Clear History</button>
+        </div>
+      </div>
+      <div id="history-body" class="small" style="margin-top:8px;">No completed attempts yet.</div>
+    </div>
+  </section>
+
+  <!-- EXAM SCREEN -->
+  <section id="view-exam" class="hidden">
+    <div id="pacing-banner" class="banner warn hidden">
+      <strong>60-minute pacing reminder:</strong> You have passed 60 minutes. Like the official Gemini Educator exam, there is <strong>no forced countdown auto-submit</strong> — review flagged items calmly and submit when ready.
+    </div>
+    <div id="focus-banner" class="banner bad hidden">
+      <strong>Single-sitting reminder:</strong> Tab/window focus left <span id="focus-count-inline">0</span> time(s). During the real exam, keep a single Chrome window open until you submit.
+    </div>
+
+    <div class="exam-topbar">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span class="pill primary" id="stat-mode">Standard Full Exam</span>
+        <span class="pill" id="stat-progress">0 / 37 answered</span>
+        <span class="pill flag" id="stat-flagged">0 flagged</span>
+        <span class="pill" id="stat-timer">⏱ 00:00</span>
+      </div>
+      <button class="btn btn-ok" id="btn-open-submit">Submit Exam</button>
+    </div>
+
+    <div class="exam-layout">
+      <div class="card">
+        <div class="q-head">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <strong id="q-number">Question 1 of 37</strong>
+            <span class="badge" id="q-type-badge">Single Choice</span>
+          </div>
+          <button class="btn btn-flag" id="btn-flag" style="padding:7px 13px;font-size:0.85rem;">⚑ Flag for Review</button>
+        </div>
+        <p class="q-stem" id="q-stem"></p>
+        <div id="q-hint" class="small hidden" style="margin:-10px 0 12px;color:#6b21a8;font-weight:600;"></div>
+        <div class="options" id="q-options"></div>
+        <div class="q-footer">
+          <button class="btn btn-secondary" id="btn-prev">← Previous</button>
+          <span class="small" id="q-status-note">Select an answer to continue</span>
+          <button class="btn btn-primary" id="btn-next">Next →</button>
+        </div>
+      </div>
+
+      <aside class="card nav-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:0.93rem;">Question Navigator</strong>
+          <span class="small" id="nav-unanswered">37 left</span>
+        </div>
+        <div class="nav-grid" id="nav-grid"></div>
+        <div class="legend">
+          <span><i class="dot"></i> Unanswered</span>
+          <span><i class="dot ans"></i> Answered</span>
+          <span><i class="dot flg"></i> Flagged</span>
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn-secondary" id="btn-jump-unans" style="padding:8px 10px;font-size:0.83rem;">Next Unanswered</button>
+          <button class="btn btn-secondary" id="btn-jump-flag" style="padding:8px 10px;font-size:0.83rem;">Next Flagged</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="view-results" class="hidden">
+    <div id="result-hero" class="result-hero">
+      <h2 id="res-title"></h2>
+      <p id="res-subtitle" style="margin:0;font-size:0.96rem;"></p>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box"><div class="k">Final Score</div><div class="v" id="res-score">—</div></div>
+      <div class="meta-box"><div class="k">Percentage</div><div class="v" id="res-pct">—</div></div>
+      <div class="meta-box"><div class="k">Elapsed Time</div><div class="v" id="res-time">—</div></div>
+      <div class="meta-box"><div class="k">Focus Switches</div><div class="v" id="res-switches">—</div></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;">Domain Mastery Breakdown (Target ≥ 80% per domain)</h3>
+      <div id="domain-bars"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-retry-wrong">Retry Wrong Questions Only</button>
+        <button class="btn btn-secondary" id="btn-new-exam">Back to Exam Setup</button>
+        <button class="btn btn-secondary" id="btn-export-report">Export Score Report (JSON)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;">Detailed Answer Review (EN + VI takeaway)</h3>
+      <div class="tabs" id="review-tabs">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="wrong">Incorrect Only</button>
+        <button class="tab" data-filter="flagged">Flagged Only</button>
+        <button class="tab" data-filter="correct">Correct Only</button>
+      </div>
+      <div id="review-list"></div>
+    </div>
+  </section>
+</div>
+
+<!-- SUBMIT CONFIRM MODAL -->
+<div id="submit-modal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3>Submit Exam?</h3>
+    <p id="submit-modal-text"></p>
+    <div id="submit-modal-warn" class="banner warn hidden" style="margin-bottom:14px;"></div>
+    <div class="actions" style="justify-content:flex-end;margin-top:8px;">
+      <button class="btn btn-secondary" id="btn-cancel-submit">Return to Exam</button>
+      <button class="btn btn-ok" id="btn-confirm-submit">Confirm &amp; Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_HISTORY = "gg_cer_std_mock_en_v1_history";
+  const STORAGE_PROGRESS = "gg_cer_std_mock_en_v1_progress";
+
+  const DOMAINS = {
+    D1: "D1. GenAI Foundations & Limitations",
+    D2: "D2. Prompting & Iteration (PARTS)",
+    D3: "D3. Gemini App, Gems & Productivity",
+    D4: "D4. NotebookLM (Source-Grounded AI)",
+    D5: "D5. Data Privacy & Workspace for Edu",
+    D6: "D6. Responsible AI & Academic Integrity"
+  };
+
+  // 37 Original Standard Mock Exam Items (29 Single Choice, 5 True/False, 3 Select TWO)
+  const BANK = [
+    {
+      "id": "E01",
+      "domain": "D1",
+      "type": "single",
+      "stem": "A teacher is explaining generative AI to colleagues who have only used traditional grading spreadsheets. Which description best distinguishes generative AI from rule-based software?",
+      "options": [
+        "Generative AI only works offline and stores fixed answers inside local tables.",
+        "Generative AI learns statistical patterns from large datasets to produce new content such as text, images, or code rather than only executing hard-coded rules.",
+        "Generative AI guarantees factual accuracy on every response because it relies on deterministic formulas.",
+        "Generative AI can only sort, filter, and calculate numerical data."
+      ],
+      "answer": [
+        1
+      ],
+      "en": "Generative AI models learn patterns across training data to synthesize novel outputs, unlike rule-based systems that execute rigid if/then instructions.",
+      "vi": "GenAI học mẫu từ dữ liệu lớn để tạo nội dung mới thay vì chỉ chạy quy tắc cố định."
+    },
+    {
+      "id": "E02",
+      "domain": "D1",
+      "type": "single",
+      "stem": "Which statement most accurately explains how a large language model (LLM) such as Gemini constructs a paragraph in response to a prompt?",
+      "options": [
+        "It searches a static encyclopedia and pastes an exact matching entry word for word.",
+        "It forwards every teacher prompt to a live Google specialist who drafts the reply.",
+        "It randomly selects vocabulary words from a dictionary without considering context.",
+        "It sequentially predicts the most likely next tokens based on the input context and patterns learned during training."
+      ],
+      "answer": [
+        3
+      ],
+      "en": "LLMs generate text probabilistically one token at a time given the context window, which enables fluent prose while also creating the risk of plausible-sounding errors.",
+      "vi": "LLM dự đoán tuần tự các token tiếp theo theo ngữ cảnh, không phải tra cứu nguyên văn."
+    },
+    {
+      "id": "E03",
+      "domain": "D1",
+      "type": "single",
+      "stem": "While drafting a history handout, Gemini confidently cites a 1968 treaty and author name that do not actually exist. What is this limitation called?",
+      "options": [
+        "Data encryption",
+        "Phishing",
+        "Hallucination",
+        "Multimodal parsing"
+      ],
+      "answer": [
+        2
+      ],
+      "en": "A hallucination occurs when an AI model generates fabricated, inaccurate, or unsupported details presented with confident tone.",
+      "vi": "Ảo giác AI (hallucination): bịa thông tin/nguồn nghe rất thuyết phục nhưng không có thật."
+    },
+    {
+      "id": "E04",
+      "domain": "D1",
+      "type": "tf",
+      "stem": "True or False: Google for Education's core philosophy is that generative AI tools should eventually replace teachers' professional judgment in grading, feedback, and mentoring students.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        1
+      ],
+      "en": "False. AI is designed to augment—not replace—educators, freeing time for human connection, pedagogical judgment, and final oversight.",
+      "vi": "Sai — triết lý cốt lõi là augment, not replace (hỗ trợ chứ không thay thế giáo viên)."
+    },
+    {
+      "id": "E05",
+      "domain": "D1",
+      "type": "single",
+      "stem": "An educator uploads a photo of a handwritten lab diagram alongside a text question and asks Gemini to identify which steps are missing. Which capability makes this possible?",
+      "options": [
+        "Multimodality",
+        "Monolingual caching",
+        "Static indexing",
+        "Lossless compression"
+      ],
+      "answer": [
+        0
+      ],
+      "en": "Multimodal AI models can interpret and combine multiple input types—such as text, images, PDFs, audio, and code—in the same workflow.",
+      "vi": "Multimodality (đa phương thức): xử lý đồng thời chữ, ảnh, PDF, âm thanh, code."
+    },
+    {
+      "id": "E06",
+      "domain": "D1",
+      "type": "single",
+      "stem": "Why might an AI-generated list of 'influential scientists' repeatedly emphasize figures from only one region or demographic group?",
+      "options": [
+        "Because the educator typed the prompt too slowly.",
+        "Because Chrome automatically removes international names.",
+        "Because LLMs cannot store more than ten names at once.",
+        "Because training data can reflect historical imbalances or underrepresentation, producing bias in outputs."
+      ],
+      "answer": [
+        3
+      ],
+      "en": "AI bias often stems from skewed, incomplete, or historically imbalanced training data; educators should inspect outputs for diverse perspectives.",
+      "vi": "Bias (thiên kiến) phát sinh từ dữ liệu huấn luyện mất cân bằng hoặc thiếu đa dạng."
+    },
+    {
+      "id": "E07",
+      "domain": "D2",
+      "type": "single",
+      "stem": "In Google's PARTS prompting framework, what do the five letters stand for?",
+      "options": [
+        "Plan, Analyze, Review, Test, Submit",
+        "Privacy, Accuracy, Reliability, Tone, Safety",
+        "Persona, Aim, Recipients, Theme, Structure",
+        "Prompt, Audience, Rubric, Topic, Summary"
+      ],
+      "answer": [
+        2
+      ],
+      "en": "PARTS stands for Persona (role), Aim (task/goal), Recipients (audience), Theme (tone, constraints, focus), and Structure (output format).",
+      "vi": "PARTS = Persona, Aim, Recipients, Theme, Structure."
+    },
+    {
+      "id": "E08",
+      "domain": "D2",
+      "type": "single",
+      "stem": "A teacher writes: 'Act as a veteran Grade 7 science coach. Design a 15-minute warm-up activity on ecosystems for English Language Learners (A2 level) using a friendly, encouraging tone. Output as a numbered list with timings.' Which part of the prompt represents the 'Recipients'?",
+      "options": [
+        "For English Language Learners (A2 level)",
+        "Act as a veteran Grade 7 science coach",
+        "Design a 15-minute warm-up activity on ecosystems",
+        "Output as a numbered list with timings"
+      ],
+      "answer": [
+        0
+      ],
+      "en": "Recipients define who the output is for (e.g., grade level, reading level, language proficiency), helping the AI calibrate vocabulary and rigor.",
+      "vi": "Recipients chỉ rõ đối tượng học sinh (lớp, trình độ, ESL...)."
+    },
+    {
+      "id": "E09",
+      "domain": "D2",
+      "type": "single",
+      "stem": "Which revision best improves the vague prompt: 'Make a rubric for my essay'?",
+      "options": [
+        "Make a better rubric for my essay right now.",
+        "Make a rubric for my essay please thank you.",
+        "Make a rubric and include all my students' full names and grades.",
+        "I am a Grade 10 literature teacher. Create an analytic rubric for a 600-word persuasive essay with 4 criteria (Claim, Evidence, Organization, Mechanics) and 4 performance levels formatted as a table."
+      ],
+      "answer": [
+        3
+      ],
+      "en": "Adding role, essay context, specific criteria, performance levels, and table format applies PARTS and yields immediately usable classroom output without exposing PII.",
+      "vi": "Cụ thể hóa vai trò, ngữ cảnh, tiêu chí và định dạng bảng — không đưa PII học sinh."
+    },
+    {
+      "id": "E10",
+      "domain": "D2",
+      "type": "single",
+      "stem": "Gemini's first draft of a biology exit ticket is far too advanced for struggling readers. What is the BEST next step?",
+      "options": [
+        "Stop using Gemini permanently because it cannot adapt to younger learners.",
+        "Use iterative prompting to ask Gemini to simplify vocabulary to a 5th-grade reading level, shorten sentences, and add one concrete analogy.",
+        "Use the difficult draft anyway so students get used to college vocabulary.",
+        "Open a spreadsheet and delete your Chrome history."
+      ],
+      "answer": [
+        1
+      ],
+      "en": "Iterative prompting—refining the response through targeted follow-up turns—is standard best practice for aligning AI output to learner needs.",
+      "vi": "Iterative prompting (hỏi lặp tinh chỉnh) giúp điều chỉnh kết quả sát trình độ lớp."
+    },
+    {
+      "id": "E11",
+      "domain": "D2",
+      "type": "multi",
+      "selectCount": 2,
+      "stem": "Select TWO prompting elements that belong to the 'Theme' or 'Structure' components of the PARTS framework.",
+      "options": [
+        "Specify a warm, supportive tone appropriate for parent communication.",
+        "State your role as a middle school instructional coach.",
+        "Format the final lesson plan as a 3-column Markdown table with Time, Activity, and Materials.",
+        "Describe your target learners as Grade 6 beginners."
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "en": "Tone/style/constraints belong to Theme, and output format such as a 3-column table belongs to Structure. Role and target learner descriptions belong to Persona and Recipients.",
+      "vi": "Giọng văn thuộc Theme; định dạng bảng 3 cột thuộc Structure."
+    },
+    {
+      "id": "E12",
+      "domain": "D2",
+      "type": "single",
+      "stem": "A teacher wants Gemini to help students practice critical thinking on causes of the Industrial Revolution instead of giving them finished answers. Which prompt design is MOST effective?",
+      "options": [
+        "Write a complete 5-paragraph essay on the Industrial Revolution so students can memorize it.",
+        "List 50 dates from the 18th century with no explanations.",
+        "Act as a Socratic tutor. Ask one guiding question at a time, wait for the student's response, give brief feedback, and offer hints instead of revealing the final answer immediately.",
+        "Tell students they got the answer wrong regardless of what they type."
+      ],
+      "answer": [
+        2
+      ],
+      "en": "Socratic tutoring prompts instruct the AI to guide reasoning through questions, hints, and feedback—supporting deeper learning rather than doing the work.",
+      "vi": "Prompt gia sư Socratic đặt câu hỏi gợi mở từng bước thay vì giải hộ."
+    },
+    {
+      "id": "E13",
+      "domain": "D2",
+      "type": "tf",
+      "stem": "True or False: In iterative prompting, you should always include your entire previous conversation history again manually in a brand-new chat rather than replying within the same conversation thread.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        1
+      ],
+      "en": "False. Replying within the same thread preserves context automatically, allowing efficient step-by-step refinement.",
+      "vi": "Sai — tiếp tục hỏi trong cùng hội thoại giúp AI giữ ngữ cảnh để tinh chỉnh nhanh hơn."
+    },
+    {
+      "id": "E14",
+      "domain": "D3",
+      "type": "single",
+      "stem": "A Grade 9 physics teacher wants a reusable AI assistant that ALWAYS follows strict instructions (act as a patient lab-safety coach, never give direct calculation answers, ask units first) across the entire semester without re-pasting instructions every time. Which Gemini feature fits BEST?",
+      "options": [
+        "Google Calendar",
+        "Chrome Bookmarks",
+        "YouTube Music",
+        "Gems"
+      ],
+      "answer": [
+        3
+      ],
+      "en": "Gems let educators save custom, reusable instructions so an AI assistant consistently behaves according to a specific pedagogical role.",
+      "vi": "Gems lưu hướng dẫn cố định để tái sử dụng trợ lý AI nhiều lần suốt học kỳ."
+    },
+    {
+      "id": "E15",
+      "domain": "D3",
+      "type": "single",
+      "stem": "An educator wants to co-edit a lengthy unit plan side by side with Gemini—highlighting just one paragraph to make it more interactive while keeping the rest of the draft intact. Which feature is MOST suitable?",
+      "options": [
+        "Gemini Canvas",
+        "Google Tasks",
+        "Google Forms Quizzes",
+        "Google Street View"
+      ],
+      "answer": [
+        0
+      ],
+      "en": "Gemini Canvas provides an interactive split-screen workspace ideal for drafting, revising specific sections, and iterating on documents or code.",
+      "vi": "Gemini Canvas hỗ trợ soạn thảo và chỉnh sửa từng đoạn song song rất trực quan."
+    },
+    {
+      "id": "E16",
+      "domain": "D3",
+      "type": "single",
+      "stem": "A curriculum team needs an AI-assisted multi-step web exploration that gathers and synthesizes current open educational resources into a structured briefing with links to review. Which feature is designed for this workflow?",
+      "options": [
+        "Google Keep checklists",
+        "Gmail vacation responder",
+        "Deep Research",
+        "Google Slides transitions"
+      ],
+      "answer": [
+        2
+      ],
+      "en": "Deep Research performs multi-step online research, compiling structured summaries with source links for educators to inspect and verify.",
+      "vi": "Deep Research nghiên cứu web nhiều bước và tổng hợp báo cáo kèm nguồn."
+    },
+    {
+      "id": "E17",
+      "domain": "D3",
+      "type": "single",
+      "stem": "A teacher has one reading passage and needs three versions for mixed-ability learners: a scaffolded summary with a glossary, an on-level text, and an extension challenge with analytical questions. How can Gemini help most effectively?",
+      "options": [
+        "Assign the exact same dense text to everyone and skip vocabulary support.",
+        "Ask Gemini to generate three differentiated versions of the passage in one structured output, clearly noting the target reading level and support features for each.",
+        "Ask Gemini to guess each student's reading score based on their first name.",
+        "Use Gemini only to change the font color to blue."
+      ],
+      "answer": [
+        1
+      ],
+      "en": "Gemini excels at rapid differentiation—creating tiered readings, glossaries, and extension prompts that the teacher reviews and adapts for the class.",
+      "vi": "Phân hóa 3 mức (hỗ trợ / chuẩn / nâng cao) + bảng từ vựng giúp đáp ứng lớp đa trình độ."
+    },
+    {
+      "id": "E18",
+      "domain": "D3",
+      "type": "single",
+      "stem": "A teacher wants to create a 5-question formative quiz with plausible distractors and short feedback notes to check comprehension right after a lesson on fractions. Which workflow is MOST appropriate?",
+      "options": [
+        "Copy the generated quiz directly into the exam without checking the math solutions.",
+        "Ask Gemini to invent random unrelated trivia questions.",
+        "Post the quiz publicly with student email addresses included.",
+        "Prompt Gemini with grade level, exact learning objective, and format requirements, then review every math answer and distractor before sharing with students."
+      ],
+      "answer": [
+        3
+      ],
+      "en": "Always specify the objective and level, then verify every calculation and answer key before using AI-generated formative assessments.",
+      "vi": "Nêu rõ mục tiêu học tập & lớp, nhưng luôn tự kiểm chứng lại đáp án trước khi phát."
+    },
+    {
+      "id": "E19",
+      "domain": "D3",
+      "type": "single",
+      "stem": "Several families in a diverse classroom speak different home languages. How can an educator responsibly use Gemini to improve parent communication?",
+      "options": [
+        "Draft a clear, jargon-free update (without student PII) and translate it into needed languages, then verify clarity and respectful tone before sending.",
+        "Include confidential disciplinary records inside the translation prompt on a personal account.",
+        "Assume machine translations never lose nuance or cultural tone.",
+        "Send automated messages in English only and ignore family language barriers."
+      ],
+      "answer": [
+        0
+      ],
+      "en": "AI translation speeds up inclusive family outreach when prompts remove personal identifiers and teachers review tone and accuracy.",
+      "vi": "Dùng AI dịch thông báo chung (đã bỏ PII), rà lại sắc thái và độ chính xác trước khi gửi."
+    },
+    {
+      "id": "E20",
+      "domain": "D3",
+      "type": "tf",
+      "stem": "True or False: When preparing for the Gemini Certified Educator exam, you must master paid enterprise-only Workspace add-on administration settings to pass the core scored items.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        1
+      ],
+      "en": "False. The exam primarily assesses foundational generative AI concepts, responsible use, and core free features of Gemini and NotebookLM.",
+      "vi": "Sai — trọng tâm đề thi là các tính năng miễn phí của Gemini, NotebookLM và sử dụng AI có trách nhiệm."
+    },
+    {
+      "id": "E21",
+      "domain": "D3",
+      "type": "multi",
+      "selectCount": 2,
+      "stem": "Select TWO appropriate, time-saving classroom uses of the free Gemini app for a K-12 educator.",
+      "options": [
+        "Automatically assigning final report-card grades without reading student work.",
+        "Brainstorming real-world project hooks and discussion prompts aligned to a curriculum standard.",
+        "Pasting a CSV containing student home addresses, birthdates, and health notes to generate labels.",
+        "Drafting a starter analytic rubric that the teacher reviews and customizes before grading."
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "en": "Brainstorming hooks and drafting editable rubrics save prep time while keeping the educator in control. Automated final grading without review and pasting PII are unsafe practices.",
+      "vi": "Brainstorm hoạt động mở đầu & nháp rubric (để giáo viên chỉnh sửa) là cách dùng chuẩn."
+    },
+    {
+      "id": "E22",
+      "domain": "D4",
+      "type": "single",
+      "stem": "A teacher uploads 8 curriculum PDFs and 3 school policy documents and wants answers STRICTLY grounded in those files with clickable citations to exact passages, minimizing hallucinations. Which tool is BEST?",
+      "options": [
+        "Google Drawings",
+        "YouTube Shorts",
+        "NotebookLM",
+        "Google Calendar"
+      ],
+      "answer": [
+        2
+      ],
+      "en": "NotebookLM is purpose-built as a source-grounded research and study assistant that answers from uploaded sources with inline citations.",
+      "vi": "NotebookLM bám sát đúng tài liệu bạn tải lên và kèm trích dẫn nội tuyến."
+    },
+    {
+      "id": "E23",
+      "domain": "D4",
+      "type": "single",
+      "stem": "Several students learn best by listening while commuting. Which NotebookLM feature transforms uploaded lecture notes and readings into a conversational two-host podcast discussion?",
+      "options": [
+        "Conditional Formatting",
+        "Smart Compose",
+        "Pivot Tables",
+        "Audio Overview"
+      ],
+      "answer": [
+        3
+      ],
+      "en": "Audio Overview generates an engaging spoken dialogue summarizing key themes from the uploaded notebook sources.",
+      "vi": "Audio Overview tạo bản podcast đối thoại 2 người dẫn từ tài liệu tải lên."
+    },
+    {
+      "id": "E24",
+      "domain": "D4",
+      "type": "single",
+      "stem": "A visual learner wants to quickly see how major concepts connect across five uploaded history chapters inside NotebookLM. Which feature directly addresses this need?",
+      "options": [
+        "Mail Merge",
+        "Mind Map",
+        "Find and Replace",
+        "Filter Views"
+      ],
+      "answer": [
+        1
+      ],
+      "en": "NotebookLM's Mind Map creates an interactive visual diagram of topics and subtopics drawn from the uploaded sources.",
+      "vi": "Mind Map tạo sơ đồ tư duy tương tác trực quan hóa cấu trúc kiến thức trong nguồn."
+    },
+    {
+      "id": "E25",
+      "domain": "D4",
+      "type": "single",
+      "stem": "Why should a teacher double-check inline citations in NotebookLM even though it is source-grounded?",
+      "options": [
+        "Because educators should always verify that summaries accurately reflect the original source context without omitting important nuance.",
+        "Because inline citations are actually ads from external websites.",
+        "Because NotebookLM deletes the original PDFs immediately after answering.",
+        "Because citations only work on Saturdays."
+      ],
+      "answer": [
+        0
+      ],
+      "en": "Source grounding greatly reduces hallucinations, yet human verification ensures nuance, exceptions, and exact wording match the original document.",
+      "vi": "Dù giảm mạnh ảo giác, vẫn cần bấm kiểm tra trích dẫn để chắc chắn không mất ngữ cảnh quan trọng."
+    },
+    {
+      "id": "E26",
+      "domain": "D4",
+      "type": "single",
+      "stem": "A department chair wants to onboard new teachers using a 45-page faculty handbook. After uploading the PDF to NotebookLM, what is a high-value deliverable it can quickly produce from that source?",
+      "options": [
+        "An automatic payroll bank transfer.",
+        "A verified replacement for the school's legal counsel.",
+        "A structured FAQ, Briefing Doc, or Study Guide summarizing key procedures with citations back to handbook sections.",
+        "A password list for all student accounts."
+      ],
+      "answer": [
+        2
+      ],
+      "en": "NotebookLM can rapidly synthesize uploaded documents into FAQs, Briefing Docs, and Study Guides anchored to the original pages.",
+      "vi": "NotebookLM tạo nhanh FAQ, Briefing Doc, Study Guide bám sát sổ tay gốc."
+    },
+    {
+      "id": "E27",
+      "domain": "D4",
+      "type": "tf",
+      "stem": "True or False: Unlike a general web chatbot, NotebookLM prioritizes the specific sources you upload to a notebook rather than pulling unverified answers from across the open web.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        0
+      ],
+      "en": "True. NotebookLM grounds its responses and citations primarily in the user's selected notebook sources, keeping answers tightly scoped and verifiable.",
+      "vi": "Đúng — NotebookLM tập trung trả lời từ đúng bộ nguồn đã chọn trong notebook."
+    },
+    {
+      "id": "E28",
+      "domain": "D5",
+      "type": "single",
+      "stem": "Which data-protection statement accurately describes Gemini used inside a school-managed Google Workspace for Education account?",
+      "options": [
+        "Student and teacher prompts are sold publicly to advertisers.",
+        "Every chat transcript is automatically posted to Google Search.",
+        "Privacy protections only apply when the Wi-Fi is turned off.",
+        "Prompts and uploaded data are NOT used to train AI models and are NOT reviewed by human reviewers, supporting compliance with education privacy standards such as FERPA/COPPA."
+      ],
+      "answer": [
+        3
+      ],
+      "en": "Google Workspace for Education provides enterprise-grade data protection: data stays private, isn't used to train models, and isn't reviewed by human reviewers.",
+      "vi": "Workspace for Education không dùng prompt để huấn luyện model và không có người đọc lại."
+    },
+    {
+      "id": "E29",
+      "domain": "D5",
+      "type": "single",
+      "stem": "A teacher is logged into a PERSONAL Gmail account at home and wants help wording constructive feedback for a student essay. What is the safest way to proceed?",
+      "options": [
+        "Remove all personally identifiable information (PII) and anonymize the excerpt (e.g., use 'Student A') before entering the prompt.",
+        "Paste the student's full name, student ID, home address, and grade history for maximum personalization.",
+        "Upload the entire class gradebook spreadsheet with parent phone numbers.",
+        "Share a public link to the student's health record."
+      ],
+      "answer": [
+        0
+      ],
+      "en": "Consumer/personal accounts follow different data terms than Workspace for Education. Always anonymize work and strip all PII before prompting.",
+      "vi": "Với tài khoản cá nhân, bắt buộc ẩn danh hóa và loại bỏ mọi thông tin định danh (PII)."
+    },
+    {
+      "id": "E30",
+      "domain": "D5",
+      "type": "single",
+      "stem": "Which item below is classified as sensitive PII that educators must NEVER paste into an unapproved personal AI chat?",
+      "options": [
+        "A blank template for a 5-step scientific method worksheet.",
+        "A student's full name paired with IEP accommodations, medical history, and disciplinary notes.",
+        "A general prompt asking for three analogies to explain photosynthesis.",
+        "A list of public holidays for the academic calendar."
+      ],
+      "answer": [
+        1
+      ],
+      "en": "Identifiable student records—names paired with grades, IEP/medical info, addresses, or disciplinary notes—are strictly protected PII.",
+      "vi": "Họ tên kèm hồ sơ IEP, y tế, điểm số, kỷ luật là dữ liệu nhạy cảm PII tuyệt đối không dán."
+    },
+    {
+      "id": "E31",
+      "domain": "D5",
+      "type": "tf",
+      "stem": "True or False: It is safe to assume that every free third-party AI browser extension offered online automatically complies with your school district's student data privacy policy.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": [
+        1
+      ],
+      "en": "False. Educators must only use tools reviewed and approved under their institution's privacy policy and verify how each tool handles data.",
+      "vi": "Sai — chỉ dùng công cụ đã được nhà trường/tổ chức phê duyệt về bảo mật dữ liệu."
+    },
+    {
+      "id": "E32",
+      "domain": "D5",
+      "type": "single",
+      "stem": "A colleague says, 'I pasted my whole class roster and test scores into a personal AI tool to make parent emails faster.' What is the BEST professional response?",
+      "options": [
+        "Ask them to send you the same roster so you can do it too.",
+        "Ignore the privacy issue because the emails sound polite.",
+        "Remind them calmly that personal AI accounts should never receive student PII; suggest using anonymized placeholders or switching to the district's approved Workspace for Education environment.",
+        "Post the roster publicly so parents can edit it themselves."
+      ],
+      "answer": [
+        2
+      ],
+      "en": "Protecting student privacy requires immediate shifting away from PII exposure toward anonymization or institution-approved accounts.",
+      "vi": "Nhắc nhở dùng dữ liệu ẩn danh hoặc chuyển sang tài khoản Workspace for Education đã được duyệt."
+    },
+    {
+      "id": "E33",
+      "domain": "D6",
+      "type": "single",
+      "stem": "What does the principle 'human-in-the-loop' mean when educators integrate Gemini into teaching?",
+      "options": [
+        "Removing teachers from all curriculum decisions once AI is enabled.",
+        "Requiring students to memorize the source code of every LLM.",
+        "Allowing AI to email families automatically whenever a grade changes.",
+        "Treating AI as an assistant whose drafts must be reviewed by the educator for accuracy, bias, pedagogy, and appropriateness—with the human holding final responsibility."
+      ],
+      "answer": [
+        3
+      ],
+      "en": "Human-in-the-loop ensures educators remain accountable decision-makers who verify facts, check fairness, and tailor AI output to real learners.",
+      "vi": "Giáo viên luôn kiểm chứng độ chính xác, thiên kiến, tính sư phạm và chịu trách nhiệm cuối cùng."
+    },
+    {
+      "id": "E34",
+      "domain": "D6",
+      "type": "single",
+      "stem": "An educator uses Gemini to compile statistics for a climate science slide deck. What should the educator do BEFORE presenting the deck to students?",
+      "options": [
+        "Cross-check every key statistic, date, and source claim against trusted primary sources (e.g., peer-reviewed reports or official agencies).",
+        "Present the numbers immediately because AI generates accurate statistics by default.",
+        "Remove all labels from the charts so no one can verify them.",
+        "Ask the exact same chatbot 'Are you sure?' and stop there."
+      ],
+      "answer": [
+        0
+      ],
+      "en": "Asking a chatbot to vouch for itself is unreliable. Always cross-verify factual claims and statistics against authoritative external sources.",
+      "vi": "Luôn kiểm chứng chéo số liệu/mốc thời gian với nguồn uy tín bên ngoài thay vì hỏi lại chatbot."
+    },
+    {
+      "id": "E35",
+      "domain": "D6",
+      "type": "single",
+      "stem": "How can a teacher BEST promote academic integrity while still teaching students AI literacy?",
+      "options": [
+        "Tell students AI does not exist so they never hear about it.",
+        "Set clear classroom norms explaining when AI use is permitted (e.g., brainstorming, feedback, Socratic study) versus prohibited, require transparency/attribution, and emphasize learning process over copy-pasting.",
+        "Give zero guidance and punish students unpredictably.",
+        "Encourage students to submit unedited AI essays as their own original research."
+      ],
+      "answer": [
+        1
+      ],
+      "en": "Clear expectations, transparent citation of AI assistance, and process-focused assignments build ethical AI literacy and protect academic integrity.",
+      "vi": "Quy định rõ khi nào được dùng AI, minh bạch ghi nhận và đánh giá cả quá trình học."
+    },
+    {
+      "id": "E36",
+      "domain": "D6",
+      "type": "single",
+      "stem": "While reviewing an AI-generated story for class reading, a teacher notices all doctors are portrayed as men and all nurses as women. What is the MOST responsible action?",
+      "options": [
+        "Keep it as is because changing AI output wastes time.",
+        "Delete the school's Wi-Fi network.",
+        "Edit the text or re-prompt with inclusive guidance to eliminate gender stereotypes and reflect diverse representation before using it in class.",
+        "Tell students that AI outputs are always culturally neutral."
+      ],
+      "answer": [
+        2
+      ],
+      "en": "Educators actively mitigate bias by reviewing generated media for stereotypes and prompting for balanced, inclusive representation.",
+      "vi": "Chỉnh sửa hoặc re-prompt theo hướng đa dạng, bao trùm để loại bỏ định kiến giới."
+    },
+    {
+      "id": "E37",
+      "domain": "D6",
+      "type": "multi",
+      "selectCount": 2,
+      "stem": "Select TWO practices that align with transparent, responsible AI use in education.",
+      "options": [
+        "Telling students and colleagues openly when AI helped draft starter materials that you then verified and customized.",
+        "Claiming an AI-generated policy report was written entirely by you with zero review.",
+        "Uploading confidential student counseling notes into an unapproved free website.",
+        "Teaching students to critically evaluate AI responses for accuracy, missing context, and bias."
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "en": "Transparency about AI assistance and building students' critical evaluation skills exemplify responsible AI use. Hiding unverified AI work and exposing confidential notes violate ethical norms.",
+      "vi": "Minh bạch khi có hỗ trợ từ AI và rèn tư duy phản biện cho học sinh là chuẩn mực."
+    }
+  ];
+
+  // Runtime state
+  let state = {
+    mode: "full", // "full" | "wrong"
+    items: [],
+    current: 0,
+    answers: {},   // id -> array of original option indices
+    flagged: {},   // id -> true
+    startedAt: 0,
+    elapsedOffset: 0,
+    focusSwitches: 0,
+    pacingEnabled: true,
+    focusWarnEnabled: true,
+    pacingShown: false,
+    timerHandle: null,
+    lastReport: null
+  };
+
+  // DOM helpers
+  const $ = (id) => document.getElementById(id);
+  const views = {
+    start: $("view-start"),
+    exam: $("view-exam"),
+    results: $("view-results")
+  };
+
+  function showView(name) {
+    Object.values(views).forEach(v => v.classList.add("hidden"));
+    views[name].classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function formatTime(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    const pad = n => String(n).padStart(2, "0");
+    return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+  }
+
+  function getElapsedSeconds() {
+    if (!state.startedAt) return state.elapsedOffset;
+    return state.elapsedOffset + Math.floor((Date.now() - state.startedAt) / 1000);
+  }
+
+  function arraysEqualSorted(a, b) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    const sa = a.slice().sort((x, y) => x - y);
+    const sb = b.slice().sort((x, y) => x - y);
+    return sa.every((v, i) => v === sb[i]);
+  }
+
+  function loadHistory() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_HISTORY) || "[]"); }
+    catch { return []; }
+  }
+
+  function saveHistory(list) {
+    localStorage.setItem(STORAGE_HISTORY, JSON.stringify(list));
+  }
+
+  function saveProgress() {
+    const payload = {
+      mode: state.mode,
+      items: state.items,
+      current: state.current,
+      answers: state.answers,
+      flagged: state.flagged,
+      elapsedOffset: getElapsedSeconds(),
+      focusSwitches: state.focusSwitches,
+      pacingEnabled: state.pacingEnabled,
+      focusWarnEnabled: state.focusWarnEnabled,
+      pacingShown: state.pacingShown
+    };
+    localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(payload));
+  }
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_PROGRESS);
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      return p && Array.isArray(p.items) && p.items.length > 0 ? p : null;
+    } catch { return null; }
+  }
+
+  function clearProgress() {
+    localStorage.removeItem(STORAGE_PROGRESS);
+  }
+
+  function renderHistory() {
+    const list = loadHistory();
+    const el = $("history-body");
+    if (!list.length) {
+      el.innerHTML = "No completed attempts yet.";
+      return;
+    }
+    const rows = list.slice().reverse().map((r, idx) => {
+      const status = r.pct >= 89 ? "SAFE PASS" : (r.pct >= 80 ? "PASS" : "REVIEW");
+      const color = r.pct >= 80 ? "var(--ok)" : "var(--bad)";
+      return `<tr>
+        <td>${list.length - idx}</td>
+        <td>${escapeHtml(r.date)}</td>
+        <td>${r.mode === "wrong" ? "Wrong Retry" : "Full 37"}</td>
+        <td><strong>${r.score}/${r.total}</strong> (${r.pct}%)</td>
+        <td style="color:${color};font-weight:700;">${status}</td>
+        <td>${formatTime(r.elapsedSec)}</td>
+      </tr>`;
+    }).join("");
+    el.innerHTML = `<table class="hist"><thead><tr><th>#</th><th>Date</th><th>Mode</th><th>Score</th><th>Status</th><th>Time</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  // Gate checkboxes
+  const gateCbs = Array.from(document.querySelectorAll(".gate-cb"));
+  function updateGate() {
+    $("btn-start").disabled = !gateCbs.every(cb => cb.checked);
+  }
+  gateCbs.forEach(cb => cb.addEventListener("change", updateGate));
+
+  // Build exam item list with option display ordering
+  function prepareItems(sourceList, shuffleQ, shuffleOpt) {
+    const ordered = shuffleQ ? shuffleArray(sourceList) : sourceList.slice();
+    return ordered.map(q => {
+      const indices = q.options.map((_, i) => i);
+      const optionOrder = (shuffleOpt && q.type !== "tf") ? shuffleArray(indices) : indices;
+      return { id: q.id, optionOrder };
+    });
+  }
+
+  function getQuestionById(id) {
+    return BANK.find(q => q.id === id);
+  }
+
+  function startExam(sourceList, mode, opts) {
+    state.mode = mode;
+    state.items = prepareItems(sourceList, opts.shuffleQ, opts.shuffleOpt);
+    state.current = 0;
+    state.answers = {};
+    state.flagged = {};
+    state.startedAt = Date.now();
+    state.elapsedOffset = 0;
+    state.focusSwitches = 0;
+    state.pacingEnabled = opts.pacingEnabled;
+    state.focusWarnEnabled = opts.focusWarnEnabled;
+    state.pacingShown = false;
+
+    $("pacing-banner").classList.add("hidden");
+    $("focus-banner").classList.add("hidden");
+    $("stat-mode").textContent = mode === "wrong" ? `Wrong-Only Retry (${state.items.length})` : "Standard Full Exam";
+
+    saveProgress();
+    startTimer();
+    showView("exam");
+    renderQuestion();
+    renderNavigator();
+    updateTopStats();
+  }
+
+  function resumeExam() {
+    const p = loadProgress();
+    if (!p) return;
+    state.mode = p.mode || "full";
+    state.items = p.items;
+    state.current = Math.min(p.current || 0, p.items.length - 1);
+    state.answers = p.answers || {};
+    state.flagged = p.flagged || {};
+    state.elapsedOffset = p.elapsedOffset || 0;
+    state.startedAt = Date.now();
+    state.focusSwitches = p.focusSwitches || 0;
+    state.pacingEnabled = p.pacingEnabled !== false;
+    state.focusWarnEnabled = p.focusWarnEnabled !== false;
+    state.pacingShown = !!p.pacingShown;
+
+    $("stat-mode").textContent = state.mode === "wrong" ? `Wrong-Only Retry (${state.items.length})` : "Standard Full Exam";
+    $("pacing-banner").classList.toggle("hidden", !state.pacingShown);
+    $("focus-banner").classList.toggle("hidden", !(state.focusWarnEnabled && state.focusSwitches > 0));
+    $("focus-count-inline").textContent = String(state.focusSwitches);
+
+    startTimer();
+    showView("exam");
+    renderQuestion();
+    renderNavigator();
+    updateTopStats();
+  }
+
+  function stopTimer() {
+    if (state.timerHandle) {
+      clearInterval(state.timerHandle);
+      state.timerHandle = null;
+    }
+  }
+
+  function startTimer() {
+    stopTimer();
+    tickTimer();
+    state.timerHandle = setInterval(tickTimer, 1000);
+  }
+
+  function tickTimer() {
+    const el = getElapsedSeconds();
+    $("stat-timer").textContent = `⏱ ${formatTime(el)}`;
+    if (state.pacingEnabled && !state.pacingShown && el >= 3600) {
+      state.pacingShown = true;
+      $("pacing-banner").classList.remove("hidden");
+    }
+  }
+
+  function isAnswered(id) {
+    const a = state.answers[id];
+    const q = getQuestionById(id);
+    if (!Array.isArray(a) || a.length === 0) return false;
+    if (q.type === "multi") return a.length === q.selectCount;
+    return true;
+  }
+
+  function countAnswered() {
+    return state.items.filter(it => isAnswered(it.id)).length;
+  }
+
+  function countFlagged() {
+    return state.items.filter(it => !!state.flagged[it.id]).length;
+  }
+
+  function updateTopStats() {
+    const total = state.items.length;
+    const ans = countAnswered();
+    const flg = countFlagged();
+    $("stat-progress").textContent = `${ans} / ${total} answered`;
+    $("stat-flagged").textContent = `${flg} flagged`;
+    $("nav-unanswered").textContent = `${total - ans} left`;
+  }
+
+  function renderQuestion() {
+    const item = state.items[state.current];
+    const q = getQuestionById(item.id);
+    const total = state.items.length;
+
+    $("q-number").textContent = `Question ${state.current + 1} of ${total}`;
+    $("q-stem").textContent = q.stem;
+
+    const badge = $("q-type-badge");
+    badge.className = "badge";
+    if (q.type === "tf") {
+      badge.textContent = "True / False";
+      badge.classList.add("tf");
+      $("q-hint").classList.add("hidden");
+    } else if (q.type === "multi") {
+      badge.textContent = `Select ${q.selectCount}`;
+      badge.classList.add("multi");
+      $("q-hint").textContent = `Select exactly ${q.selectCount} answers to complete this question.`;
+      $("q-hint").classList.remove("hidden");
+    } else {
+      badge.textContent = "Single Choice";
+      $("q-hint").classList.add("hidden");
+    }
+
+    const flagBtn = $("btn-flag");
+    const isFlg = !!state.flagged[q.id];
+    flagBtn.classList.toggle("active", isFlg);
+    flagBtn.textContent = isFlg ? "⚑ Flagged" : "⚑ Flag for Review";
+
+    const sel = state.answers[q.id] || [];
+    const optWrap = $("q-options");
+    optWrap.innerHTML = "";
+    const letters = ["A", "B", "C", "D", "E", "F"];
+    item.optionOrder.forEach((origIdx, dispIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option" + (sel.includes(origIdx) ? " selected" : "");
+      btn.innerHTML = `<span class="letter">${letters[dispIdx]}</span><span>${escapeHtml(q.options[origIdx])}</span>`;
+      btn.addEventListener("click", () => selectOption(q, origIdx));
+      optWrap.appendChild(btn);
+    });
+
+    if (q.type === "multi") {
+      $("q-status-note").textContent = `${sel.length} of ${q.selectCount} selected`;
+    } else {
+      $("q-status-note").textContent = sel.length ? "Answer saved" : "Select an answer";
+    }
+
+    $("btn-prev").disabled = state.current === 0;
+    $("btn-next").textContent = state.current === total - 1 ? "Review & Submit" : "Next →";
+    renderNavigator();
+  }
+
+  function selectOption(q, origIdx) {
+    let cur = (state.answers[q.id] || []).slice();
+    if (q.type === "multi") {
+      if (cur.includes(origIdx)) {
+        cur = cur.filter(i => i !== origIdx);
+      } else if (cur.length < q.selectCount) {
+        cur.push(origIdx);
+      } else {
+        // Replace oldest choice smoothly
+        cur.shift();
+        cur.push(origIdx);
+      }
+    } else {
+      cur = [origIdx];
+    }
+    state.answers[q.id] = cur;
+    saveProgress();
+    renderQuestion();
+    updateTopStats();
+  }
+
+  function renderNavigator() {
+    const grid = $("nav-grid");
+    grid.innerHTML = "";
+    state.items.forEach((it, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "nav-btn";
+      if (isAnswered(it.id)) b.classList.add("answered");
+      if (state.flagged[it.id]) b.classList.add("flagged");
+      if (idx === state.current) b.classList.add("current");
+      b.textContent = String(idx + 1);
+      b.title = `Go to Question ${idx + 1}`;
+      b.addEventListener("click", () => {
+        state.current = idx;
+        saveProgress();
+        renderQuestion();
+      });
+      grid.appendChild(b);
+    });
+  }
+
+  function openSubmitModal() {
+    const total = state.items.length;
+    const ans = countAnswered();
+    const unans = total - ans;
+    const flg = countFlagged();
+    $("submit-modal-text").textContent = `You have answered ${ans} of ${total} questions (${flg} flagged for review). Elapsed time: ${formatTime(getElapsedSeconds())}.`;
+    const warnEl = $("submit-modal-warn");
+    if (unans > 0 || flg > 0) {
+      const parts = [];
+      if (unans > 0) parts.push(`${unans} unanswered (or incomplete multi-select)`);
+      if (flg > 0) parts.push(`${flg} flagged`);
+      warnEl.textContent = `Notice: You still have ${parts.join(" and ")} question(s).`;
+      warnEl.classList.remove("hidden");
+    } else {
+      warnEl.classList.add("hidden");
+    }
+    $("submit-modal").classList.remove("hidden");
+  }
+
+  function submitExam() {
+    $("submit-modal").classList.add("hidden");
+    stopTimer();
+    const elapsedSec = getElapsedSeconds();
+    const total = state.items.length;
+    let score = 0;
+    const domainStats = {};
+    Object.keys(DOMAINS).forEach(k => domainStats[k] = { ok: 0, total: 0 });
+
+    const details = state.items.map((it, idx) => {
+      const q = getQuestionById(it.id);
+      const userAns = state.answers[q.id] || [];
+      const correct = arraysEqualSorted(userAns, q.answer);
+      if (correct) score++;
+      domainStats[q.domain].total++;
+      if (correct) domainStats[q.domain].ok++;
+      return {
+        num: idx + 1,
+        id: q.id,
+        domain: q.domain,
+        type: q.type,
+        userAns,
+        flagged: !!state.flagged[q.id],
+        correct,
+        optionOrder: it.optionOrder
+      };
+    });
+
+    const pct = Math.round((score / total) * 100);
+    const report = {
+      exam: "Gemini Certified Educator (Standard Mock EN)",
+      candidate: "Điền Văn Công",
+      date: new Date().toLocaleString("en-GB", { hour12: false }),
+      mode: state.mode,
+      score,
+      total,
+      pct,
+      elapsedSec,
+      focusSwitches: state.focusSwitches,
+      domainStats,
+      details
+    };
+    state.lastReport = report;
+
+    const hist = loadHistory();
+    hist.push({
+      date: report.date,
+      mode: report.mode,
+      score,
+      total,
+      pct,
+      elapsedSec,
+      focusSwitches: state.focusSwitches
+    });
+    saveHistory(hist);
+    clearProgress();
+
+    renderResults(report, "all");
+    showView("results");
+  }
+
+  function renderResults(report, filter) {
+    const hero = $("result-hero");
+    const passed = report.pct >= 80;
+    const safe = report.pct >= 89;
+    hero.className = "result-hero " + (passed ? "pass" : "fail");
+    if (safe) {
+      $("res-title").textContent = "SAFE PASS — Ready for the Official Exam! (≥ 89%)";
+      $("res-subtitle").textContent = "Excellent mastery across domains. Review any missed item once, complete your pre-flight checklist, and take the official exam before Jan 10, 2027 23:20.";
+    } else if (passed) {
+      $("res-title").textContent = "PASS — Above 80% Threshold (Keep Polishing to 89%+)";
+      $("res-subtitle").textContent = "You cleared the ~80% reference threshold. Strengthen any domain below 80% below to build a safer margin before taking the official exam.";
+    } else {
+      $("res-title").textContent = "NEEDS REVIEW — Below 80% Threshold";
+      $("res-subtitle").textContent = "Do NOT launch the official exam yet (failing triggers an 8-day retake cooldown). Review weak domains and retry incorrect questions first.";
+    }
+
+    $("res-score").textContent = `${report.score} / ${report.total}`;
+    $("res-pct").textContent = `${report.pct}%`;
+    $("res-time").textContent = formatTime(report.elapsedSec);
+    $("res-switches").textContent = String(report.focusSwitches);
+
+    // Domain bars
+    const db = $("domain-bars");
+    db.innerHTML = "";
+    Object.keys(DOMAINS).forEach(dk => {
+      const ds = report.domainStats[dk];
+      if (!ds.total) return;
+      const p = Math.round((ds.ok / ds.total) * 100);
+      const cls = p >= 80 ? "good" : "low";
+      const row = document.createElement("div");
+      row.className = "domain-row";
+      row.innerHTML = `<div class="domain-label"><span>${DOMAINS[dk]}</span><span style="color:${p >= 80 ? 'var(--ok)' : 'var(--bad)'}">${ds.ok}/${ds.total} (${p}%)</span></div>
+        <div class="bar-track"><div class="bar-fill ${cls}" style="width:${p}%"></div></div>`;
+      db.appendChild(row);
+    });
+
+    const wrongCount = report.details.filter(d => !d.correct).length;
+    $("btn-retry-wrong").disabled = wrongCount === 0;
+    $("btn-retry-wrong").textContent = wrongCount ? `Retry Wrong Questions Only (${wrongCount})` : "No Wrong Questions!";
+
+    // Tabs
+    document.querySelectorAll("#review-tabs .tab").forEach(t => {
+      t.classList.toggle("active", t.dataset.filter === filter);
+    });
+
+    const letters = ["A", "B", "C", "D", "E", "F"];
+    const list = $("review-list");
+    const filtered = report.details.filter(d => {
+      if (filter === "wrong") return !d.correct;
+      if (filter === "flagged") return d.flagged;
+      if (filter === "correct") return d.correct;
+      return true;
+    });
+
+    if (!filtered.length) {
+      list.innerHTML = `<p class="small">No questions match this filter.</p>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(d => {
+      const q = getQuestionById(d.id);
+      const optsHtml = d.optionOrder.map((origIdx, dispIdx) => {
+        const isC = q.answer.includes(origIdx);
+        const isU = d.userAns.includes(origIdx);
+        let cls = "";
+        let tag = "";
+        if (isC) { cls = "is-correct"; tag = isU ? " ✓ Your answer (Correct)" : " ✓ Correct answer"; }
+        else if (isU) { cls = "is-wrong"; tag = " ✗ Your answer"; }
+        return `<li class="${cls}"><strong>${letters[dispIdx]}.</strong> ${escapeHtml(q.options[origIdx])}<span class="small" style="font-weight:700;">${tag}</span></li>`;
+      }).join("");
+
+      const statusBadge = d.correct
+        ? `<span class="badge" style="background:var(--ok-bg);color:var(--ok);">Correct</span>`
+        : `<span class="badge" style="background:var(--bad-bg);color:var(--bad);">Incorrect</span>`;
+      const flagTag = d.flagged ? `<span class="badge" style="background:var(--flag-bg);color:var(--flag);">⚑ Flagged</span>` : "";
+
+      return `<div class="rev-card ${d.correct ? 'ok' : 'bad'}">
+        <div class="rev-meta"><strong>Q${d.num} (${q.id})</strong> ${statusBadge} ${flagTag} <span>${DOMAINS[q.domain]}</span></div>
+        <div style="font-weight:600;margin-bottom:6px;">${escapeHtml(q.stem)}</div>
+        <ul class="rev-opts">${optsHtml}</ul>
+        <div class="rationale">
+          <div><strong>Rationale (EN):</strong> ${escapeHtml(q.en)}</div>
+          <div class="vi"><strong>Ghi nhớ nhanh (VI):</strong> ${escapeHtml(q.vi)}</div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function downloadJson(obj, filename) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // Event bindings
+  $("btn-start").addEventListener("click", () => {
+    startExam(BANK, "full", {
+      shuffleQ: $("opt-shuffle-q").checked,
+      shuffleOpt: $("opt-shuffle-opt").checked,
+      pacingEnabled: $("opt-pacing").checked,
+      focusWarnEnabled: $("opt-focus-warn").checked
+    });
+  });
+
+  $("btn-resume").addEventListener("click", resumeExam);
+  $("btn-discard").addEventListener("click", () => {
+    clearProgress();
+    $("resume-banner").classList.add("hidden");
+  });
+
+  $("btn-flag").addEventListener("click", () => {
+    const id = state.items[state.current].id;
+    state.flagged[id] = !state.flagged[id];
+    if (!state.flagged[id]) delete state.flagged[id];
+    saveProgress();
+    renderQuestion();
+    updateTopStats();
+  });
+
+  $("btn-prev").addEventListener("click", () => {
+    if (state.current > 0) {
+      state.current--;
+      saveProgress();
+      renderQuestion();
+    }
+  });
+
+  $("btn-next").addEventListener("click", () => {
+    if (state.current < state.items.length - 1) {
+      state.current++;
+      saveProgress();
+      renderQuestion();
+    } else {
+      openSubmitModal();
+    }
+  });
+
+  $("btn-jump-unans").addEventListener("click", () => {
+    const n = state.items.length;
+    for (let k = 1; k <= n; k++) {
+      const idx = (state.current + k) % n;
+      if (!isAnswered(state.items[idx].id)) {
+        state.current = idx;
+        renderQuestion();
+        return;
+      }
+    }
+  });
+
+  $("btn-jump-flag").addEventListener("click", () => {
+    const n = state.items.length;
+    for (let k = 1; k <= n; k++) {
+      const idx = (state.current + k) % n;
+      if (state.flagged[state.items[idx].id]) {
+        state.current = idx;
+        renderQuestion();
+        return;
+      }
+    }
+  });
+
+  $("btn-open-submit").addEventListener("click", openSubmitModal);
+  $("btn-cancel-submit").addEventListener("click", () => $("submit-modal").classList.add("hidden"));
+  $("btn-confirm-submit").addEventListener("click", submitExam);
+
+  $("review-tabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab");
+    if (!btn || !state.lastReport) return;
+    renderResults(state.lastReport, btn.dataset.filter);
+  });
+
+  $("btn-retry-wrong").addEventListener("click", () => {
+    if (!state.lastReport) return;
+    const wrongIds = state.lastReport.details.filter(d => !d.correct).map(d => d.id);
+    const subset = BANK.filter(q => wrongIds.includes(q.id));
+    if (!subset.length) return;
+    startExam(subset, "wrong", {
+      shuffleQ: true,
+      shuffleOpt: true,
+      pacingEnabled: false,
+      focusWarnEnabled: false
+    });
+  });
+
+  $("btn-new-exam").addEventListener("click", () => {
+    renderHistory();
+    $("resume-banner").classList.toggle("hidden", !loadProgress());
+    showView("start");
+  });
+
+  $("btn-export-report").addEventListener("click", () => {
+    if (!state.lastReport) return;
+    downloadJson(state.lastReport, `gemini-educator-mock-report-${Date.now()}.json`);
+  });
+
+  $("btn-export-hist").addEventListener("click", () => {
+    downloadJson(loadHistory(), `gemini-educator-mock-history.json`);
+  });
+
+  $("btn-clear-hist").addEventListener("click", () => {
+    if (confirm("Clear all saved attempt history in this browser?")) {
+      localStorage.removeItem(STORAGE_HISTORY);
+      renderHistory();
+    }
+  });
+
+  // Keyboard shortcuts during exam
+  document.addEventListener("keydown", (e) => {
+    if (views.exam.classList.contains("hidden")) return;
+    if (!$("submit-modal").classList.contains("hidden")) return;
+    if (e.key === "ArrowLeft") $("btn-prev").click();
+    else if (e.key === "ArrowRight") $("btn-next").click();
+    else if (e.key.toLowerCase() === "f") $("btn-flag").click();
+  });
+
+  // Track focus departure during active exam
+  document.addEventListener("visibilitychange", () => {
+    if (!views.exam.classList.contains("hidden") && document.hidden && state.focusWarnEnabled) {
+      state.focusSwitches++;
+      $("focus-count-inline").textContent = String(state.focusSwitches);
+      $("focus-banner").classList.remove("hidden");
+      saveProgress();
+    }
+  });
+
+  // Warn before accidental reload while exam is active
+  window.addEventListener("beforeunload", (e) => {
+    if (!views.exam.classList.contains("hidden")) {
+      saveProgress();
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+
+  // Init
+  renderHistory();
+  if (loadProgress()) $("resume-banner").classList.remove("hidden");
+})();
+</script>
+</body>
+</html>

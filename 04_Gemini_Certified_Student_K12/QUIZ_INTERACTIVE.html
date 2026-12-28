@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luyện Thi Gemini Certified Student (K-12) — Điền Văn Công</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --primary: #1a73e8;
+    --primary-hover: #1557b0;
+    --primary-soft: #e8f0fe;
+    --ok: #137333;
+    --ok-bg: #e6f4ea;
+    --bad: #c5221f;
+    --bad-bg: #fce8e6;
+    --warn: #b06000;
+    --warn-bg: #fef7e0;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+  header {
+    background: linear-gradient(135deg, #1a73e8 0%, #4285f4 55%, #34a853 100%);
+    color: #fff;
+    padding: 24px 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  header p { margin: 0; opacity: 0.94; font-size: 0.94rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat .label { font-size: 0.8rem; color: var(--muted); }
+  .stat .value { font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+  .track-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+    color: var(--text);
+  }
+  .track-btn:hover { border-color: #93c5fd; background: #f8fbff; }
+  .track-btn.active { border-color: var(--primary); background: var(--primary-soft); }
+  .track-btn strong { font-size: 0.98rem; margin-bottom: 2px; }
+  .track-btn span { font-size: 0.82rem; color: var(--muted); }
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin: 12px 0 18px;
+    font-size: 0.93rem;
+  }
+  .controls-row label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary { background: #eef2f6; color: var(--text); }
+  .btn-secondary:hover { background: #e2e8f0; }
+  .btn-danger { background: var(--bad-bg); color: var(--bad); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .progress-wrap { width: 100%; height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, #1a73e8, #34a853); width: 0%; transition: width 0.25s ease; }
+  .q-text { font-size: 1.08rem; font-weight: 600; margin: 6px 0 16px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.96rem;
+    color: var(--text);
+    transition: all 0.14s ease;
+    width: 100%;
+  }
+  .opt:hover:not(:disabled) { border-color: #93c5fd; background: #f8fbff; }
+  .opt .key {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #334155;
+  }
+  .opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .opt.selected .key { background: var(--primary); color: #fff; }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); color: #0f5132; }
+  .opt.correct .key { background: var(--ok); color: #fff; }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: #842029; }
+  .opt.wrong .key { background: var(--bad); color: #fff; }
+  .explain {
+    margin-top: 16px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+    background: #f8fafc;
+    font-size: 0.93rem;
+  }
+  .explain.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+  .explain.bad { border-left-color: var(--bad); background: var(--bad-bg); }
+  .nav-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 20px; }
+  .result-banner { padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 18px; }
+  .result-banner.pass { background: var(--ok-bg); color: var(--ok); border: 1px solid #a8dab5; }
+  .result-banner.fail { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde293; }
+  .result-banner .score { font-size: 2.2rem; font-weight: 800; margin: 4px 0; }
+  .review-item { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+  .review-item.ok { border-left: 4px solid var(--ok); }
+  .review-item.bad { border-left: 4px solid var(--bad); }
+  .small { font-size: 0.85rem; color: var(--muted); }
+  .q-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .dot { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-size: 0.78rem; font-weight: 600; cursor: pointer; color: var(--muted); }
+  .dot.current { outline: 2px solid var(--primary); outline-offset: 1px; color: var(--primary); }
+  .dot.done-ok { background: var(--ok-bg); border-color: #a8dab5; color: var(--ok); }
+  .dot.done-bad { background: var(--bad-bg); border-color: #f5c2c7; color: var(--bad); }
+  .dot.answered { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Gemini Certified Student (K-12) (Offline)</h1>
+    <p>Học viên: <strong>Điền Văn Công</strong> &bull; Học sinh trung học (13–17 tuổi) • Miễn phí &bull; Ngưỡng đạt: <strong>80% (30/37 câu)</strong></p>
+  </header>
+
+  <section id="view-home" class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;">1. Chọn chế độ luyện tập</h2>
+    <div class="grid" id="track-grid">
+      <button class="track-btn active" data-mode="all">
+        <strong>Toàn bộ câu hỏi Gemini Certified Student (K-12)</strong>
+        <span>37 câu trắc nghiệm mô phỏng</span>
+      </button>
+      <button class="track-btn" data-mode="wrong">
+        <strong>Ôn lại câu từng làm sai</strong>
+        <span id="wrong-count-label">0 câu đang lưu</span>
+      </button>
+    </div>
+
+    <div class="controls-row">
+      <label><input type="checkbox" id="opt-instant" checked> Hiện đáp án &amp; giải thích ngay (Chế độ học)</label>
+      <label><input type="checkbox" id="opt-shuffle-q" checked> Xáo trộn thứ tự câu hỏi</label>
+      <label><input type="checkbox" id="opt-shuffle-o"> Xáo trộn thứ tự đáp án</label>
+    </div>
+
+    <div class="grid">
+      <div class="stat"><div class="label">Điểm cao nhất</div><div class="value" id="best-score">—</div></div>
+      <div class="stat"><div class="label">Mục tiêu an toàn</div><div class="value">30/37 (≥80%)</div></div>
+      <div class="stat"><div class="label">Số câu sai cần ôn</div><div class="value" id="stat-wrong">0</div></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <button class="btn btn-primary" id="btn-start">Bắt đầu làm bài</button>
+      <button class="btn btn-danger" id="btn-reset-storage">Xóa lịch sử lưu</button>
+    </div>
+  </section>
+
+  <section id="view-quiz" class="card hidden">
+    <div class="topbar">
+      <div><span class="badge" id="q-badge">Student K-12</span> &nbsp; Câu <strong id="q-num">1</strong> / <strong id="q-total">37</strong></div>
+      <div>Thời gian: <strong id="timer">00:00</strong> &nbsp;|&nbsp; Đã trả lời: <strong id="q-answered">0</strong></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="q-options"></div>
+    <div class="explain hidden" id="q-explain"></div>
+    <div class="nav-actions">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-secondary" id="btn-prev">← Câu trước</button>
+        <button class="btn btn-primary" id="btn-next">Câu tiếp →</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-secondary" id="btn-quit">Về trang chính</button>
+        <button class="btn btn-primary" id="btn-submit" style="background:#137333;">Nộp bài &amp; chấm điểm</button>
+      </div>
+    </div>
+    <div class="q-dots" id="q-dots"></div>
+  </section>
+
+  <section id="view-result" class="card hidden">
+    <div id="result-banner" class="result-banner">
+      <div id="result-title" style="font-weight:700;font-size:1.15rem;"></div>
+      <div class="score" id="result-score">0%</div>
+      <div id="result-detail"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+      <button class="btn btn-primary" id="btn-retry">Làm lại bộ này</button>
+      <button class="btn btn-secondary" id="btn-review-wrong">Chỉ làm lại câu sai</button>
+      <button class="btn btn-secondary" id="btn-home">Về trang chính</button>
+    </div>
+    <h3 style="margin:0 0 12px;font-size:1.05rem;">Xem lại chi tiết toàn bộ câu hỏi</h3>
+    <div id="review-list"></div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    "id": "G1",
+    "track": "gemini",
+    "tag": "Nền tảng GenAI",
+    "q": "Điểm khác biệt cốt lõi nhất giữa Generative AI (GenAI) và phần mềm truyền thống dựa trên quy tắc cố định (rule-based software) là gì?",
+    "o": [
+      "GenAI chỉ hoạt động được khi không có kết nối Internet.",
+      "GenAI học các mẫu từ dữ liệu lớn để tạo ra nội dung mới (văn bản, ảnh, mã lệnh...), thay vì chỉ làm theo các luật cố định lập trình sẵn.",
+      "GenAI luôn đảm bảo chính xác 100% vì nó không bao giờ đoán từ.",
+      "GenAI chỉ dùng để tính toán số học trong bảng tính."
+    ],
+    "a": 1,
+    "e": "GenAI sinh nội dung mới dựa trên patterns học từ dữ liệu huấn luyện."
+  },
+  {
+    "id": "G2",
+    "track": "gemini",
+    "tag": "Nền tảng GenAI",
+    "q": "Cách mô tả nào đúng nhất về cách Large Language Model (LLM) tạo ra câu trả lời?",
+    "o": [
+      "Tra cứu và sao chép nguyên văn một đoạn văn từ cơ sở dữ liệu tĩnh.",
+      "Dự đoán tuần tự các từ/token tiếp theo có khả năng phù hợp nhất dựa trên ngữ cảnh đầu vào.",
+      "Gửi toàn bộ câu hỏi cho nhân viên Google trả lời trực tiếp.",
+      "Chỉ trả lời bằng dữ liệu số đã được gắn nhãn thủ công."
+    ],
+    "a": 1,
+    "e": "LLM tạo câu trả lời theo xác suất chuỗi token phù hợp với ngữ cảnh, nên đôi khi có thể tạo ra thông tin nghe hợp lý nhưng sai sự thật (hallucination)."
+  },
+  {
+    "id": "G3",
+    "track": "gemini",
+    "tag": "Nền tảng GenAI",
+    "q": "Hiện tượng AI tự tin đưa ra một mốc thời gian lịch sử hoặc bài báo khoa học không hề tồn tại được gọi là gì?",
+    "o": [
+      "Phishing",
+      "Hallucination (Ảo giác AI)",
+      "Caching",
+      "Encryption"
+    ],
+    "a": 1,
+    "e": "Hallucination là khi AI bịa thông tin nghe rất thuyết phục nhưng sai hoặc không có thật."
+  },
+  {
+    "id": "G4",
+    "track": "gemini",
+    "tag": "Nền tảng GenAI",
+    "q": "Đúng hay Sai: Theo triết lý của Google for Education, mục tiêu của Gemini trong lớp học là thay thế hoàn toàn vai trò của giáo viên trong việc chấm điểm và định hướng học sinh.",
+    "o": [
+      "Đúng",
+      "Sai"
+    ],
+    "a": 1,
+    "e": "Triết lý cốt lõi là augment, not replace — AI hỗ trợ giáo viên, không thay thế phán đoán sư phạm và kết nối con người."
+  },
+  {
+    "id": "G5",
+    "track": "gemini",
+    "tag": "Nền tảng GenAI",
+    "q": "Một mô hình AI có thể hiểu và xử lý cùng lúc văn bản, hình ảnh, tệp PDF và đoạn mã lệnh được gọi là mô hình gì?",
+    "o": [
+      "Single-threaded",
+      "Multimodal (Đa phương thức)",
+      "Analog",
+      "Static"
+    ],
+    "a": 1,
+    "e": "Khả năng multimodal cho phép Gemini xử lý nhiều dạng dữ liệu đầu vào khác nhau."
+  },
+  {
+    "id": "G6",
+    "track": "gemini",
+    "tag": "Nền tảng GenAI",
+    "q": "Nguyên nhân phổ biến khiến đầu ra của AI xuất hiện bias (thiên kiến) là gì?",
+    "o": [
+      "Do người dùng gõ phím quá nhanh.",
+      "Do màn hình máy tính độ phân giải thấp.",
+      "Do dữ liệu huấn luyện có sẵn định kiến hoặc thiếu sự đa dạng góc nhìn.",
+      "Do kết nối Wi-Fi chậm."
+    ],
+    "a": 2,
+    "e": "Mô hình học từ dữ liệu thực tế; nếu dữ liệu mất cân bằng, đầu ra có thể mang thiên kiến văn hóa, giới tính hoặc ngôn ngữ."
+  },
+  {
+    "id": "G7",
+    "track": "gemini",
+    "tag": "Prompt PARTS",
+    "q": "Trong khung viết prompt PARTS của Google, các chữ cái lần lượt đại diện cho thành phần nào?",
+    "o": [
+      "Plan, Analyze, Review, Test, Submit",
+      "Persona, Aim, Recipients, Theme, Structure",
+      "Prompt, Answer, Repeat, Translate, Share",
+      "Privacy, Accuracy, Reliability, Transparency, Safety"
+    ],
+    "a": 1,
+    "e": "Persona (vai trò) – Aim (mục tiêu) – Recipients (đối tượng nhận) – Theme (giọng văn/ràng buộc) – Structure (định dạng đầu ra)."
+  },
+  {
+    "id": "G8",
+    "track": "gemini",
+    "tag": "Prompt PARTS",
+    "q": "Một giáo viên viết prompt: \"Hãy soạn kế hoạch bài học về quang hợp.\" Theo khung PARTS, prompt này đang thiếu những yếu tố quan trọng nào nhất?",
+    "o": [
+      "Chỉ thiếu độ dài số từ.",
+      "Thiếu Persona (vai trò/ngữ cảnh), Recipients (lớp/trình độ học sinh), Theme (giọng điệu/ràng buộc) và Structure (định dạng bảng/các phần mong muốn).",
+      "Thiếu mật khẩu Google Drive.",
+      "Prompt này đã tối ưu tuyệt đối, không cần sửa."
+    ],
+    "a": 1,
+    "e": "Prompt quá chung chung; bổ sung đủ yếu tố PARTS giúp đầu ra sát lớp học, đúng cấp độ và đúng định dạng."
+  },
+  {
+    "id": "G9",
+    "track": "gemini",
+    "tag": "Prompt PARTS",
+    "q": "Trong prompt: \"Present the grading criteria as a 4-column Markdown table with headings: Criterion, Developing, Proficient, Exemplary\", phần này thuộc thành phần nào của PARTS?",
+    "o": [
+      "Persona",
+      "Recipients",
+      "Structure",
+      "Theme"
+    ],
+    "a": 2,
+    "e": "Quy định hình thức trình bày đầu ra (bảng 4 cột, tiêu đề cụ thể) chính là Structure."
+  },
+  {
+    "id": "G10",
+    "track": "gemini",
+    "tag": "Prompt PARTS",
+    "q": "Khi kết quả trả lời đầu tiên của Gemini hơi dài và khó hiểu đối với học sinh lớp 6, chiến lược tốt nhất là gì?",
+    "o": [
+      "Xóa ngay tài khoản và ngừng dùng AI.",
+      "Thực hiện iterative prompting (hỏi lặp): yêu cầu rút gọn từ vựng cho lớp 6, chia gạch đầu dòng và thêm 2 ví dụ thực tế.",
+      "Dùng nguyên văn vì AI luôn hiểu rõ nhất trình độ học sinh.",
+      "Đổi màu nền trình duyệt."
+    ],
+    "a": 1,
+    "e": "Iterative prompting (tinh chỉnh qua nhiều lượt hỏi tiếp theo) là cách chuẩn để có kết quả sát nhu cầu."
+  },
+  {
+    "id": "G11",
+    "track": "gemini",
+    "tag": "Prompt PARTS",
+    "q": "Một sinh viên muốn dùng Gemini để tự kiểm tra mức độ hiểu bài thay vì để AI giải hộ. Prompt nào hiệu quả nhất?",
+    "o": [
+      "\"Viết cho tôi bài văn 1500 từ về chủ đề này để tôi nộp.\"",
+      "\"Đưa luôn đáp án đúng của toàn bộ 20 câu hỏi chương này.\"",
+      "\"Hãy đóng vai gia sư Socratic. Đặt cho tôi từng câu hỏi về chương Sinh thái học; chỉ sau khi tôi trả lời bạn mới nhận xét, gợi ý nếu sai, và không đưa đáp án ngay.\"",
+      "\"Tóm tắt chương này trong 1 câu.\""
+    ],
+    "a": 2,
+    "e": "Phong cách Socratic tutoring buộc người học chủ động tư duy và nhớ bài sâu hơn."
+  },
+  {
+    "id": "G12",
+    "track": "gemini",
+    "tag": "Prompt PARTS",
+    "q": "Trong khung PARTS, cụm từ \"for first-year university students who have no prior coding experience\" thuộc thành phần nào?",
+    "o": [
+      "Aim",
+      "Recipients",
+      "Structure",
+      "Theme"
+    ],
+    "a": 1,
+    "e": "Xác định đối tượng người học/người nhận là Recipients."
+  },
+  {
+    "id": "G13",
+    "track": "gemini",
+    "tag": "Prompt PARTS",
+    "q": "Cách cải thiện nào giúp giảm rủi ro câu trả lời chung chung khi nhờ Gemini thiết kế bài tập phân hóa (differentiation)?",
+    "o": [
+      "Gửi thêm thông tin ẩn danh về các mức độ đọc hiểu trong lớp, yêu cầu tạo 3 phiên bản (hỗ trợ, chuẩn, nâng cao) dưới dạng bảng so sánh.",
+      "Chỉ gõ \"tạo bài tập\" thật nhiều lần cho đến khi ưng ý.",
+      "Dán cả danh sách họ tên đầy đủ và hồ sơ kỷ luật của từng em vào tài khoản cá nhân.",
+      "Yêu cầu Gemini không dùng định dạng nào cả."
+    ],
+    "a": 0,
+    "e": "Cung cấp ngữ cảnh ẩn danh và cấu trúc đầu ra rõ ràng vừa hiệu quả sư phạm vừa an toàn quyền riêng tư."
+  },
+  {
+    "id": "G14",
+    "track": "gemini",
+    "tag": "Công cụ Google AI",
+    "q": "Một giảng viên có 12 bài báo PDF và 2 bản ghi chép đề cương môn học, muốn AI trả lời câu hỏi và tóm tắt chỉ bám sát các tài liệu này kèm trích dẫn rõ nguồn để giảm tối đa hallucination. Công cụ nào phù hợp nhất?",
+    "o": [
+      "Google Calendar",
+      "NotebookLM",
+      "Google Drawings",
+      "YouTube Music"
+    ],
+    "a": 1,
+    "e": "NotebookLM là trợ lý source-grounded, chỉ trả lời dựa trên nguồn bạn tải lên kèm trích dẫn nội tuyến."
+  },
+  {
+    "id": "G15",
+    "track": "gemini",
+    "tag": "Công cụ Google AI",
+    "q": "Một sinh viên học hiệu quả hơn qua thính giác muốn biến tập PDF ghi chú bài giảng 40 trang thành một đoạn hội thoại podcast 2 người dẫn để nghe khi đi xe buýt. Nên dùng tính năng nào?",
+    "o": [
+      "Gmail Filters",
+      "Audio Overview trong NotebookLM",
+      "Conditional Formatting trong Sheets",
+      "Google Trends"
+    ],
+    "a": 1,
+    "e": "Audio Overview trong NotebookLM chuyển nguồn tài liệu đã tải lên thành cuộc đối thoại dạng podcast dễ nghe."
+  },
+  {
+    "id": "G16",
+    "track": "gemini",
+    "tag": "Công cụ Google AI",
+    "q": "Tính năng nào trong NotebookLM giúp học sinh nhìn thấy trực quan các chủ đề chính – phụ của tài liệu nguồn và bấm vào từng nhánh để hỏi sâu hơn?",
+    "o": [
+      "Google Meet Captions",
+      "Mind Map",
+      "Undo Send",
+      "Filter View"
+    ],
+    "a": 1,
+    "e": "Mind Map tạo sơ đồ tư duy tương tác trực tiếp từ bộ tài liệu nguồn trong NotebookLM."
+  },
+  {
+    "id": "G17",
+    "track": "gemini",
+    "tag": "Công cụ Google AI",
+    "q": "Một giáo viên muốn có một trợ lý Gemini tùy chỉnh dùng lại suốt năm học, đã cài sẵn vai trò \"Chuyên gia kiểm tra giáo án theo chuẩn đầu ra\". Nên tạo gì?",
+    "o": [
+      "Một Gem tùy chỉnh trong Gemini",
+      "Một nhãn mới trong Gmail",
+      "Một bộ lọc trong Sheets",
+      "Một lịch hẹn trong Calendar"
+    ],
+    "a": 0,
+    "e": "Gems lưu sẵn chỉ dẫn hệ thống, vai trò và giọng văn để tái sử dụng cho tác vụ lặp lại."
+  },
+  {
+    "id": "G18",
+    "track": "gemini",
+    "tag": "Công cụ Google AI",
+    "q": "Một sinh viên đang soạn bài luận dài và muốn chỉnh sửa trực tiếp song song cùng Gemini (bôi đen để làm gọn, đổi giọng văn học thuật ngay tại chỗ). Công cụ nào thiết kế đúng cho nhu cầu này?",
+    "o": [
+      "Google Forms",
+      "Gemini Canvas",
+      "Google Earth",
+      "Google Keep"
+    ],
+    "a": 1,
+    "e": "Gemini Canvas là không gian làm việc side-by-side để đồng soạn thảo và chỉnh sửa văn bản/code trực tiếp."
+  },
+  {
+    "id": "G19",
+    "track": "gemini",
+    "tag": "Công cụ Google AI",
+    "q": "Một giảng viên cần thực hiện khảo sát thông tin đa bước từ nhiều trang web khác nhau rồi tổng hợp thành báo cáo nghiên cứu nền có cấu trúc. Tính năng nào phù hợp nhất?",
+    "o": [
+      "Deep Research",
+      "Google Slides Theme Editor",
+      "Google Tasks",
+      "Voice Typing"
+    ],
+    "a": 0,
+    "e": "Deep Research tự động lập kế hoạch tìm kiếm nhiều vòng trên web và tổng hợp báo cáo chuyên sâu."
+  },
+  {
+    "id": "G20",
+    "track": "gemini",
+    "tag": "Công cụ Google AI",
+    "q": "Giáo viên muốn viết nháp nhanh một email gửi phụ huynh thông báo lịch họp cuối kỳ ngay trong hộp thư đang mở. Cách tiện lợi nhất là dùng:",
+    "o": [
+      "Gemini in Gmail (tích hợp trong Google Workspace)",
+      "Google Scholar",
+      "Google My Maps",
+      "Google Sheets Pivot Table"
+    ],
+    "a": 0,
+    "e": "Gemini tích hợp trực tiếp trong Workspace (Gmail, Docs, Slides, Sheets) giúp tiết kiệm thời gian ngay trong quy trình làm việc."
+  },
+  {
+    "id": "G21",
+    "track": "gemini",
+    "tag": "Công cụ Google AI",
+    "q": "Khi nào NotebookLM có lợi thế rõ rệt hơn so với việc hỏi chung chung một chatbot AI trên web mở?",
+    "o": [
+      "Khi bạn muốn xem dự báo thời tiết ngày mai.",
+      "Khi bạn muốn AI bám chặt vào bộ tài liệu khóa học/bài báo đã chọn lọc và có trích dẫn vị trí trong tài liệu.",
+      "Khi bạn muốn đặt vé máy bay.",
+      "Khi bạn muốn tạo bộ lọc email tự động."
+    ],
+    "a": 1,
+    "e": "Lợi thế số 1 của NotebookLM là source-grounding + trích dẫn trực tiếp để kiểm chứng dễ dàng."
+  },
+  {
+    "id": "G22",
+    "track": "gemini",
+    "tag": "Công cụ Google AI",
+    "q": "Chọn phát biểu ĐÚNG về mối quan hệ giữa Gemini App và NotebookLM:",
+    "o": [
+      "NotebookLM thay thế hoàn toàn Google Drive.",
+      "Gemini App phù hợp cho tác vụ sáng tạo/đa năng và hỏi đáp mở rộng, còn NotebookLM tối ưu cho tổng hợp và ôn tập bám sát bộ nguồn bạn tải lên.",
+      "Gemini App không thể xử lý văn bản tiếng Việt hoặc tiếng Anh.",
+      "NotebookLM không cho phép tải lên tệp PDF."
+    ],
+    "a": 1,
+    "e": "Hai công cụ bổ trợ nhau rất tốt trong quy trình học tập và nghiên cứu."
+  },
+  {
+    "id": "G23",
+    "track": "gemini",
+    "tag": "Bảo mật dữ liệu",
+    "q": "Khi dùng Gemini thông qua tài khoản Google Workspace for Education của nhà trường, cam kết bảo mật nào sau đây là ĐÚNG?",
+    "o": [
+      "Mọi prompt đều bị bán cho nhà quảng cáo.",
+      "Dữ liệu prompt và nội dung tải lên không được dùng để huấn luyện mô hình AI của Google và không bị nhân viên duyệt thủ công (human reviewers) đọc.",
+      "Mọi cuộc trò chuyện đều tự động đăng công khai lên Google Search.",
+      "Quản trị viên không có quyền quản lý dịch vụ."
+    ],
+    "a": 1,
+    "e": "Workspace for Education có cam kết bảo vệ dữ liệu cấp tổ chức: không train model từ dữ liệu người dùng và không human review."
+  },
+  {
+    "id": "G24",
+    "track": "gemini",
+    "tag": "Bảo mật dữ liệu",
+    "q": "Điểm khác biệt quan trọng về quyền riêng tư giữa tài khoản Google cá nhân và Google Workspace for Education khi dùng Gemini là gì?",
+    "o": [
+      "Không có bất kỳ khác biệt nào.",
+      "Workspace for Education có lớp bảo vệ dữ liệu tổ chức (không dùng huấn luyện mô hình, không human reviewers); tài khoản cá nhân áp dụng chính sách tiêu dùng khác nên tránh đưa dữ liệu nhạy cảm của trường/học sinh vào.",
+      "Tài khoản cá nhân bảo mật cao hơn Workspace for Education.",
+      "Workspace for Education chỉ lưu dữ liệu dưới dạng công khai."
+    ],
+    "a": 1,
+    "e": "Luôn ưu tiên tài khoản trường học và tránh đưa dữ liệu học sinh vào tài khoản cá nhân."
+  },
+  {
+    "id": "G25",
+    "track": "gemini",
+    "tag": "Bảo mật dữ liệu",
+    "q": "Giáo viên muốn nhờ Gemini (trên tài khoản cá nhân) gợi ý cách nhận xét cho một bài luận còn yếu. Cách làm nào an toàn quyền riêng tư nhất?",
+    "o": [
+      "Dán nguyên cả họ tên học sinh, mã số, địa chỉ nhà, điểm các môn và bài luận lên.",
+      "Ẩn danh hóa (anonymize) — xóa hết tên tuổi, mã số và thông tin nhận dạng cá nhân trước khi dán đoạn văn cần góp ý (hoặc dùng tài khoản Workspace for Education).",
+      "Đăng bài luận lên diễn đàn công khai để hỏi ý kiến.",
+      "Đính kèm ảnh chụp thẻ học sinh."
+    ],
+    "a": 1,
+    "e": "Không bao giờ nhập PII (thông tin nhận dạng cá nhân) vào công cụ AI công cộng/cá nhân."
+  },
+  {
+    "id": "G26",
+    "track": "gemini",
+    "tag": "Bảo mật dữ liệu",
+    "q": "Những thông tin nào sau đây TUYỆT ĐỐI KHÔNG nên nhập vào một công cụ AI công cộng?",
+    "o": [
+      "Khái niệm khoa học cơ bản như vòng tuần hoàn nước.",
+      "Yêu cầu lập dàn ý bài thuyết trình về năng lượng sạch.",
+      "Họ tên đầy đủ học sinh kèm bảng điểm, hồ sơ y tế/kỷ luật, số định danh cá nhân và mật khẩu tài khoản.",
+      "Yêu cầu gợi ý 5 câu hỏi khởi động đầu giờ."
+    ],
+    "a": 2,
+    "e": "Mọi dữ liệu cá nhân nhạy cảm (PII) và thông tin xác thực đều phải được bảo vệ nghiêm ngặt."
+  },
+  {
+    "id": "G27",
+    "track": "gemini",
+    "tag": "Bảo mật dữ liệu",
+    "q": "Đúng hay Sai: Cam kết \"not used to train models\" và \"no human reviewers\" trên Google Workspace for Education giúp nhà trường hỗ trợ tuân thủ các chuẩn bảo mật giáo dục như FERPA và COPPA.",
+    "o": [
+      "Đúng",
+      "Sai"
+    ],
+    "a": 0,
+    "e": "Đây là trụ cột bảo vệ dữ liệu tổ chức trên Google Workspace for Education."
+  },
+  {
+    "id": "G28",
+    "track": "gemini",
+    "tag": "Bảo mật dữ liệu",
+    "q": "Một học sinh trung học muốn tải lên tài liệu học tập để ôn bài trên AI. Quy tắc an toàn số đúng nhất là:",
+    "o": [
+      "Dùng chung mật khẩu trường học với AI để AI tự đăng nhập hộ.",
+      "Chỉ chia sẻ tài liệu học tập phù hợp, không đưa thông tin cá nhân của bản thân hay bạn học, và tuân thủ chính sách AI của nhà trường.",
+      "Chụp ảnh căn cước của gia đình để AI dịch giúp.",
+      "Luôn tắt mọi cảnh báo bảo mật trình duyệt."
+    ],
+    "a": 1,
+    "e": "An toàn dữ liệu và tuân thủ quy định nhà trường là ưu tiên hàng đầu."
+  },
+  {
+    "id": "G29",
+    "track": "gemini",
+    "tag": "Đạo đức & Kiểm chứng",
+    "q": "Gemini vừa tạo ra một giáo án lịch sử kèm 5 số liệu thống kê và 3 trích dẫn sách tham khảo. Bước bắt buộc tiếp theo của giáo viên là gì?",
+    "o": [
+      "Gửi thẳng cho toàn bộ học sinh mà không cần đọc lại.",
+      "Kiểm chứng chéo (fact-check) các số liệu và trích dẫn bằng nguồn uy tín/Google Search, rà soát độ phù hợp và tự chỉnh sửa trước khi sử dụng.",
+      "Yêu cầu Gemini tự thề rằng thông tin đúng 100%.",
+      "Đổi phông chữ sang in đậm để trông chuyên nghiệp hơn."
+    ],
+    "a": 1,
+    "e": "AI có thể bịa nguồn trích dẫn (hallucination); luôn kiểm chứng bằng nguồn bên ngoài uy tín."
+  },
+  {
+    "id": "G30",
+    "track": "gemini",
+    "tag": "Đạo đức & Kiểm chứng",
+    "q": "Tình huống nào sau đây thể hiện vi phạm liêm chính học thuật (academic integrity)?",
+    "o": [
+      "Dùng Gemini để giải thích lại định lý khó bằng ví dụ đời thường.",
+      "Dùng NotebookLM tạo câu hỏi tự luyện từ slide bài giảng của thầy.",
+      "Nhờ Gemini viết trọn bộ bài luận cuối kỳ rồi nộp nguyên văn như sản phẩm của chính mình khi môn học yêu cầu tự viết.",
+      "Nhờ Gemini rà lỗi chính tả cho bản nháp tự viết và khai báo minh bạch theo quy định lớp."
+    ],
+    "a": 2,
+    "e": "Dùng AI làm thay và nộp như công sức cá nhân là gian lận/đạo văn."
+  },
+  {
+    "id": "G31",
+    "track": "gemini",
+    "tag": "Đạo đức & Kiểm chứng",
+    "q": "Một giảng viên đại học muốn thiết kế bài đánh giá vừa tiếp cận AI, vừa đảm bảo sinh viên thực sự tư duy phản biện (authentic assessment). Cách nào hiệu quả nhất?",
+    "o": [
+      "Cấm nói đến AI nhưng không đổi cách giao đề luận truyền thống.",
+      "Thiết kế theo quy trình: yêu cầu sinh viên ghi chú quá trình tự lên ý tưởng, lưu nhật ký prompt (nếu được phép), phản biện/kiểm chứng đầu ra AI và bảo vệ lập luận bằng thuyết trình/vấn đáp.",
+      "Chấm điểm dựa trên độ dài bài viết càng dài càng cao.",
+      "Giao đề mà AI trả lời đúng hoàn toàn trong 1 giây."
+    ],
+    "a": 1,
+    "e": "Đánh giá quá trình, tư duy phản biện, kiểm chứng và minh bạch AI là hướng tiếp cận chuẩn của Faculty track."
+  },
+  {
+    "id": "G32",
+    "track": "gemini",
+    "tag": "Đạo đức & Kiểm chứng",
+    "q": "Nếu học sinh phát hiện AI đưa ra một quan điểm một chiều về một vấn đề xã hội đang tranh luận, giáo viên nên hướng dẫn học sinh làm gì?",
+    "o": [
+      "Coi câu trả lời đó là chân lý duy nhất.",
+      "Phân tích xem có bias hay thiếu góc nhìn không, đặt thêm câu hỏi yêu cầu trình bày nhiều lập trường khác nhau, rồi đối chiếu với nguồn học thuật đa chiều.",
+      "Xóa hết tài liệu trong Drive.",
+      "Chỉ tin những câu trả lời hợp với ý mình."
+    ],
+    "a": 1,
+    "e": "Rèn tư duy phản biện và nhận diện thiên kiến là kỹ năng trọng tâm khi học cùng AI."
+  },
+  {
+    "id": "G33",
+    "track": "gemini",
+    "tag": "Đạo đức & Kiểm chứng",
+    "q": "Khi giáo viên dùng AI hỗ trợ tạo học liệu minh họa hoặc câu hỏi thảo luận, nguyên tắc transparency (minh bạch) khuyến nghị điều gì?",
+    "o": [
+      "Phải giấu kín để không ai biết.",
+      "Thông báo rõ ràng, phù hợp chính sách nhà trường/khoa khi có sử dụng AI hỗ trợ tạo nội dung và giải thích vai trò kiểm duyệt của giáo viên.",
+      "Để AI tự đứng tên tác giả duy nhất cho chương trình học.",
+      "Không cần quan tâm đến nguồn gốc dữ liệu."
+    ],
+    "a": 1,
+    "e": "Minh bạch về việc dùng AI xây dựng văn hóa tin cậy và làm gương về liêm chính."
+  },
+  {
+    "id": "G34",
+    "track": "gemini",
+    "tag": "Đạo đức & Kiểm chứng",
+    "q": "Cách ứng dụng nào thể hiện tốt nhất vai trò hỗ trợ khả năng tiếp cận & phân hóa học tập (accessibility & differentiation) của Gemini và NotebookLM?",
+    "o": [
+      "Chỉ giao duy nhất 1 bản tài liệu chữ dày đặc cho mọi học sinh.",
+      "Điều chỉnh độ khó từ vựng theo nhiều mức đọc hiểu, tạo bảng thuật ngữ song ngữ hỗ trợ học sinh đa ngôn ngữ, kèm Audio Overview hoặc Mind Map cho các phong cách học khác nhau.",
+      "Ngừng giao tiếp trực tiếp với học sinh cần hỗ trợ.",
+      "Giảm tiêu chuẩn hiểu bài đối với tất cả mọi người."
+    ],
+    "a": 1,
+    "e": "AI mở rộng khả năng tiếp cận đa dạng mà vẫn giữ nguyên mục tiêu học tập."
+  },
+  {
+    "id": "G35",
+    "track": "gemini",
+    "tag": "Đạo đức & Kiểm chứng",
+    "q": "Một giáo viên nhận thấy học sinh đang dùng Gemini để chép đáp án bài tập về nhà thay vì tự làm. Giải pháp sư phạm bền vững nhất là:",
+    "o": [
+      "Trừng phạt ngay mà không giải thích gì về cách dùng AI đúng.",
+      "Bỏ luôn mọi bài tập thực hành.",
+      "Thảo luận rõ quy định liêm chính AI của lớp, hướng dẫn dùng AI như bạn học/gia sư gợi mở và lồng ghép câu hỏi kiểm tra quá trình suy nghĩ.",
+      "Khuyến khích cả lớp sao chép AI để cho nhanh."
+    ],
+    "a": 2,
+    "e": "Giáo dục sử dụng có trách nhiệm kết hợp thiết kế bài tập hợp lý hiệu quả hơn cấm đoán cực đoan."
+  },
+  {
+    "id": "G36",
+    "track": "gemini",
+    "tag": "Đạo đức & Kiểm chứng",
+    "q": "Một sinh viên dùng Gemini hỗ trợ tổng hợp ý tưởng bài nghiên cứu và muốn tránh trích dẫn nguồn ma (fake citations). Quy trình đúng nhất là:",
+    "o": [
+      "Tin mọi danh sách tài liệu tham khảo do AI xuất ra.",
+      "Tìm, mở đọc và xác minh từng bài báo thật qua Google Scholar / thư viện trường; chỉ trích dẫn nguồn đã kiểm tra hoặc nạp PDF thật vào NotebookLM.",
+      "Tự bịa thêm năm xuất bản cho hợp lý.",
+      "Hỏi lại AI \"có chắc không?\" là đủ."
+    ],
+    "a": 1,
+    "e": "Nguồn trích dẫn học thuật luôn phải được mở và đối chiếu trực tiếp từ bài gốc."
+  },
+  {
+    "id": "G37",
+    "track": "gemini",
+    "tag": "Đạo đức & Kiểm chứng",
+    "q": "Ai là người chịu trách nhiệm cuối cùng về tính chính xác, phù hợp và đạo đức của một bài giảng, đề thi hoặc bài nộp có sử dụng Gemini hỗ trợ?",
+    "o": [
+      "Mô hình AI Gemini.",
+      "Chính con người sử dụng (giáo viên / giảng viên / sinh viên) đã duyệt và sử dụng nội dung đó.",
+      "Nhà sản xuất màn hình máy tính.",
+      "Trình duyệt Chrome."
+    ],
+    "a": 1,
+    "e": "Human-in-the-loop & trách nhiệm giải trình luôn thuộc về con người."
+  }
+];
+const STORAGE_KEY = "gg_cer_quiz_gemini_k12_student_v1";
+const KEYS = ["A", "B", "C", "D"];
+
+let state = { mode: "all", items: [], idx: 0, answers: {}, instant: true, startedAt: 0, timerId: null };
+
+function loadStore() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"best":null,"wrong":[]}'); }
+  catch { return { best: null, wrong: [] }; }
+}
+function saveStore(s) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function formatTime(sec) {
+  return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+}
+function showView(id) {
+  ["view-home", "view-quiz", "view-result"].forEach(v =>
+    document.getElementById(v).classList.toggle("hidden", v !== id)
+  );
+}
+function refreshHomeStats() {
+  const s = loadStore();
+  document.getElementById("best-score").textContent = s.best != null ? s.best + "%" : "—";
+  const wc = s.wrong.length;
+  document.getElementById("stat-wrong").textContent = wc;
+  document.getElementById("wrong-count-label").textContent = wc + " câu đang lưu";
+}
+
+document.querySelectorAll(".track-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".track-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.mode = btn.dataset.mode;
+  });
+});
+
+document.getElementById("btn-reset-storage").addEventListener("click", () => {
+  if (confirm("Xóa toàn bộ điểm cao nhất và danh sách câu sai đang lưu?")) {
+    saveStore({ best: null, wrong: [] });
+    refreshHomeStats();
+  }
+});
+
+function startQuiz(modeOverride) {
+  const mode = modeOverride || state.mode;
+  state.mode = mode;
+  const store = loadStore();
+  const pool = mode === "wrong" ? QUESTIONS.filter(q => store.wrong.includes(q.id)) : QUESTIONS.slice();
+  if (!pool.length) {
+    alert("Hiện chưa có câu sai nào đang lưu. Hãy làm bài trước nhé!");
+    return;
+  }
+  const doShuffleQ = document.getElementById("opt-shuffle-q").checked;
+  const doShuffleO = document.getElementById("opt-shuffle-o").checked;
+  state.instant = document.getElementById("opt-instant").checked;
+
+  const chosen = doShuffleQ ? shuffle(pool) : pool.slice();
+  state.items = chosen.map(q => {
+    const indexed = q.o.map((text, i) => ({ text, isCorrect: i === q.a }));
+    const opts = doShuffleO ? shuffle(indexed) : indexed;
+    return { id: q.id, tag: q.tag, q: q.q, o: opts.map(x => x.text), a: opts.findIndex(x => x.isCorrect), e: q.e };
+  });
+
+  state.idx = 0;
+  state.answers = {};
+  state.startedAt = Date.now();
+  if (state.timerId) clearInterval(state.timerId);
+  document.getElementById("timer").textContent = "00:00";
+  state.timerId = setInterval(() => {
+    document.getElementById("timer").textContent = formatTime(Math.floor((Date.now() - state.startedAt) / 1000));
+  }, 1000);
+  showView("view-quiz");
+  renderQuestion();
+}
+
+function renderDots() {
+  const box = document.getElementById("q-dots");
+  box.innerHTML = "";
+  state.items.forEach((item, i) => {
+    const b = document.createElement("button");
+    b.className = "dot";
+    b.textContent = i + 1;
+    if (i === state.idx) b.classList.add("current");
+    const ans = state.answers[item.id];
+    if (ans !== undefined) {
+      if (state.instant) b.classList.add(ans === item.a ? "done-ok" : "done-bad");
+      else b.classList.add("answered");
+    }
+    b.addEventListener("click", () => { state.idx = i; renderQuestion(); });
+    box.appendChild(b);
+  });
+}
+
+function renderQuestion() {
+  const item = state.items[state.idx];
+  const total = state.items.length;
+  const answeredCount = Object.keys(state.answers).length;
+  const picked = state.answers[item.id];
+
+  document.getElementById("q-badge").textContent = item.tag;
+  document.getElementById("q-num").textContent = state.idx + 1;
+  document.getElementById("q-total").textContent = total;
+  document.getElementById("q-answered").textContent = answeredCount;
+  document.getElementById("progress-bar").style.width = ((answeredCount / total) * 100).toFixed(1) + "%";
+  document.getElementById("q-text").textContent = item.q;
+
+  const optsEl = document.getElementById("q-options");
+  optsEl.innerHTML = "";
+  item.o.forEach((txt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.innerHTML = '<span class="key">' + KEYS[i] + '</span><span></span>';
+    btn.querySelector("span:last-child").textContent = txt;
+    if (picked !== undefined) {
+      if (state.instant) {
+        btn.disabled = true;
+        if (i === item.a) btn.classList.add("correct");
+        else if (i === picked) btn.classList.add("wrong");
+      } else if (i === picked) {
+        btn.classList.add("selected");
+      }
+    }
+    btn.addEventListener("click", () => {
+      if (state.instant && state.answers[item.id] !== undefined) return;
+      state.answers[item.id] = i;
+      renderQuestion();
+    });
+    optsEl.appendChild(btn);
+  });
+
+  const expEl = document.getElementById("q-explain");
+  if (state.instant && picked !== undefined) {
+    const isOk = picked === item.a;
+    expEl.className = "explain " + (isOk ? "ok" : "bad");
+    expEl.innerHTML = "<strong>" + (isOk ? "Chính xác!" : "Chưa đúng — đáp án là " + KEYS[item.a] + ".") + "</strong> " + item.e;
+  } else {
+    expEl.className = "explain hidden";
+    expEl.textContent = "";
+  }
+  document.getElementById("btn-prev").disabled = state.idx === 0;
+  document.getElementById("btn-next").disabled = state.idx === total - 1;
+  renderDots();
+}
+
+function submitQuiz() {
+  const total = state.items.length;
+  const answered = Object.keys(state.answers).length;
+  if (answered < total && !confirm("Bạn mới trả lời " + answered + "/" + total + " câu. Vẫn nộp bài và chấm điểm?")) return;
+  if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+  const elapsed = formatTime(Math.floor((Date.now() - state.startedAt) / 1000));
+
+  let correct = 0;
+  const store = loadStore();
+  const wrongSet = new Set(store.wrong);
+  state.items.forEach(item => {
+    const ok = state.answers[item.id] === item.a;
+    if (ok) { correct++; wrongSet.delete(item.id); }
+    else wrongSet.add(item.id);
+  });
+  const pct = Math.round((correct / total) * 100);
+  if (state.mode === "all") store.best = Math.max(store.best || 0, pct);
+  store.wrong = Array.from(wrongSet);
+  saveStore(store);
+
+  const pass = pct >= 80;
+  const banner = document.getElementById("result-banner");
+  banner.className = "result-banner " + (pass ? "pass" : "fail");
+  document.getElementById("result-title").textContent = pass
+    ? "ĐẠT NGƯỠNG CHUẨN (≥ 80%) — Sẵn sàng tự tin vào thi!"
+    : "CHƯA ĐẠT 80% — Ôn lại các câu sai bên dưới rồi làm lại nhé.";
+  document.getElementById("result-score").textContent = correct + "/" + total + " (" + pct + "%)";
+  document.getElementById("result-detail").textContent = "Thời gian làm bài: " + elapsed;
+
+  const list = document.getElementById("review-list");
+  list.innerHTML = "";
+  state.items.forEach((item, idx) => {
+    const pick = state.answers[item.id];
+    const ok = pick === item.a;
+    const div = document.createElement("div");
+    div.className = "review-item " + (ok ? "ok" : "bad");
+    const yourText = pick !== undefined ? KEYS[pick] + ". " + item.o[pick] : "(Chưa trả lời)";
+    div.innerHTML =
+      '<div class="small" style="margin-bottom:4px;"><strong>Câu ' + (idx + 1) + '</strong> &bull; ' + item.tag + ' &bull; ' + (ok ? "Đúng" : "Sai") + '</div>' +
+      '<div style="font-weight:600;margin-bottom:6px;"></div>' +
+      '<div style="font-size:0.92rem;">Bạn chọn: <span class="y"></span></div>' +
+      (ok ? "" : '<div style="font-size:0.92rem;color:var(--ok);">Đáp án đúng: <strong class="c"></strong></div>') +
+      '<div class="small" style="margin-top:6px;"></div>';
+    div.querySelector("div:nth-child(2)").textContent = item.q;
+    div.querySelector(".y").textContent = yourText;
+    if (!ok) div.querySelector(".c").textContent = KEYS[item.a] + ". " + item.o[item.a];
+    div.querySelector("div:last-child").textContent = "Giải thích: " + item.e;
+    list.appendChild(div);
+  });
+
+  document.getElementById("btn-review-wrong").disabled = store.wrong.length === 0;
+  showView("view-result");
+}
+
+document.getElementById("btn-start").addEventListener("click", () => startQuiz());
+document.getElementById("btn-prev").addEventListener("click", () => { if (state.idx > 0) { state.idx--; renderQuestion(); } });
+document.getElementById("btn-next").addEventListener("click", () => { if (state.idx < state.items.length - 1) { state.idx++; renderQuestion(); } });
+document.getElementById("btn-submit").addEventListener("click", submitQuiz);
+document.getElementById("btn-quit").addEventListener("click", () => {
+  if (confirm("Thoát bài đang làm và về trang chính?")) {
+    if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+    refreshHomeStats();
+    showView("view-home");
+  }
+});
+document.getElementById("btn-home").addEventListener("click", () => { refreshHomeStats(); showView("view-home"); });
+document.getElementById("btn-retry").addEventListener("click", () => startQuiz(state.mode));
+document.getElementById("btn-review-wrong").addEventListener("click", () => startQuiz("wrong"));
+
+refreshHomeStats();
+</script>
+</body>
+</html>
